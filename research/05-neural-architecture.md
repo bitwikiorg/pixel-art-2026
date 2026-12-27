@@ -210,3 +210,15 @@ Subfields become interesting when inner computation and parent/child communicati
 For `N = H×W` outer addresses, fixed local communication can scale roughly linearly in `N` for fixed channel width and kernel size. Full attention between all outer addresses introduces an `N²` interaction matrix. Internal attention instead introduces approximately `N × K²` interactions for `K` internal tokens per address, before outer communication is counted.
 
 Where an operation is placed—inside an address, between addresses, or between regions—is therefore a first-order computational design choice.
+
+## One local update, step by step
+
+In the local neural example, a writer maps two marker channels into twelve channels at each of 144 addresses. At each step a shared 3×3 convolution reads neighbors, a 1×1 projection proposes a change, and tanh bounds the residual state. Pooling and a four-way readout follow. Compare a weaker readout before attributing computation to a particular address.
+
+<details class="definition-drawer"><summary>Earlier formulations and sources</summary>
+<p>These are historical texts. Experiment numbers, status labels and claims refer to their own edition.</p>
+<ul>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/05-neural-architecture/d638519-05-neural-architecture.md">Minimal architecture · 1. Field writer</a> · <code>d638519</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/05-neural-architecture/d9cebbb-05-neural-architecture.md">Minimal vector-field architecture · 1. Field writer</a> · <code>d9cebbb</code></li>
+</ul>
+</details>

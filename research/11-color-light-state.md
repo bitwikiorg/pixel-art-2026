@@ -1,6 +1,8 @@
 ---
 layout: research
 title: Color, Light, and Pixel State
+scripts:
+  - /assets/js/discovery.js
 description: Digital color, colorimetry, optical measurements, spatial context, material appearance, and computational semantics as distinct layers of pixel state.
 ---
 
@@ -112,6 +114,13 @@ Digital color is finite. The bit cost depends on the encoding and precision actu
 </table>
 
 ## Optical and photon-related properties
+
+<figure>
+  <canvas width="120" height="66" id="wave" style="width:100%;max-width:480px;image-rendering:pixelated" aria-label="Two radial waves sampled on a pixel grid"></canvas>
+  <figcaption><label for="phase">Relative phase</label> <input type="range" id="phase" min="0" max="360" value="90"> <output for="phase" id="phaseReadout">90°</output></figcaption>
+</figure>
+
+At each address, add two cosine waves centered at (34, 36) and (86, 29) with spatial frequency 0.37 radians per pixel. The slider offsets the first wave. Nine colors encode the signed sum. Compare 0°, 180° and 360° at the midpoint. This is a sampled amplitude illustration. Photon counts and measured optical intensity require different observables.
 
 The Pixel Photon analogy becomes most useful when the physical quantities remain physically defined. Ordinary RGB display state should not be relabeled as wavelength, photon energy, polarization, or coherence unless those quantities are actually measured or modeled.
 

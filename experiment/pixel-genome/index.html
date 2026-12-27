@@ -85,4 +85,14 @@ scripts:
     <div class="palette-entry" data-palette-index="2"><span class="palette-swatch"></span><code>10 → —</code></div>
     <div class="palette-entry" data-palette-index="3"><span class="palette-swatch"></span><code>11 → —</code></div>
   </div><p class="lab-explain">The RGB palette is computed from inherited bytes. It is not stored as a separate 96-bit per-instance palette in this baseline.</p></section>
+  <details class="lab-module">
+    <summary>Compare the same 128 bits under two earlier interpreters</summary>
+    <p>Generate, mutate, cross or interpolate above to change all three images together. Damage only edits the current raster. These two views always decode the intact genome.</p>
+    <div class="lab-two">
+      <figure><canvas id="genomeBinary" width="24" height="24" class="pixel-canvas" aria-label="Binary interpretation"></canvas>
+        <figcaption>Binary · 9bc419a · 576 raster bits</figcaption></figure>
+      <figure><canvas id="genomeIndexed" width="24" height="24" class="pixel-canvas" aria-label="First indexed interpretation"></canvas>
+        <figcaption>Original indexed · e3dc764 · 1,152 index bits, palette derived from genome</figcaption></figure>
+    </div>
+  </details>
 </div>

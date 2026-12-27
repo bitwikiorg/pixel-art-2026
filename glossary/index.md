@@ -1,5 +1,7 @@
 ---
 layout: default
+scripts:
+  - /assets/js/discovery.js
 title: Glossary
 description: Operational definitions for multidimensional pixel fields, representation, learning, memory, coding, geometry, color, and evaluation, with academic and reference links.
 ---
@@ -10,6 +12,8 @@ description: Operational definitions for multidimensional pixel fields, represen
     <div class="library-kicker">Operational definitions + sources</div>
     <h1>Glossary</h1>
     <p class="hero-deck">Terms are defined by the state, operation, resource, or measurement they refer to. External links point to standards, primary research, Scholarpedia, Distill, or Wikipedia. Project-specific terms are marked by their internal research source rather than presented as established terminology.</p>
+    <label>Search terms and definitions <input type="search" data-search></label>
+    <output role="status" data-result-count></output>
     <nav class="glossary-tools" aria-label="Glossary groups"><a href="#glossary-core">Core state</a><a href="#glossary-compute">Computation</a><a href="#glossary-memory">Memory & coding</a><a href="#glossary-color">Color & light</a><a href="#glossary-geometry">Geometry</a><a href="#glossary-evaluation">Evaluation</a></nav>
   </header>
 

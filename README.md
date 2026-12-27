@@ -49,6 +49,8 @@ A1. Fixed Field Dynamics (active mechanics)
 
 [Research history and reproducible earlier instruments](experiments/history/README.md)
 
+Run `node experiments/compare.js` for paired carrier, genome and organism results. Use `python3 experiments/editions.py --find "scale reuse"` to locate earlier formulations. The comparison tools work without other branches or Git history.
+
 Every experiment identifies its source information, interpretation, operation, measurement, evidence class, and boundary.
 
 ## Evidence discipline

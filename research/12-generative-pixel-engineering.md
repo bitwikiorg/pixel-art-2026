@@ -276,3 +276,14 @@ The following projects motivated interface and mechanism ideas. They are **not a
 - [Particle Soup](https://deep-fold.itch.io/particle-soup) — inspiration for visible pixels as projections of hidden agent dynamics.
 
 These examples may suggest experiment designs, but the supporting research bibliography is restricted to academic work, standards, specifications, and technical documentation.
+
+## Same description, different image
+
+In [Pixel Genome]({{ '/experiment/pixel-genome/' | relative_url }}), keep the 128 inherited bits fixed while switching the interpreter. The first raster used one bit per address. The next used two bits per address with a genome-derived palette. The current interpreter adds six morphology families. Keep the decoder version alongside the seed whenever a rendering is used as evidence.
+
+<details class="definition-drawer"><summary>Earlier formulations and sources</summary>
+<p>These are historical texts. Experiment numbers, status labels and claims refer to their own edition.</p>
+<ul>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/research/generative.md">Symmetry and local rules can manufacture structure · Color can be an output of topology</a> · <code>99721ee</code></li>
+</ul>
+</details>

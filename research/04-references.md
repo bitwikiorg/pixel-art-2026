@@ -261,3 +261,20 @@ SANE represents subsets of network weights as tokens. The tokens describe model 
 **Relevance:** reference implementation used for the resource-controlled primitive benchmark and offline model experiments.
 
 - [PyTorch documentation](https://pytorch.org/docs/stable/index.html)
+
+## Reading earlier bibliographies
+
+The original reading lists mixed research papers, implementation examples, standards and creative influences. Use the lists below to trace an idea to its source. For evidence about a mechanism, check the measured quantity, the comparator and the resource budget in the paper itself.
+
+<details class="definition-drawer"><summary>Earlier formulations and sources</summary>
+<p>These are historical texts. Experiment numbers, status labels and claims refer to their own edition.</p>
+<ul>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/research/bibliography.md">Neural Cellular Automata / recurrent fields · Persistent and structured neural memory</a> · <code>23790d6</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/04-references/d638519-04-references.md">Essential: local recurrent fields · Spatial memory and organization</a> · <code>d638519</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/04-references/eebbee3-04-references.md">Local recurrent fields · Spatial memory and organization</a> · <code>eebbee3</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/04-references/61a4c11-04-references.md">Color, colorimetry, light, and compositing · Local recurrent fields</a> · <code>61a4c11</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/04-references/530b6dc-04-references.md">Color, colorimetry, light, and compositing · Procedural pixel engineering inspirations</a> · <code>530b6dc</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/04-references/62c8301-04-references.md">Information, coding, and memory · Color, colorimetry, light, and compositing</a> · <code>62c8301</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/04-references/9232c59-04-references.md">Spatial computation and neural parameters · Information, coding, and memory</a> · <code>9232c59</code></li>
+</ul>
+</details>

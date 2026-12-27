@@ -57,6 +57,66 @@
     ];
   }
 
+  // Original binary and four-color interpreters (9bc419a and e3dc764).
+  function earlierRaster(genome, indexed, size = 24) {
+    if (genome.length !== 16) throw new RangeError('Pixel Genome uses exactly 16 bytes (128 bits)');
+    const pixels = new Uint8Array(size * size);
+    const cx = (size - 1) / 2;
+    const cy = size * (0.48 + (genome[0] / 255 - 0.5) * 0.08);
+    const rx = size * (0.18 + (genome[1] / 255) * 0.10);
+    const ry = size * (0.22 + (genome[2] / 255) * 0.14);
+    const stripePeriod = 2 + (genome[3] % 5);
+    const eyeY = Math.max(3, Math.min(size - 4, Math.round(cy - ry * (0.25 + (genome[4] / 255) * 0.2))));
+    const eyeOffset = Math.max(2, Math.round(rx * (0.35 + (genome[5] / 255) * 0.25)));
+    const hornLength = 1 + (genome[6] % 5);
+    const legLength = 1 + (genome[7] % 5);
+    const patternMode = genome[8] % 4;
+    const asymmetry = genome[9] & 1;
+
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const nx = (x - cx) / rx;
+        const ny = (y - cy) / ry;
+        const inside = nx * nx + ny * ny <= 1;
+        let value = inside ? 1 : 0;
+        if (inside) {
+          if (patternMode === 1 && ((x + genome[10]) % stripePeriod === 0)) value = indexed ? 2 : 0;
+          else if (patternMode === 2 && ((y + genome[11]) % stripePeriod === 0)) value = indexed ? 2 : 0;
+          else if (patternMode === 3 && (((x + y + genome[12]) % stripePeriod) === 0)) value = indexed ? 2 : 0;
+        }
+        pixels[y * size + x] = value;
+      }
+    }
+
+    const eyeXs = [Math.round(cx - eyeOffset), Math.round(cx + eyeOffset)];
+    for (const ex of eyeXs) if (ex >= 0 && ex < size) pixels[eyeY * size + ex] = indexed ? 3 : 0;
+
+    const hornY = Math.max(0, Math.round(cy - ry));
+    for (let k = 1; k <= hornLength; k++) {
+      const yy = hornY - k;
+      if (yy < 0) break;
+      const left = Math.round(cx - rx * 0.55 - k * 0.35);
+      const right = Math.round(cx + rx * 0.55 + k * 0.35);
+      if (left >= 0) pixels[yy * size + left] = indexed ? 2 : 1;
+      if (right < size) pixels[yy * size + right] = indexed ? 2 : 1;
+    }
+
+    const baseY = Math.min(size - 1, Math.round(cy + ry));
+    const legXs = [Math.round(cx - rx * 0.5), Math.round(cx + rx * 0.5)];
+    for (const lx of legXs) for (let k = 1; k <= legLength; k++) {
+      const yy = baseY + k;
+      if (yy >= size) break;
+      pixels[yy * size + lx] = 1;
+    }
+
+    if (asymmetry) {
+      const y = Math.max(0, Math.min(size - 1, Math.round(cy)));
+      const x = Math.min(size - 1, Math.round(cx + rx + 1));
+      pixels[y * size + x] = indexed ? 2 : 1;
+    }
+    return pixels;
+  }
+
   function renderGenome(genome, size = 24) {
     assertGenome(genome);
     if (!Number.isInteger(size) || size < 12) throw new RangeError('size must be an integer >= 12');
@@ -239,7 +299,7 @@
     return `#${rgb.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
   }
 
-  const api = { FAMILY_NAMES, hashSeed, genomeFromSeed, genomeHex, genomeTraits, paletteFromGenome, renderGenome, mutateGenome, crossGenomes, interpolateGenomes, hammingBits, genomeBitDistance, damage };
+  const api = { earlierRaster, FAMILY_NAMES, hashSeed, genomeFromSeed, genomeHex, genomeTraits, paletteFromGenome, renderGenome, mutateGenome, crossGenomes, interpolateGenomes, hammingBits, genomeBitDistance, damage };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof window !== 'undefined') window.PixelGenome = api;
   if (typeof document === 'undefined') return;
@@ -268,6 +328,16 @@
       });
     }
 
+    function compareRaster(id, pixels, palette) {
+      const surface = root.querySelector(id).getContext('2d');
+      const image = surface.createImageData(SIZE, SIZE);
+      pixels.forEach((index, i) => {
+        image.data.set(palette[index], 4 * i);
+        image.data[4 * i + 3] = 255;
+      });
+      surface.putImageData(image, 0, 0);
+    }
+
     function paint() {
       const palette = paletteFromGenome(genome);
       const traits = genomeTraits(genome);
@@ -278,6 +348,8 @@
       }
       ctx.putImageData(image, 0, 0);
       paintPalette(palette);
+      compareRaster('#genomeBinary', earlierRaster(genome, false), [[12,12,12], [245,245,245]]);
+      compareRaster('#genomeIndexed', earlierRaster(genome, true), palette);
       root.querySelector('#genomeHex').textContent = genomeHex(genome);
       root.querySelector('#genomeFamily').textContent = traits.family.toUpperCase();
       root.querySelector('#genomeRasterBits').textContent = (raster.length * BITS_PER_INDEX).toLocaleString();

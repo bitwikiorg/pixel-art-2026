@@ -159,3 +159,14 @@ Three mechanisms can coexist without being the same thing:
 3. **VSA/HDC algebra** — how distributed high-dimensional objects are composed and retrieved.
 
 A combined model becomes interpretable only after each mechanism has a control that can fail independently.
+
+## Separate geometry from communication
+
+A proposed hybrid stores a Euclidean content vector and a smaller hierarchy vector at each address. Compare hyperbolic and Euclidean versions of the hierarchy vector at matched dimension. Keep communication edges fixed to separate the geometry of the representation from the topology of message passing. A vector-symbolic binding test separately measures retrieval interference.
+
+<details class="definition-drawer"><summary>Earlier formulations and sources</summary>
+<p>These are historical texts. Experiment numbers, status labels and claims refer to their own edition.</p>
+<ul>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/08-geometry-vsa/d638519-08-geometry-vsa.md">Physical geometry versus semantic geometry · Hyperbolic geometry</a> · <code>d638519</code></li>
+</ul>
+</details>

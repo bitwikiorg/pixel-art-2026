@@ -77,4 +77,28 @@ scripts:
     <button type="button" id="carrierSound" class="btn">Play field as sound</button>
     <p id="carrierSoundStatus" role="status">Each bit lasts 10 ms. Zero uses 440 Hz and one uses 880 Hz.</p>
   </section>
+  <details class="lab-module">
+    <summary>Use one editable field across all operations</summary>
+    <p>Each operation reads the editor above. Send and recall write their results back to it.</p>
+    <div class="lab-controls">
+      <label>Flip probability (%) <input id="channelRate" type="number" min="0" max="100" value="15" step="any"></label>
+      <label>Seed <input id="channelSeed" type="number" min="0" max="4294967295" value="42"></label>
+      <button type="button" class="btn" id="channelSend">Send through noise</button>
+      <button type="button" class="btn" id="channelRestore" disabled>Restore source</button>
+    </div>
+    <p id="channelReport" role="status"></p>
+    <div class="lab-controls">
+      <button type="button" class="btn" id="fieldStore">Store</button>
+      <button type="button" class="btn" id="fieldRecall">Recall × 8</button>
+      <button type="button" class="btn" id="fieldClear">Clear memory</button>
+    </div>
+    <p>Here a tied local vote sets the bit to 1, as in the original carrier. Experiment 03 keeps the previous bit.</p>
+    <p id="fieldReport" role="status"></p>
+    <div class="lab-controls">
+      <label>X <input id="fieldX" type="number" min="0" max="15" value="4"></label>
+      <label>Y <input id="fieldY" type="number" min="0" max="15" value="4"></label>
+      <button type="button" class="btn" id="fieldInspect">Compare motif and vector retrieval</button>
+    </div>
+    <p id="inspection" role="status"></p>
+  </details>
 </div>

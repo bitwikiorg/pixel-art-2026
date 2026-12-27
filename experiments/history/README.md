@@ -1,6 +1,24 @@
 # Reproducing earlier Pixel Photon Lab experiments
 
-These sources are excluded from the public Jekyll build. Their original links, commands, IDs and claims belong to the listed revisions. Use the current registry for live experiments. [revisions.json](revisions.json) maps the original branch and pull request names to full Git commit IDs. To inspect an earlier site without changing a checkout, run `git archive <commit> | tar -x -C <empty-directory>` from a full clone.
+These sources are excluded from the public Jekyll build. Their original links, commands, IDs and claims belong to the listed revisions. Use the current registry for live experiments. [revisions.json](revisions.json) maps the original branch and pull request names to full Git commit IDs.
+
+## Compare original methods from a normal source download
+
+Use these commands from the repository root. They work without a Git checkout.
+
+```sh
+python3 experiments/editions.py --find "semantic geography"
+python3 experiments/editions.py --list research/02-experiment-protocol.md
+python3 experiments/editions.py --show 22ebab3 research/02-experiment-protocol.md
+python3 experiments/editions.py --diff 3fbc025 current experiments/pixel_primitives.py
+python3 experiments/editions.py --diff 127c52b 84a6409 assets/js/pixel-organism.js
+python3 experiments/editions.py --check
+node experiments/compare.js TEST PIXEL-0001 w case-129 case-265
+```
+
+The Python reader lists the first recorded revision for each distinct version. Supply a commit prefix to retrieve the content in that revision, including inherited files. Search groups repeated lines by source path. The [index](editions/sources.tsv) identifies each original path and Git blob. Research manuscripts, readings, protocols and results are available directly. Other files share line tables in `editions/comparisons` so the reader can show historical behavior and compare implementations without loading old scripts or styles into the site. `changes.json` records path changes relative to each original parent. The check verifies the original blob IDs for the 260 commits preceding consolidation. Passing that check establishes source identity only.
+
+The Node comparison accepts text, a genome seed, a world seed and two mutation keys. It reports exact bytes, motif cost, retrieval, the opposing memory tie rules, two luminance conventions, original and mutated rasters, and fixed-world scores. With the example keys, old updates cancel and the current mutations each change two bits. The parent and child can still have the same score.
 
 ## Research questions
 
@@ -17,7 +35,7 @@ These sources are excluded from the public Jekyll build. Their original links, c
 
 Run from the repository root.
 
-- `node experiments/history/pre-atlas/scripts/test-binary-carrier.js` exercises the integrated carrier from 3fbc025. The live carrier transfers the 32 bytes in an explicit link. Receiving labs maintain independent state after loading.
+- `node experiments/history/pre-atlas/scripts/test-binary-carrier.js` exercises the integrated carrier from 3fbc025. The shared editor now runs channel corruption, restoration, storage, recall, motif coding and vector retrieval in one session. It also transfers the 32 bytes in an explicit link. Receiving labs maintain independent state after loading.
 - `node scripts/test-historical-decoders.js` checks 64 identical seeds. Binary (9bc419a), indexed (e3dc764), indexed with exact mutation (84a6409) and the current six-family decoder require separate version IDs. The historical 24×24 binary raster costs 576 bits. Four indexed colors cost 1,152 bits plus 96 for a stored RGB palette. The 127c52b organism permits cancelling flips. Compare its unmutated scores in the same world and keep current mutation semantics.
 - `cd experiments/history/pre-atlas` before using the [old CLI commands](pre-atlas/experiments/README.md). The earlier primitive generator samples labels randomly and relies on loader randomness. The current primitive generator balances labels by index and seeds the shuffle separately. Preserve the seed, address mapping, split, loader order and recurrent step count when comparing runs.
 
@@ -27,5 +45,4 @@ Run from the repository root.
 
 ## Alternative interfaces
 
-Use `git show d9cdffd:_layouts/experiment.html` to inspect the proposed typed examples. That template requires fields missing in its own registry. The alternate phase display and reader logic are in `9232c59:assets/js/discovery.js`. The live layout keeps the teaching sections, current navigation and control guides. No alternate template or stylesheet is loaded.
-
+The 06 specimen grid gives type, value, bit cost and role. Inspect the earlier template with `python3 experiments/editions.py --show d9cdffd _layouts/experiment.html`. Its proposed data fields were absent in its own registry. Current experiment and glossary search, chapter contents, and the phase illustration in the color chapter draw on 9232c59. The alternative homepage and CSS remain comparison material.

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -130,6 +132,12 @@ def main() -> int:
         errors.append("an experiment appears in more than one navigation group")
     if set(grouped_ids) != expected:
         errors.append(f"navigation groups differ from canonical atlas: got {sorted(set(grouped_ids))}, expected {sorted(expected)}")
+
+    questions = json.loads((ROOT / "_data/questions.json").read_text(encoding="utf-8"))
+    if set(questions) != expected or not all(s.strip() for s in questions.values()):
+        errors.append("discovery questions must cover all experiments")
+    if subprocess.run([sys.executable, str(ROOT / "experiments/editions.py"), "--check"]).returncode:
+        errors.append("historical comparison inputs failed verification")
 
     if errors:
         print("EXPERIMENT AUDIT FAILED")

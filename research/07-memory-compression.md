@@ -162,3 +162,14 @@ A = {F_1, F_2, ..., F_n}
 A retrieval system could select one field by key, combine related fields, update an existing field, or consolidate many fields into a summary.
 
 The comparison target is ordinary key-value memory, vector databases, recurrent memory models, and learned external-memory architectures. Field-level structure is useful only if it improves retrieval, composition, persistence, or update behavior for its additional storage cost.
+
+## Three storage contracts
+
+A field can rely on an external interpreter and codebook, carry all instance-specific data while sharing a fixed decoder, or also describe its own schema. State which promise a rate calculation makes. An album that retrieves by cue must charge for the index, stored fields, correction information and any instance-specific codebook. Test recall after distractors and after damage.
+
+<details class="definition-drawer"><summary>Earlier formulations and sources</summary>
+<p>These are historical texts. Experiment numbers, status labels and claims refer to their own edition.</p>
+<ul>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/07-memory-compression/d638519-07-memory-compression.md">Raw field size · Persistence before compression</a> · <code>d638519</code></li>
+</ul>
+</details>

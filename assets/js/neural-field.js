@@ -26,7 +26,7 @@
   }
   function lockTrainingControls(locked) {
     training = locked;
-    for (const selector of ['#trainBtn','#newExampleBtn','#resetNeuralBtn','#epochs','#recurrentSteps','#farExample','#neuralShuffle']) q(selector).disabled = locked;
+    for (const selector of ['#samplingRecipe','#trainBtn','#newExampleBtn','#resetNeuralBtn','#epochs','#recurrentSteps','#farExample','#neuralShuffle']) q(selector).disabled = locked;
   }
 
   function init(seed, offset) { return tf.initializers.glorotUniform({ seed: seed + offset }); }
@@ -53,13 +53,13 @@
     return model;
   }
 
-  function tensorDataset(count, minDist, maxDist, seed) {
-    const data = Task.dataset({ count, grid: N, minDist, maxDist, seed });
+  function tensorDataset(count, minDist, maxDist, seed, balanced = true) {
+    const data = Task.dataset({ count, grid: N, minDist, maxDist, seed, balanced });
     return { x: tf.tensor4d(data.xs, [count, N, N, 2]), y: tf.tensor2d(data.ys, [count, 4]), examples: data.examples };
   }
 
-  async function evaluateDistance(distance, count = 128) {
-    const data = tensorDataset(count, distance, distance, 800000 + distance * 1009);
+  async function evaluateDistance(distance, count = 128, last = distance) {
+    const data = tensorDataset(count, distance, last, 800000 + distance * 1009, distance === last);
     const out = model.evaluate(data.x, data.y, { batchSize: 32, verbose: 0 });
     const ts = Array.isArray(out) ? out : [out];
     const vals = await Promise.all(ts.map(t => t.data()));
@@ -135,24 +135,55 @@
     q('#traceSlider').max = layers.steps; q('#traceSlider').value = layers.steps; await renderTrace(layers.steps);
   }
 
+  // The earlier lab sampled class labels and mixed the order on every pass.
+  // Use a separate deterministic stream for reordering, independent of the examples.
+  async function sampledEpochs(data, epochs, onEpochEnd) {
+    const rng = Task.rng(900000 + modelSeed);
+    const order = data.examples.map((_, i) => i);
+    for (let epoch = 0; epoch < epochs; epoch++) {
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      const [x, y] = tf.tidy(() => [tf.gather(data.x, order), tf.gather(data.y, order)]);
+      try {
+        await model.fit(x, y, { epochs: 1, batchSize: 32, shuffle: false,
+          callbacks: { onEpochEnd: (_, logs) => onEpochEnd(epoch, logs) } });
+      } finally {
+        x.dispose();
+        y.dispose();
+      }
+    }
+  }
+
   async function train() {
     if (training) return;
     lockTrainingControls(true); clearLog(); clearMeasurements(); setStatus(`training seeded model ${modelSeed}`, 'busy');
     const epochs = +q('#epochs').value, steps = layers.steps;
-    const trainData = tensorDataset(768, 2, 4, 400000 + modelSeed), started = performance.now();
+    const sampled = q('#samplingRecipe').value === 'sampled';
+    const trainData = tensorDataset(sampled ? 640 : 768, 2, 4, 400000 + modelSeed, !sampled), started = performance.now();
     try {
-      await model.fit(trainData.x, trainData.y, { epochs, batchSize: 32, shuffle: false, callbacks: {
-        onEpochEnd: async (epoch, logs) => {
+      const onEpochEnd = async (epoch, logs) => {
           const acc = logs.acc ?? logs.accuracy ?? 0;
           q('#trainLoss').textContent = (logs.loss ?? 0).toFixed(3); q('#trainAcc').textContent = `${(acc * 100).toFixed(1)}%`;
           q('#trainProgress').style.width = `${((epoch + 1) / epochs) * 100}%`;
           if (epoch === 0 || (epoch + 1) % 5 === 0 || epoch === epochs - 1) log(`epoch ${String(epoch + 1).padStart(2, '0')}  loss ${(logs.loss ?? 0).toFixed(3)}  acc ${(acc * 100).toFixed(1)}%`);
           await tf.nextFrame();
-        }
-      }});
-      await distanceProfile();
+      };
+      if (sampled) {
+        await sampledEpochs(trainData, epochs, onEpochEnd);
+        const near = await evaluateDistance(2, 128, 4);
+        const far = await evaluateDistance(5, 128, 8);
+        q('#nearAcc').textContent = (near.acc * 100).toFixed(1) + '%';
+        q('#farAcc').textContent = (far.acc * 100).toFixed(1) + '%';
+        q('#distanceProfile').textContent = '128 randomly sampled pairs per range (2–4 and 5–8).';
+        log('Random labels, seeded epoch permutations, sampled range accuracy.');
+      } else {
+        await model.fit(trainData.x, trainData.y, { epochs, batchSize: 32, shuffle: false, callbacks: { onEpochEnd } });
+        await distanceProfile();
+        log('Balanced profile by distance. Near examples can repeat training inputs.');
+      }
       q('#trainTime').textContent = `${((performance.now() - started) / 1000).toFixed(1)} s`;
-      log('held-out distance profile computed with deterministic balanced datasets');
       setStatus(`trained · seed ${modelSeed} · ${epochs} epochs · ${steps} recurrent steps`, 'ready'); await newExample();
     } catch (err) {
       console.error(err); log(`error: ${err.message}`); setStatus('training error — see log', 'error');
@@ -161,6 +192,14 @@
     }
   }
 
+  q('#samplingRecipe').addEventListener('change', async () => {
+    if (training) return;
+    exampleCounter = 0;
+    makeModel(+q('#recurrentSteps').value);
+    clearLog();
+    clearMeasurements('Sampling protocol changed. Train the reinitialized model.');
+    await newExample();
+  });
   q('#trainBtn').addEventListener('click', train);
   q('#newExampleBtn').addEventListener('click', newExample);
   q('#resetNeuralBtn').addEventListener('click', async () => {

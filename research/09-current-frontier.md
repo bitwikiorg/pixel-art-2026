@@ -91,3 +91,14 @@ ARC-style abstract transformation
 ```
 
 The useful escalation is in **difficulty of the computation and strength of the controls**, not simply in grid resolution.
+
+## From markers to chains
+
+For each external result, identify which parts of the task come from the supplied grid, which require learned state, and which depend on a decoder. A useful sequence moves from aligned markers to shortest paths with known wavefronts and then to symbolic chains with known intermediate propositions. Transfer across these stages requires separate evidence.
+
+<details class="definition-drawer"><summary>Earlier formulations and sources</summary>
+<p>These are historical texts. Experiment numbers, status labels and claims refer to their own edition.</p>
+<ul>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/09-current-frontier/d638519-09-current-frontier.md">Neural Cellular Automata for ARC-AGI (2025) · ARC-NCA and the ARC Prize ecosystem (2025)</a> · <code>d638519</code></li>
+</ul>
+</details>

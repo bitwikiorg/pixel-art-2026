@@ -8,3 +8,9 @@ for (const seed of [1, 7, 17, 29, 2026]) {
   assert.deepEqual(counts, [20,20,20,20]);
 }
 console.log('relation-task behavioral tests passed');
+
+const options = { count: 640, seed: 400007, balanced: false };
+const draw = t.dataset(options);
+assert.deepStrictEqual(draw, t.dataset(options));
+assert.notDeepStrictEqual(draw.ys, t.dataset({...options, balanced: true}).ys);
+assert.ok(draw.examples.every(ex => t.validateExample(ex)));

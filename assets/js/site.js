@@ -40,6 +40,29 @@
       topic.addEventListener('change', filter);
       filter();
     }
+    const contents = document.querySelector('[data-chapter-index]');
+    if (contents) {
+      for (const heading of document.querySelectorAll('.prose h2[id]')) {
+        const link = document.createElement('a');
+        link.href = '#' + heading.id;
+        link.textContent = heading.textContent;
+        const item = document.createElement('li');
+        item.append(link);
+        contents.querySelector('ol').append(item);
+        contents.hidden = false;
+      }
+    }
+    function openSection() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (!target) return;
+      const closed = target.closest('details:not([open])');
+      if (closed) {
+        closed.open = true;
+        target.scrollIntoView();
+      }
+    }
+    window.addEventListener('hashchange', openSection);
+    openSection();
     const aliases = new Map([
       ['experiment/#pixelUniverseLab','experiment/interpretation/#apparatus'],
       ['experiment/#neuralFieldLab','experiment/learned-local-field/#apparatus'],

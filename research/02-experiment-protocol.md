@@ -174,3 +174,34 @@ specified question
 ```
 
 Negative and unstable results are valuable when they identify mechanisms that do not justify their cost or protocols that are not yet reliable.
+
+## Relational composition remains an open test
+
+The original [Experiment 0](https://github.com/bitwikiorg/pixel-art-2026/issues/1) asks whether a model trained on chains of **2–4 relations** can compose **5–8 relations**. The running [two-marker experiment]({{ '/experiment/learned-local-field/' | relative_url }}) varies the distance between endpoints of a single relation. The two tests share numbers but measure different kinds of generalization.
+
+### Composition and address controls
+
+For example, if A is left of B, B is above C and C is right of D, decide what follows about A relative to D. Above follows on the vertical axis for aligned moves. Left and right cancel only when their lengths agree. Record the displacement convention before scoring.
+
+Compare persistent addresses, a fixed random assignment and a fresh permutation after each update. Match the writer, update count, readout and resource budget. If the fixed assignment performs like persistent addresses and both beat the fresh permutation, the result supports stable identity. A Cartesian advantage needs the additional comparison against the fixed assignment. Record the actual permutation alongside the weights.
+
+Probe each intermediate proposition by update. Patch the putative representation of one proposition into a matched case, then check which downstream conclusions change. Compare with the same intervention in an unrelated region of equal area. A successful probe alone shows decodability.
+
+### Distinct versions of the experimental program
+
+- The initial seven proposals cover composition, hierarchy, scale reuse, functional roles, semantic rate, hierarchy geometry and damage.
+- The ten-lab program adds shortest paths, learned layout, quantization and recurrence depth.
+- The expanded program numbers its proposals 0–18. Its number 13 means reasoning traces. The current instrument 13 is Mathematical Organism.
+
+These proposals remain open unless accompanied by measured results for that exact task. The original comparison plan calls for at least five independent seeds, accuracy against update count and matched parameter and compute controls. The three-seed smoke tests serve a different purpose.
+
+<details class="definition-drawer"><summary>Earlier formulations and sources</summary>
+<p>These are historical texts. Experiment numbers, status labels and claims refer to their own edition.</p>
+<ul>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/research/composition.md">Experiment 0 — the smallest decisive test · Metrics</a> · <code>22ebab3</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/research/ten-labs.md">Lab 1 — Trainable local recurrent field · Lab 2 — Persistent address versus shuffled state</a> · <code>d638519</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/research/intermediate.md">Experiment 0 — Original multidimensional field dynamics · Experiment 1 — Pixel interpretation ladder</a> · <code>4607b12</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/research/nineteen-experiments.md">Status vocabulary · Experiment 0 — Original multidimensional field dynamics</a> · <code>ce999c3</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/02-experiment-protocol/4d3f336-02-experiment-protocol.md">Canonical atlas · Evidence labels</a> · <code>4d3f336</code></li>
+</ul>
+</details>

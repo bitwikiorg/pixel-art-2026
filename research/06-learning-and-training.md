@@ -255,3 +255,17 @@ Every trained comparison should retain enough information to reproduce both the 
 - random seed and full configuration.
 
 The comparison target is the computational interpretation and its cost, not the final score in isolation.
+
+## Depth and sampling controls
+
+One proposed depth test samples training depth uniformly from 8 through 16 updates. Evaluate shorter and longer runs with the same learned weights. Record accuracy, update norms, activation saturation and failure cases by depth. More steps can stabilize a state, erase it or amplify a small error.
+
+The browser also retains two data protocols. The default balances labels over 768 examples. The earlier method uses 640 randomly labeled examples, reorders each epoch and draws 128 tests per distance range. Its replay now seeds those draws. Repeated near-range arrangements can appear in training. Keep scores from the two protocols separate.
+
+<details class="definition-drawer"><summary>Earlier formulations and sources</summary>
+<p>These are historical texts. Experiment numbers, status labels and claims refer to their own edition.</p>
+<ul>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/06-learning-and-training/d638519-06-learning-and-training.md">Backpropagation through the field · Why weight sharing matters</a> · <code>d638519</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/06-learning-and-training/fd39a8c-06-learning-and-training.md">The current trained baseline · What changes when the pixel interpretation changes?</a> · <code>fd39a8c</code></li>
+</ul>
+</details>

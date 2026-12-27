@@ -109,3 +109,15 @@ The correct controls include simpler recurrent grids, recurrent CNNs, NCA, graph
 7. [VQ-VAE](https://arxiv.org/abs/1711.00937)
 8. [Poincaré Embeddings](https://arxiv.org/abs/1705.08039)
 9. [HDC/VSA survey](https://arxiv.org/abs/2111.06077)
+
+## Controls for the interpreter
+
+A useful control varies one property at a time. Compare a continuous local field with a neural cellular automaton using the same neighborhood, then a ConvGRU with the same state budget. Add a flat model and a decoder-only control. If the decoder solves the task on its own, a successful readout says little about the field.
+
+<details class="definition-drawer"><summary>Earlier formulations and sources</summary>
+<p>These are historical texts. Experiment numbers, status labels and claims refer to their own edition.</p>
+<ul>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/research/controls.md">Closest architectural precedents · What may remain distinctive</a> · <code>36a9a9e</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/01-prior-art/d638519-01-prior-art.md">Neural Cellular Automata — the closest structural ancestor · Classical cellular automata</a> · <code>d638519</code></li>
+</ul>
+</details>

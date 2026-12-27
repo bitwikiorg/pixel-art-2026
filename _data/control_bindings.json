@@ -18,6 +18,22 @@
     ],
     [
       "#carrierSound"
+    ],
+    [
+      "#channelRate",
+      "#channelSeed",
+      "#channelSend",
+      "#channelRestore"
+    ],
+    [
+      "#fieldStore",
+      "#fieldRecall",
+      "#fieldClear"
+    ],
+    [
+      "#fieldX",
+      "#fieldY",
+      "#fieldInspect"
     ]
   ],
   "01C": [
@@ -147,6 +163,9 @@
     ],
     [
       "#newExampleBtn"
+    ],
+    [
+      "#samplingRecipe"
     ]
   ],
   "08": [

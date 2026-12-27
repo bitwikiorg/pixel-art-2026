@@ -279,3 +279,14 @@ The following games and interactive simulations motivated interface, ecology, an
 - [PETRI](https://sintel.itch.io/petri) — inspiration for collective emergence from many interacting simple agents rather than assuming every complex behavior requires an individual brain.
 - [Gaia Maker](https://garkimasera.itch.io/gaia-maker) — inspiration for treating climate, biomass, terrain, resources, and other ecological quantities as aligned environmental fields.
 - [Alignment Jam](https://antoine311200.itch.io/alignmen-jam) — separate visualization inspiration for internal tensor/model interpretability; it is not artificial-life evidence.
+
+## Selection and effective mutation
+
+To isolate selection from the environment, hold the world seed fixed while varying inherited bytes. Then evaluate the selected genotype on worlds excluded from selection. Earlier mutations drew bit positions with replacement. A pair of flips at the same position cancels. The current operator draws distinct positions, so compare actual Hamming distance before interpreting a score change.
+
+<details class="definition-drawer"><summary>Earlier formulations and sources</summary>
+<p>These are historical texts. Experiment numbers, status labels and claims refer to their own edition.</p>
+<ul>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/research/life.md">Randomness can specify an organism without being the organism · Sprite generation is a useful pre-organism</a> · <code>7ada74c</code></li>
+</ul>
+</details>

@@ -14,10 +14,10 @@
     const x = new Float32Array(grid * grid * 2); x[(ay * grid + ax) * 2] = 1; x[(by * grid + bx) * 2 + 1] = 1;
     return { x, label: direction, a: { x: ax, y: ay }, b: { x: bx, y: by }, dist };
   }
-  function dataset({ count, grid = 12, minDist = 2, maxDist = 4, seed = 1 } = {}) {
+  function dataset({ count, grid = 12, minDist = 2, maxDist = 4, seed = 1, balanced = true } = {}) {
     if (!Number.isInteger(count) || count <= 0) throw new Error('count must be positive integer');
     const random = rng(seed), xs = new Float32Array(count * grid * grid * 2), ys = new Float32Array(count * 4), examples = [], offset = seed % 4;
-    for (let i = 0; i < count; i++) { const direction = (i + offset) % 4; const ex = sample({ grid, direction, minDist, maxDist, random }); xs.set(ex.x, i * grid * grid * 2); ys[i * 4 + ex.label] = 1; examples.push(ex); }
+    for (let i = 0; i < count; i++) { const direction = balanced ? (i + offset) % 4 : randint(random, 0, 4); const ex = sample({ grid, direction, minDist, maxDist, random }); xs.set(ex.x, i * grid * grid * 2); ys[i * 4 + ex.label] = 1; examples.push(ex); }
     return { xs, ys, examples };
   }
   function validateExample(ex) { const dx = ex.b.x - ex.a.x, dy = ex.b.y - ex.a.y; if (ex.label === 0) return dy === 0 && dx === -ex.dist; if (ex.label === 1) return dy === 0 && dx === ex.dist; if (ex.label === 2) return dx === 0 && dy === -ex.dist; if (ex.label === 3) return dx === 0 && dy === ex.dist; return false; }

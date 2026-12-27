@@ -160,3 +160,17 @@ A negative result is informative when it shows that an interpretation or mechani
 Exact binary codecs and operators establish deterministic identities. Fixed-rule fields establish mechanics. Small learned models establish that specific objectives can be optimized under specific protocols. Multi-seed comparisons expose variance and resource sensitivity.
 
 None of those results establishes a universal Pixel Photon architecture. Stronger conclusions require matched baselines, repeated optimization, explicit resource accounting, and tasks that isolate the proposed mechanism.
+
+## Objects behind a projection
+
+A simulation, a memory object and a symbolic instruction can all have an address and a visible projection. To compare them, specify the interpreter, which parts of the object persist, and what the next update can read. A network is one possible interpreter. A common grid alone does not imply common semantics.
+
+<details class="definition-drawer"><summary>Earlier formulations and sources</summary>
+<p>These are historical texts. Experiment numbers, status labels and claims refer to their own edition.</p>
+<ul>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/research/thesis.md">Core question · What a cell is</a> · <code>a019155</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/00-research-thesis/d638519-00-research-thesis.md">The central research question · Why use a field at all?</a> · <code>d638519</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/00-research-thesis/c5abac7-00-research-thesis.md">The central research question · The important separation: visible pixel versus computational pixel</a> · <code>c5abac7</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/00-research-thesis/4d3f336-00-research-thesis.md">General object · The separation that matters most</a> · <code>4d3f336</code></li>
+</ul>
+</details>

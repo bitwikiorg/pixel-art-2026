@@ -1,11 +1,59 @@
 {
   "01": [
-    {"control":"Preset / click a source cell","changes":"The 256 source bits. Clicking one cell flips exactly that addressed bit.","fixed":"Field size stays 16×16; raw capacity stays exactly 256 bits.","watch":"Source image, row-major bits, packed bytes, entropy, CRC-32, and white-bit count update from the same state."},
-    {"control":"NOT / Mirror / Shift right / Dilate","changes":"Applies the named deterministic transform to the current source bitmap.","fixed":"The carrier remains 256 binary addresses.","watch":"Which addresses change and how CRC/entropy respond."},
-    {"control":"Decode packed bytes","changes":"Constructs a recovered field by packing the current 256 bits into 32 bytes and unpacking them again.","fixed":"The current source field.","watch":"Round-trip Hamming distance; an exact pack/unpack gives 0."},
-    {"control":"Text input + Encode text into pixels","changes":"When Encode is pressed, the text is UTF-8 encoded with a two-byte length header and replaces the current 256-bit field.","fixed":"Carrier capacity remains 32 bytes total; at most 30 bytes are payload.","watch":"Payload byte count plus the changed bitmap/bitstream/hex view."},
-    {"control":"Decode pixels as text","changes":"Does not alter the field; it attempts to parse the current packed bytes as the length-prefixed UTF-8 format.","fixed":"All 256 source bits.","watch":"Exact decoded text or an explicit decode failure."},
-    {"control":"Play field as sound","changes":"Maps each bit to a tone lasting 10 ms.","fixed":"The source field and its row-major order.","watch":"A 256-bit snapshot plays for 2.56 seconds."}
+    {
+      "control": "Preset / click a source cell",
+      "changes": "The 256 source bits. Clicking one cell flips exactly that addressed bit.",
+      "fixed": "Field size stays 16×16; raw capacity stays exactly 256 bits.",
+      "watch": "Source image, row-major bits, packed bytes, entropy, CRC-32, and white-bit count update from the same state."
+    },
+    {
+      "control": "NOT / Mirror / Shift right / Dilate",
+      "changes": "Applies the named deterministic transform to the current source bitmap.",
+      "fixed": "The carrier remains 256 binary addresses.",
+      "watch": "Which addresses change and how CRC/entropy respond."
+    },
+    {
+      "control": "Decode packed bytes",
+      "changes": "Constructs a recovered field by packing the current 256 bits into 32 bytes and unpacking them again.",
+      "fixed": "The current source field.",
+      "watch": "Round-trip Hamming distance; an exact pack/unpack gives 0."
+    },
+    {
+      "control": "Text input + Encode text into pixels",
+      "changes": "When Encode is pressed, the text is UTF-8 encoded with a two-byte length header and replaces the current 256-bit field.",
+      "fixed": "Carrier capacity remains 32 bytes total; at most 30 bytes are payload.",
+      "watch": "Payload byte count plus the changed bitmap/bitstream/hex view."
+    },
+    {
+      "control": "Decode pixels as text",
+      "changes": "Does not alter the field; it attempts to parse the current packed bytes as the length-prefixed UTF-8 format.",
+      "fixed": "All 256 source bits.",
+      "watch": "Exact decoded text or an explicit decode failure."
+    },
+    {
+      "control": "Play field as sound",
+      "changes": "Maps each bit to a tone lasting 10 ms.",
+      "fixed": "The source field and its row-major order.",
+      "watch": "A 256-bit snapshot plays for 2.56 seconds."
+    },
+    {
+      "control": "Channel and restore",
+      "changes": "Send replaces the editor with the noisy raw field. Restore returns to the last pre-channel field.",
+      "fixed": "Independent draws from a seeded stream for raw and coded transmission.",
+      "watch": "Compare raw errors and residual errors after decoding. Multiple flips within a codeword can defeat correction."
+    },
+    {
+      "control": "Store, recall and clear",
+      "changes": "Store up to four edited fields. Recall rewrites the editor with eight sequential sweeps. Clear removes the weights.",
+      "fixed": "The integrated 3fbc025 protocol sets ties to one. Experiment 03 preserves the previous bit on ties.",
+      "watch": "Compare the nearest stored pattern and distance after recall."
+    },
+    {
+      "control": "Inspect a coordinate",
+      "changes": "Encode the current field as motifs and as a 4,096-dimensional bipolar vector, then query one address.",
+      "fixed": "The edited source bits. Coordinates start at zero.",
+      "watch": "Compare exact dictionary reconstruction with the predicted and actual bit."
+    }
   ],
   "01C": [
     {"control":"Color A","changes":"The stored 24-bit sRGB codeword being inspected.","fixed":"RGB888 storage convention and deterministic conversion formulas.","watch":"R/G/B, bits, hex, uint24, linear RGB, HSL/HSV, XYZ, Lab, OKLab/OKLCH, and luminance all update from this one value."},
@@ -50,14 +98,60 @@
     {"control":"Reset","changes":"Restores the deterministic initial state for the selected mode and resets the step counter.","fixed":"Selected interpretation and its fixed rule family.","watch":"Repeated Reset returns to the same initial field."}
   ],
   "07": [
-    {"control":"Epochs","changes":"The optimization-pass count that will be used by the next Train action.","fixed":"Current model architecture and deterministic dataset recipe.","watch":"Changing it clears previous training/held-out measurements because they no longer describe the selected setting."},
-    {"control":"Recurrent steps","changes":"Rebuilds the model with the shared 3×3 local update reused for the selected number of steps.","fixed":"12D state width and relation task.","watch":"Parameter count/step count update; previous training metrics are cleared until the rebuilt model is trained."},
-    {"control":"Train","changes":"Optimizes the current seeded model on 768 deterministic near-distance training examples for the selected epoch count.","fixed":"Epoch and recurrent-step controls are locked during fitting so displayed settings cannot diverge from the run.","watch":"Training loss/accuracy, train time, and held-out accuracy at distances 1–8."},
-    {"control":"New seeded model","changes":"Advances to the next deterministic initialization seed and rebuilds the model.","fixed":"Task and current epoch/recurrent-step selections.","watch":"Training measurements clear; the untrained model can still be inspected on deterministic examples."},
-    {"control":"Inspect step","changes":"Only which saved recurrent state from the current inference trace is projected to the canvas.","fixed":"Model parameters, example, and final prediction.","watch":"Latent projection from writer state through the recurrent depth."},
-    {"control":"Use distance 5–8 example","changes":"Chooses a farther deterministic held-out marker pair instead of a distance-2–4 pair for the displayed trace.","fixed":"Current model.","watch":"Truth, distance, class probabilities, prediction, and trace."},
-    {"control":"Shuffle cells in displayed trace","changes":"Permutes spatial cells inside this one inference trace before each recurrent update.","fixed":"Training procedure and learned parameters.","watch":"Changed prediction/trace is a post-training intervention, not evidence from a separately trained topology."},
-    {"control":"New held-out example","changes":"Advances to another deterministic held-out relation example.","fixed":"Current model and aggregate held-out measurements.","watch":"Prediction, four class scores, truth, marker distance, and trace."}
+    {
+      "control": "Epochs",
+      "changes": "The optimization-pass count that will be used by the next Train action.",
+      "fixed": "Current model architecture and deterministic dataset recipe.",
+      "watch": "Changing it clears previous training/held-out measurements because they no longer describe the selected setting."
+    },
+    {
+      "control": "Recurrent steps",
+      "changes": "Rebuilds the model with the shared 3×3 local update reused for the selected number of steps.",
+      "fixed": "12D state width and relation task.",
+      "watch": "Parameter count/step count update; previous training metrics are cleared until the rebuilt model is trained."
+    },
+    {
+      "control": "Train",
+      "changes": "Optimizes the current seeded model on the selected near-distance training set for the selected epoch count.",
+      "fixed": "Epoch and recurrent-step controls are locked during fitting so displayed settings cannot diverge from the run.",
+      "watch": "Training loss/accuracy, train time, and accuracy by distance or sampled interval."
+    },
+    {
+      "control": "New seeded model",
+      "changes": "Advances to the next deterministic initialization seed and rebuilds the model.",
+      "fixed": "Task and current epoch/recurrent-step selections.",
+      "watch": "Training measurements clear; the untrained model can still be inspected on deterministic examples."
+    },
+    {
+      "control": "Inspect step",
+      "changes": "Only which saved recurrent state from the current inference trace is projected to the canvas.",
+      "fixed": "Model parameters, example, and final prediction.",
+      "watch": "Latent projection from writer state through the recurrent depth."
+    },
+    {
+      "control": "Use distance 5–8 example",
+      "changes": "Chooses a farther deterministic held-out marker pair instead of a distance-2–4 pair for the displayed trace.",
+      "fixed": "Current model.",
+      "watch": "Truth, distance, class probabilities, prediction, and trace."
+    },
+    {
+      "control": "Shuffle cells in displayed trace",
+      "changes": "Permutes spatial cells inside this one inference trace before each recurrent update.",
+      "fixed": "Training procedure and learned parameters.",
+      "watch": "Changed prediction/trace is a post-training intervention, not evidence from a separately trained topology."
+    },
+    {
+      "control": "New held-out example",
+      "changes": "Advances to another deterministic held-out relation example.",
+      "fixed": "Current model and aggregate held-out measurements.",
+      "watch": "Prediction, four class scores, truth, marker distance, and trace."
+    },
+    {
+      "control": "Sampling and evaluation",
+      "changes": "Select the balanced protocol or replay the earlier 640-example random-label protocol with seeded draws and shuffled epochs.",
+      "fixed": "12×12 input, shared layers, current seed and distance intervals. Switching resets the model.",
+      "watch": "Balanced mode averages scores by distance. The earlier method samples 128 tests per interval. Both can repeat training arrangements."
+    }
   ],
   "08": [
     {"control":"Operation","changes":"Which exact binary operator will run: NOT, 3×3 dilation, or binary neighborhood edge detection.","fixed":"The same deterministic 64×64 source is supplied to CPU and GPU implementations.","watch":"No computation occurs until Run CPU + WebGPU is pressed."},

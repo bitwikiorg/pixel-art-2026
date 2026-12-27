@@ -1,5 +1,7 @@
 ---
 layout: default
+scripts:
+  - /assets/js/discovery.js
 title: Experiments
 description: Controlled experiments in binary and color information, coding, representation, memory, computation, learning, comparison, generation, and artificial-life mechanics.
 ---
@@ -7,6 +9,13 @@ description: Controlled experiments in binary and color information, coding, rep
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a><span>›</span><span>Experiments</span></nav>
   <header class="library-hero compact-library"><div class="library-kicker">Controlled experiments</div><h1>What can a pixel-addressed field represent, preserve, compute, learn, and generate?</h1><p class="hero-deck">The experimental progression begins with exact carriers and coding, changes the internal object at each address, adds computation and memory, introduces learned models and matched comparisons, then moves to generative descriptions and inherited controllers.</p></header>
 
+  <div class="lab-controls">
+    <label>Find an experiment <input type="search" data-search></label>
+    <label>Group <select data-topic><option value="">All groups</option>
+      {% for group in site.data.experiment_groups %}<option value="{{ group.id }}">{{ group.title }}</option>{% endfor %}
+    </select></label>
+    <output role="status" data-result-count></output>
+  </div>
   <nav class="experiment-path" aria-label="Experiment progression">
     {% for group in site.data.experiment_groups %}<a href="#{{ group.id }}"><small>0{{ forloop.index }}</small><strong>{{ group.title }}</strong><span>{{ group.short }}</span></a>{% endfor %}
   </nav>
@@ -16,7 +25,7 @@ description: Controlled experiments in binary and color information, coding, rep
       <div class="atlas-group-heading"><span>0{{ forloop.index }}</span><div><h2>{{ group.title }}</h2><p>{{ group.short }}</p></div></div>
       <div class="atlas-list">
         {% for id in group.ids %}{% assign exp = site.data.experiments | where: "id", id | first %}
-        <a class="atlas-row" href="{{ exp.url | relative_url }}"><span class="atlas-id">{{ exp.id }}</span><h3>{{ exp.title }}</h3><p>{{ exp.shows }}</p><span class="atlas-measure">{{ exp.status_label }}<br>{{ exp.measure }}</span></a>
+        <a class="atlas-row" data-keywords="{{ exp.operation | escape }} {{ exp.measure | escape }}" href="{{ exp.url | relative_url }}"><span class="atlas-id">{{ exp.id }}</span><h3>{{ exp.title }}</h3><p>{{ site.data.questions[exp.id] }} {{ exp.shows }}</p><span class="atlas-measure">{{ exp.status_label }}<br>{{ exp.measure }}</span></a>
         {% endfor %}
       </div>
     </section>

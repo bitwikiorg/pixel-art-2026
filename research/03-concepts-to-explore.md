@@ -317,3 +317,17 @@ observe candidate role
 ```
 
 A causal role is credible when the intervention changes the output in a repeatable and mechanism-specific way.
+
+## Grouping and scale reuse
+
+Compare a flat 32×32 field, a field with 8×8 and 4×4 regional levels plus global state, and a model with equally sized random groups. Measure accuracy, updates to solution and compute together. Within the hierarchical model, tie the update weights across scales, then repeat with independent weights. This separates the benefit of grouping from reuse of an operator.
+
+<details class="definition-drawer"><summary>Earlier formulations and sources</summary>
+<p>These are historical texts. Experiment numbers, status labels and claims refer to their own edition.</p>
+<ul>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/research/concepts.md">1. Learned semantic geography · 2. Stable addresses vs Cartesian geometry</a> · <code>817b442</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/03-concepts-to-explore/d638519-03-concepts-to-explore.md">Semantic topology {#semantic-topology} · Purposeful cell and region roles</a> · <code>d638519</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/03-concepts-to-explore/0fcf120-03-concepts-to-explore.md">Pixel interpretation itself · Semantic topology {#semantic-topology}</a> · <code>0fcf120</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/03-concepts-to-explore/c87c6bc-03-concepts-to-explore.md">Pixel interpretation itself · Semantic topology {#semantic-topology}</a> · <code>c87c6bc</code></li>
+</ul>
+</details>

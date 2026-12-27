@@ -258,3 +258,15 @@ internal-token attention vs field attention
 ```
 
 Each step should earn its additional state and compute against a simpler alternative.
+
+## A shared-field failure case
+
+Use one field throughout the [carrier editor]({{ '/carrier/' | relative_url }}). Encode TEST, store the pattern and query (4,4). The motif code uses 217 bits and reconstructs exactly. The 4,096-dimensional vector predicts 1 at an address whose value is 0. Change the source and repeat. This is a failure case for a particular binding and readout, not a general error rate.
+
+<details class="definition-drawer"><summary>Earlier formulations and sources</summary>
+<p>These are historical texts. Experiment numbers, status labels and claims refer to their own edition.</p>
+<ul>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/research/primitive-map.md">The working primitive set · 1. Pixels as a data channel</a> · <code>f7aa2d0</code></li>
+<li><a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/history/editions/10-pixel-photon-primitives/4d3f336-10-pixel-photon-primitives.md">Carrier and channel · Reliability</a> · <code>4d3f336</code></li>
+</ul>
+</details>
