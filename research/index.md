@@ -4,56 +4,50 @@ title: Research
 description: "Multidimensional Pixel Fields: representation, computation, memory, compression, topology, geometry, learning, color, light, generation, artificial life, and recursive systems."
 ---
 <div class="page-shell library-page" data-library-page="research">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a><span>›</span><span>Research</span></nav>
-
-  <header class="library-hero compact-library">
-    <div class="library-kicker">Multidimensional Pixel Fields</div>
-    <h1>What computational object should occupy a spatial address?</h1>
-    <p class="hero-deck">A computational pixel can be studied as stored state, a generated state, a recurrent process, a memory location, a communication node, a semantic role, or a projection of richer hidden structure. Each interpretation adds specific resources and specific measurements.</p>
-  </header>
-
+  <h1>Research</h1>
+  <input type="search" aria-label="Search research" placeholder="Search research" data-search>
   <div class="library-map" aria-label="Research domains">
     <section class="library-map-row" id="research-foundations">
       <div class="library-map-label"><small>01</small><h2>Foundations & measurement</h2></div>
       <div class="library-link-grid">
-        <a class="library-link-card" href="{{ '/research/00-research-thesis/' | relative_url }}"><strong>Research thesis</strong><span>Computational pixels, information accounting, the Pixel Photon analogy, and falsifiable research questions.</span></a>
-        <a class="library-link-card" href="{{ '/research/11-color-light-state/' | relative_url }}"><strong>Color, light & pixel state</strong><span>Stored color, derived color coordinates, physical optical measurements, and assigned computational semantics.</span></a>
-        <a class="library-link-card" href="{{ '/research/02-experiment-protocol/' | relative_url }}"><strong>Experimental method</strong><span>Controls, repeated seeds, matched resources, exact reconstruction, causal interventions, and evidence boundaries.</span></a>
-        <a class="library-link-card" href="{{ '/research/04-references/' | relative_url }}"><strong>References</strong><span>Primary papers, standards, measurement sources, and implementation lineages.</span></a>
+        <a class="library-link-card" href="{{ '/research/00-research-thesis/' | relative_url }}"><strong>Research thesis</strong><span>What can a pixel store, and how much information does it contain?</span></a>
+        <a class="library-link-card" href="{{ '/research/11-color-light-state/' | relative_url }}"><strong>Color, light & pixel state</strong><span>Which properties of light can we recover from an RGB value?</span></a>
+        <a class="library-link-card" href="{{ '/research/02-experiment-protocol/' | relative_url }}"><strong>Experimental method</strong><span>How do repeated trials and matched budgets affect comparisons?</span></a>
+        <a class="library-link-card" href="{{ '/research/04-references/' | relative_url }}"><strong>References</strong><span>Papers, standards and technical specifications.</span></a>
       </div>
     </section>
 
     <section class="library-map-row" id="research-representation">
       <div class="library-map-label"><small>02</small><h2>Representation & computation</h2></div>
       <div class="library-link-grid">
-        <a class="library-link-card" href="{{ '/research/10-pixel-photon-primitives/' | relative_url }}"><strong>Pixel primitive map</strong><span>Bits, RGB, indexed color, vectors, tensors, token sets, memory objects, subfields, GPU state, and hypervectors.</span></a>
-        <a class="library-link-card" href="{{ '/research/05-neural-architecture/' | relative_url }}"><strong>Local neural field</strong><span>Vector-valued state, shared local operators, recurrence, communication radius, and weak readout.</span></a>
-        <a class="library-link-card" href="{{ '/research/01-prior-art/' | relative_url }}"><strong>Related architectures</strong><span>Neural Cellular Automata, recurrent convolution, graph message passing, discrete representation, and structured memory.</span></a>
-        <a class="library-link-card" href="{{ '/research/03-concepts-to-explore/' | relative_url }}"><strong>Open mechanisms</strong><span>Semantic topology, specialization, inner versus field attention, recursive fields, learned routing, and causal inspection.</span></a>
+        <a class="library-link-card" href="{{ '/research/10-pixel-photon-primitives/' | relative_url }}"><strong>Pixel primitive map</strong><span>Compare the storage costs of bits, colors, tensors and nested fields.</span></a>
+        <a class="library-link-card" href="{{ '/research/05-neural-architecture/' | relative_url }}"><strong>Local neural field</strong><span>How far can a signal travel after a fixed number of local updates?</span></a>
+        <a class="library-link-card" href="{{ '/research/01-prior-art/' | relative_url }}"><strong>Related architectures</strong><span>How do cellular automata and graph networks exchange information?</span></a>
+        <a class="library-link-card" href="{{ '/research/03-concepts-to-explore/' | relative_url }}"><strong>Open questions</strong><span>When does the location of a memory affect retrieval?</span></a>
       </div>
     </section>
 
     <section class="library-map-row" id="research-memory">
       <div class="library-map-label"><small>03</small><h2>Memory, compression & geometry</h2></div>
       <div class="library-link-grid">
-        <a class="library-link-card" href="{{ '/research/07-memory-compression/' | relative_url }}"><strong>Memory & compression</strong><span>Persistence, retrieval, quantization, rate–utility, side information, damage recovery, and collections of fields.</span></a>
-        <a class="library-link-card" href="{{ '/research/08-geometry-vsa/' | relative_url }}"><strong>Geometry & VSA</strong><span>Grid distance, semantic distance, hyperbolic hierarchy, binding, bundling, and distributed high-dimensional codes.</span></a>
+        <a class="library-link-card" href="{{ '/research/07-memory-compression/' | relative_url }}"><strong>Memory & compression</strong><span>How many bits does recovery require, including the decoder?</span></a>
+        <a class="library-link-card" href="{{ '/research/08-geometry-vsa/' | relative_url }}"><strong>Geometry & vector representations</strong><span>How does distance on a grid differ from similarity between vectors?</span></a>
       </div>
     </section>
 
     <section class="library-map-row" id="research-generation">
       <div class="library-map-label"><small>04</small><h2>Generation & artificial life</h2></div>
       <div class="library-link-grid">
-        <a class="library-link-card" href="{{ '/research/12-generative-pixel-engineering/' | relative_url }}"><strong>Generative pixel engineering</strong><span>Seeds, morphology grammars, local rules, shaders, vector fields, palettes, layers, and shared decoders.</span></a>
-        <a class="library-link-card" href="{{ '/research/13-pixel-organisms-artificial-life/' | relative_url }}"><strong>Pixel organisms</strong><span>Genomes, phenotypes, recurrent controllers, physiology, environments, mutation, selection, and causal behavior.</span></a>
+        <a class="library-link-card" href="{{ '/research/12-generative-pixel-engineering/' | relative_url }}"><strong>Generative pixel engineering</strong><span>How can a short seed specify a detailed shape?</span></a>
+        <a class="library-link-card" href="{{ '/research/13-pixel-organisms-artificial-life/' | relative_url }}"><strong>Pixel organisms</strong><span>Which mutations change movement, appearance or survival?</span></a>
       </div>
     </section>
 
     <section class="library-map-row" id="research-learning">
       <div class="library-map-label"><small>05</small><h2>Learning & frontier</h2></div>
       <div class="library-link-grid">
-        <a class="library-link-card" href="{{ '/research/06-learning-and-training/' | relative_url }}"><strong>Learning & training</strong><span>Optimization for vector, tensor, token, recurrent, memory, quantized, recursive, and semantically organized state.</span></a>
-        <a class="library-link-card" href="{{ '/research/09-current-frontier/' | relative_url }}"><strong>Current frontier</strong><span>Recent recurrence, Neural Cellular Automata, cellular reasoning tasks, and ARC-style abstraction.</span></a>
+        <a class="library-link-card" href="{{ '/research/06-learning-and-training/' | relative_url }}"><strong>Learning & training</strong><span>How do cells learn rules that work on unfamiliar inputs?</span></a>
+        <a class="library-link-card" href="{{ '/research/09-current-frontier/' | relative_url }}"><strong>Reasoning and abstraction</strong><span>Can repeated computation solve unfamiliar patterns in ARC tasks?</span></a>
       </div>
     </section>
   </div>

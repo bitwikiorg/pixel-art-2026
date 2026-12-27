@@ -1,0 +1,20 @@
+<div class="catalog">
+<div class="finder">
+<input data-search type="search" aria-label="Search experiments" placeholder="Search experiments">
+<select aria-label="Filter by topic" data-topic><option value="">All topics</option>{% for group in site.data.experiment_groups %}<option value="{{ group.id }}">{{ group.title }}</option>{% endfor %}</select>
+</div>
+{% for group in site.data.experiment_groups %}
+<section id="{{ group.id }}" class="collection">
+<h2>{{ group.title }}</h2>
+<div>
+{% for id in group.ids %}
+{% assign entry = site.data.experiments | where: "id", id | first %}
+<a class="entry" href="{{ entry.url | relative_url }}" data-keywords="{{ entry.measure | escape }} {{ entry.operation | escape }}">
+<canvas aria-hidden="true" width="36" height="36" data-pattern="{{ id }}"></canvas>
+<span><strong>{{ entry.title }}{% if site.data.experiment_wiring[id].mode == 'recorded' %} · Recorded results{% endif %}</strong>{{ site.data.questions[id] }}</span><b aria-hidden="true">↗</b>
+</a>
+{% endfor %}
+</div>
+</section>
+{% endfor %}
+</div>

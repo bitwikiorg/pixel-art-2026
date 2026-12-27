@@ -99,5 +99,43 @@
     {"control":"Reset","changes":"Reconstructs the exact deterministic initial field from seed 20260815 and clears history/step count.","fixed":"Current slider/toggle settings.","watch":"The initial field and metrics reproduce exactly."},
     {"control":"Zero 8×8 region","changes":"Sets all eight state channels to zero for addresses x=10..17, y=10..17.","fixed":"Every other address and the update rule.","watch":"Immediate diagnostic change and subsequent fixed-rule response; this is not semantic regeneration."},
     {"control":"Export diagnostics JSON","changes":"Does not alter field state; serializes current seed, grid/state size, step, settings, and displayed diagnostics into a JSON download.","fixed":"The running experiment state.","watch":"Exported values should match the currently displayed controls/metrics."}
-  ]
+  ],
+  "13": [
+  {
+    "control": "Seed and Generate",
+    "changes": "Generates a body from the seed.",
+    "fixed": "Decoder",
+    "watch": "Genome and radius"
+  },
+  {
+    "control": "Mutate",
+    "changes": "Flips one to three inherited bits.",
+    "fixed": "Genome length",
+    "watch": "Bit distance and shape"
+  },
+  {
+    "control": "Mode",
+    "changes": "Enables or disables feedback.",
+    "fixed": "Genome",
+    "watch": "Hidden state"
+  },
+  {
+    "control": "Tempo",
+    "changes": "Scales the time step.",
+    "fixed": "Genome",
+    "watch": "Motion speed"
+  },
+  {
+    "control": "Pause",
+    "changes": "Stops or resumes motion.",
+    "fixed": "Genome",
+    "watch": "Frame"
+  },
+  {
+    "control": "Reset time and state",
+    "changes": "Restarts the dynamics.",
+    "fixed": "Genome",
+    "watch": "Initial shape"
+  }
+]
 }

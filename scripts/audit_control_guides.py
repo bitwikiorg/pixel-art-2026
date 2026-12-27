@@ -24,6 +24,7 @@ GUIDE_COVERAGE = {
     "10": [],
     "11": [["#genomeSeed", "#genomeGenerate"], ["#genomeMutate"], ["#genomeParentB"], ["#genomeCross"], ["#genomeInterpolate"], ["#genomeDamage"], ["#genomeRegenerate"]],
     "12": [["#organismSeed", "#organismGenerate"], ["#organismWorldSeed"], ["#organismSteps"], ["#organismRun"], ["#organismMutate"], ["#organismSelect"]],
+    "13": [["#mathOrgSeed", "#mathOrgGenerate"], ["#mathOrgMutate"], ["#mathOrgMode"], ["#mathOrgTempo"], ["#mathOrgPause"], ["#mathOrgReset"]],
     "A1": [["#coupling"], ["#memory"], ["#hierarchy"], ["#shuffle"], ["#runBtn"], ["#stepBtn"], ["#resetBtn"], ["#damageBtn"], ["#exportBtn"]],
 }
 

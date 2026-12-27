@@ -1,0 +1,119 @@
+:root{--ink:#142333;--muted:#465664;--line:#d2d8d6;--green:#006a60;--green2:#00594f;--surface:#fff;--surface2:#edf3f0;--mono:ui-monospace,monospace;--sans:Arial,sans-serif;--bg:#fafaf6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.6 var(--sans);overflow-wrap:anywhere}
+a{color:var(--green2);text-underline-offset:4px}
+a:hover{color:#af3718}
+:focus-visible{outline:3px solid #be471b;outline-offset:4px}
+.skip-link{position:absolute;top:-100px;background:white;padding:10px;z-index:5}
+.skip-link:focus{top:0}
+.header-inner,main,footer{width:min(1160px,91%);margin:auto}
+.site-header{position:relative;background:var(--bg);border-bottom:1px solid var(--line);z-index:3}
+.header-inner,.brand,.top-nav,footer,.home-route,figcaption,.finder,.side-local-outline,.experiment-side-nav,.glossary-tools,.links{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.header-inner,footer,.experiment-side-nav{justify-content:space-between;padding:20px 0}
+.brand,.top-nav a,.entry,.library-link-card,.reference-card{text-decoration:none;color:var(--ink)}
+.brand{font-size:21px;letter-spacing:-.7px;gap:12px}
+.brand-mark{display:block;width:28px;height:28px;background:conic-gradient(#ec582e 25%,#142333 0 50%,#00786c 0 75%,#142333 0);clip-path:polygon(0 0,44% 0,44% 56%,100% 56%,100% 100%,56% 100%,56% 44%,0 44%)}
+.top-nav,.nav-toggle,footer,.side-local-outline,.experiment-side-nav,.glossary-tools{font:600 15px/1.5 var(--sans)}
+.top-nav a:hover,.top-nav .active{color:var(--green);text-decoration:underline;text-underline-offset:7px}
+.nav-toggle{display:none}
+main{padding:46px 0 72px}
+footer{border-top:1px solid var(--line)}
+h1,h2,h3,p{margin:0 0 16px}
+h1,h2,h3{line-height:1.13;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,64px)}
+h2{font-size:clamp(26px,3vw,36px)}
+h3{font-size:21px;letter-spacing:-.02em}
+.home-definition{display:grid;grid-template-columns: .92fr 1.08fr;align-items:center;gap:5%;padding:10px 0 48px}
+.home-definition h1{font-size:clamp(42px,5.6vw,78px);line-height:.99;letter-spacing:-.065em;margin-bottom:22px}
+.home-definition p,#overview p{font-size:clamp(18px,1.65vw,22px);line-height:1.48;color:var(--muted);max-width:55ch}
+.home-route{margin-top:26px;font:bold 16px var(--sans)}
+.home-route a:first-child{background:var(--ink);color:white;border-radius:6px;padding:16px 20px;text-decoration:none}
+.home-route a:first-child:hover{background:var(--green)}
+figure{margin:0}
+#wave{display:block;width:100%;image-rendering:pixelated;border-radius:6px}
+figcaption{font:14px var(--mono);margin-top:14px;gap:14px}
+figcaption input{flex:1;accent-color:var(--green)}
+output{width:4ch;text-align:right}
+.home-map,.home-library-grid{border-top:2px solid var(--ink);padding:34px 0}
+@media(min-width:920px){.home-map>h2{float:left;margin-top:4px}.home-map .finder{justify-content:flex-end}}
+.finder{gap:12px}
+input[data-search],.finder select{background:white;color:var(--ink);font:16px var(--sans);padding:13px 15px;border:1px solid #97a5a6;border-radius:6px;max-width:100%}
+input[data-search]{width:min(100%,350px)}
+[role=status]:empty{display:none}
+.collection,.library-map-row{display:grid;grid-template-columns:26% 1fr;gap:3%;border-top:1px solid var(--line);margin-top:30px;padding-top:12px}
+.collection h2,.library-map-label h2{font-size:23px;margin-top:20px}
+.entry,.library-link-card,.glossary-card,.reference-card{display:block;padding:18px 0;font-size:16px;color:var(--muted)}
+.entry{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:18px}
+.entry canvas{width:44px;image-rendering:pixelated;background:#edf0ec}
+.entry strong,.library-link-card strong,.reference-card strong{display:block;color:var(--ink);font-size:19px;letter-spacing:-.02em}
+.entry:hover strong,.library-link-card:hover strong,.reference-card:hover strong{text-decoration:underline;color:var(--green)}
+.entry+.entry,.glossary-card+.glossary-card,.library-link-card+.library-link-card,.reference-card+.reference-card{border-top:1px solid var(--line)}
+.home-library-grid .home-boundary{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.library-map-label small{display:none}
+.glossary-tools,.links{margin-top:15px;gap:10px 18px;font-size:15px}
+.glossary-card h3{margin-bottom:6px;color:var(--ink)}
+.glossary-card p{max-width:72ch;margin-bottom:6px}
+:target{scroll-margin-top:20px}
+.glossary-card:target{background:#fff1d7}
+.reader{display:grid;grid-template-columns:245px minmax(0,750px);gap:7%}
+.reader aside{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto;font-size:15px}
+#contents a,.side-group-nav a{display:block;text-decoration:none;padding:6px 0;color:var(--muted)}
+#contents a:hover,.side-group-nav a:hover{text-decoration:underline}
+#contents{margin-top:16px}
+.prose{font-size:18px;line-height:1.72}
+.prose h1{font-size:clamp(36px,4.2vw,54px)}
+.prose h2{margin-top:44px;font-size:29px;border-top:1px solid var(--line);padding-top:24px}
+.prose h3{margin-top:30px;line-height:1.35}
+.prose article{font-size:16px}
+pre,table{display:block;max-width:100%;overflow:auto}
+pre{padding:18px;background:#edf1ef;font:15px/1.6 var(--mono)}
+td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+.experiment-side-nav{padding-top:0}
+.side-group-nav{position:relative}
+.side-group-nav[open]{width:100%;columns:3}
+.side-group-nav h3{margin:14px 0 4px;font-size:17px}
+.side-local-outline{padding:12px 0;border-block:1px solid var(--line);margin:25px 0}
+summary{font-weight:600;cursor:pointer;color:var(--green2)}
+.experiment-shell>details,.experiment-content>details,.experiment-shell>section:not(#apparatus){border-top:1px solid var(--line);padding:20px 0}
+.experiment-content{margin-bottom:24px}
+.experiment-content :is(.lab-label,.lab-explain,.lab-status,.lab-controls label,.kicker,small,.btn,.metric span){font-size:14px;line-height:1.5}
+.experiment-content :is(input,select,textarea,button,canvas,img){max-width:100%}
+.experiment-content h2,.experiment-shell>section h2{font-size:25px}
+.control-guide-row,.evidence-panel,.result-outline,.definition-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:20px;padding:16px 0}
+.control-guide-row{border-top:1px solid var(--line);font-size:16px}
+.method-outline li{margin-bottom:14px}
+.method-outline span{display:block}
+@media(max-width:900px){
+.nav-toggle{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--ink)}
+.nav-toggle svg{width:21px}
+.top-nav{display:none}
+.nav-open .top-nav{display:grid;width:100%;gap:14px}
+.home-definition,.reader,.collection,.library-map-row{grid-template-columns:1fr;gap:12px}
+.home-definition{gap:30px;padding:0 0 32px}
+.reader aside{position:static;max-height:none}
+#contents{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+.collection h2,.library-map-label h2{margin:12px 0 0}
+main{padding-top:28px}
+.finder>*{flex:1 1 265px}
+.side-group-nav[open]{columns:1}
+.experiment-content :is(.lab-grid,.pixel-universe-grid,.neural-grid,.lab-two,.lab-three,.canvas-triplet,.canvas-pair,.state-specimen-grid){grid-template-columns:minmax(0,1fr)}
+.entry{grid-template-columns:34px 1fr auto;gap:12px}
+.entry canvas{width:34px}
+.side-local-outline{gap:10px 16px}
+}
+.mode{display:block;margin-bottom:12px;font:600 13px var(--mono);letter-spacing:.06em;color:var(--green)}
+.experiment-shell .side-local-outline a,.experiment-side-nav>a{white-space:nowrap}
+.experiment-content .pixel-mode{font-size:14px}
+.experiment-content .panel,.experiment-content .lab-card,.experiment-content .lab-module{min-width:0;max-width:100%}
+@media(max-width:900px){
+.experiment-side-nav{gap:12px}
+.side-local-outline{font-size:14px;gap:8px 12px}
+.pixel-mode-list{display:flex;flex-wrap:wrap;gap:6px}
+.pixel-mode-list button{width:auto;padding:9px}
+#overview h1{font-size:34px}
+}
+.experiment-content{--exp-accent:#006a60;--mint:#dff4e9;--amber:#fff2d7}
+.experiment-content .overlay-label{background:#10251e;color:#fff;padding:4px 7px;font-size:12px}
+.experiment-content .pixel-mode.active{background:var(--mint)}
+.experiment-content .lab-canvas-wrap:has(.overlay-label){padding-top:40px}

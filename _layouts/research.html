@@ -1,11 +1,7 @@
 ---
 layout: default
 ---
-<div class="page-shell research-page">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a><span>›</span><a href="{{ '/research/' | relative_url }}">Research</a><span>›</span><span>{{ page.title }}</span></nav>
-  <div class="research-layout">
-    <article class="prose reading-card">{{ content }}
-      <nav class="reading-next" aria-label="Related material"><a href="{{ '/research/' | relative_url }}">Research</a><a href="{{ '/experiment/' | relative_url }}">Experiments</a><a href="{{ '/glossary/' | relative_url }}">Glossary</a></nav>
-    </article>
-  </div>
+<div class="reader">
+<aside><a href="{{ '/research/' | relative_url }}">← Research</a><nav aria-label="Contents" id="contents"></nav></aside>
+<article class="prose">{{ content }}</article>
 </div>

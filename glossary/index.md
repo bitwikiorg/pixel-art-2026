@@ -4,12 +4,8 @@ title: Glossary
 description: Operational definitions for multidimensional pixel fields, representation, learning, memory, coding, geometry, color, and evaluation, with academic and reference links.
 ---
 <div class="page-shell library-page" data-library-page="glossary">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a><span>›</span><span>Glossary</span></nav>
-
-  <header class="library-hero compact-library">
-    <div class="library-kicker">Operational definitions + sources</div>
-    <h1>Glossary</h1>
-    <p class="hero-deck">Terms are defined by the state, operation, resource, or measurement they refer to. External links point to standards, primary research, Scholarpedia, Distill, or Wikipedia. Project-specific terms are marked by their internal research source rather than presented as established terminology.</p>
+  <header><h1>Glossary</h1>
+  <input type="search" aria-label="Search terms and definitions" placeholder="Search terms and definitions" data-search>
     <nav class="glossary-tools" aria-label="Glossary groups"><a href="#glossary-core">Core state</a><a href="#glossary-compute">Computation</a><a href="#glossary-memory">Memory & coding</a><a href="#glossary-color">Color & light</a><a href="#glossary-geometry">Geometry</a><a href="#glossary-evaluation">Evaluation</a></nav>
   </header>
 
@@ -17,6 +13,7 @@ description: Operational definitions for multidimensional pixel fields, represen
     <section class="library-map-row glossary-family" id="glossary-core">
       <div class="library-map-label"><small>01</small><h2>Core state</h2></div>
       <div class="glossary-card-grid">
+<article class="glossary-card" id="mpf"><h3>Multidimensional pixel field (MPF)</h3><p>A set of addresses where each location holds a computational object. A display maps that object to a visible color.</p><a href="{{ '/research/00-research-thesis/' | relative_url }}">Research thesis</a></article>
         <article class="glossary-card" id="carrier"><h3>Carrier</h3><p>The finite state used to represent or transmit information. In the binary baseline, one spatial address carries one source bit.</p><div class="links"><a class="internal-ref" href="{{ '/carrier/' | relative_url }}">Binary carrier</a><a class="external-ref" href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">Shannon 1948</a></div></article>
         <article class="glossary-card" id="computational-pixel"><h3>Computational pixel <small>· project definition</small></h3><p>A spatial address plus finite carrier or computational state plus an interpretation. The internal object is not restricted to visible RGB.</p><div class="links"><a class="internal-ref" href="{{ '/learn/' | relative_url }}">Foundations</a><a class="external-ref" href="https://en.wikipedia.org/wiki/Pixel">Pixel · Wikipedia</a></div></article>
         <article class="glossary-card" id="source-information"><h3>Source information</h3><p>Independent information supplied before derived representations, hidden state, model parameters, metadata, or side information are added.</p><div class="links"><a class="internal-ref" href="{{ '/research/00-research-thesis/' | relative_url }}">Research thesis</a><a class="external-ref" href="https://en.wikipedia.org/wiki/Information_theory">Information theory · Wikipedia</a></div></article>
@@ -29,6 +26,9 @@ description: Operational definitions for multidimensional pixel fields, represen
     <section class="library-map-row glossary-family" id="glossary-compute">
       <div class="library-map-label"><small>02</small><h2>Computation & learning</h2></div>
       <div class="glossary-card-grid">
+<article class="glossary-card" id="weight-space"><h3>Weight space</h3><p>The possible parameter settings of a neural network. Changing an input can change activations while the network stays at the same point in weight space.</p><a href="https://arxiv.org/abs/2406.09997">Source ↗</a></article>
+<article class="glossary-card" id="asynchronous"><h3>Asynchronous update</h3><p>An update that can occur without waiting for every other cell to finish a common step. Update order can affect the result.</p><a href="https://doi.org/10.1093/comjnl/bxs129">Source ↗</a></article>
+<article class="glossary-card" id="actor"><h3>Actor</h3><p>An object that receives messages and determines how to respond. Two actors can process the same message in different ways.</p><a href="https://ijcai.org/proceedings/1973/31">Source ↗</a></article>
         <article class="glossary-card" id="nca"><h3>Neural Cellular Automaton (NCA)</h3><p>A differentiable cellular system with vector-valued cells and a learned local update rule applied recurrently.</p><div class="links"><a class="external-ref" href="https://distill.pub/2020/growing-ca/">Growing NCA · Distill</a><a class="external-ref" href="https://www.scholarpedia.org/article/Cellular_automata">Cellular automata · Scholarpedia</a></div></article>
         <article class="glossary-card" id="recurrence"><h3>Recurrence</h3><p>Reusing state through time so a new state depends on previous state. Recurrence can propagate information, preserve memory, or allocate iterative computation.</p><div class="links"><a class="external-ref" href="https://www.scholarpedia.org/article/Recurrent_neural_networks">Recurrent neural networks · Scholarpedia</a></div></article>
         <article class="glossary-card" id="attention"><h3>Attention</h3><p>A weighted interaction mechanism in which queries determine how strongly keys and values contribute to an update. It may act inside one pixel or between pixels.</p><div class="links"><a class="external-ref" href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a></div></article>

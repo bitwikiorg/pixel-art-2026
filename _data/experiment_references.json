@@ -61,5 +61,17 @@
     {"title":"Cellular automata · Scholarpedia","url":"https://www.scholarpedia.org/article/Cellular_automata","note":"Background on local state-transition systems and repeated neighborhood updates."},
     {"title":"Growing Neural Cellular Automata · Distill","url":"https://distill.pub/2020/growing-ca/","note":"Learned local recurrent fields; useful contrast with this hand-designed fixed-rule mechanics experiment."},
     {"title":"Open mechanisms","url":"/research/03-concepts-to-explore/","note":"Where fixed local dynamics connect to later learned routing, recursion, topology, and causal intervention experiments."}
-  ]
+  ],
+  "13": [
+  {
+    "title": "Generative pixel models",
+    "url": "/research/12-generative-pixel-engineering/",
+    "note": "How a short description produces an image."
+  },
+  {
+    "title": "Pixel organisms",
+    "url": "/research/13-pixel-organisms-artificial-life/",
+    "note": "Inherited traits and transient state."
+  }
+]
 }

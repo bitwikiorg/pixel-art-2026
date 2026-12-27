@@ -15,7 +15,7 @@
       navToggle.addEventListener('click', () => setOpen(!header.classList.contains('nav-open')));
       header.querySelectorAll('.top-nav a').forEach(link => link.addEventListener('click', () => setOpen(false)));
       document.addEventListener('keydown', event => { if (event.key === 'Escape') setOpen(false); });
-      window.addEventListener('resize', () => { if (window.innerWidth >= 840) setOpen(false); });
+      window.addEventListener('resize', () => { if (window.innerWidth > 900) setOpen(false); });
     }
 
     const filterButtons = [...document.querySelectorAll('[data-research-filter]')];

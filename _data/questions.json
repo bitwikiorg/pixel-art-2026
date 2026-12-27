@@ -1,0 +1,17 @@
+{
+  "01": "How many bytes store a 16 \u00d7 16 black-and-white image?",
+  "01C": "How does a shared palette change storage costs?",
+  "02": "Which errors can a Hamming code repair?",
+  "03": "Can a damaged pattern recover from memory?",
+  "04": "When does reusing tiles save space?",
+  "05": "How accurately can a vector recall a bound pair?",
+  "06": "What can a pixel hold beyond its color?",
+  "07": "Can local updates learn the relative positions of two markers?",
+  "08": "How does a GPU update a grid in parallel?",
+  "09": "Can a model predict missing pixels?",
+  "10": "How do different representations compare under different resource limits?",
+  "11": "How does a bit flip change a generated body?",
+  "12": "Which inherited traits help an organism survive?",
+  "13": "How does feedback change a moving shape?",
+  "A1": "How do local changes spread across a field?"
+}

@@ -39,6 +39,7 @@ jobs:
           node scripts/test-masked-reconstruction.js
           node scripts/test-pixel-genome.js
           node scripts/test-pixel-organism.js
+          node scripts/test-mathematical-organism.js
           node scripts/test-pixel-universe.js
           node scripts/test-field-dynamics.js
 

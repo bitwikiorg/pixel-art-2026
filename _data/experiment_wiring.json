@@ -12,5 +12,37 @@
   "10": {"mode":"recorded","root":null,"browser_js":[],"controls":[],"outputs":[]},
   "11": {"mode":"live","root":"data-genome-lab","browser_js":["assets/js/pixel-genome.js"],"controls":["#genomeSeed","#genomeGenerate","#genomeMutate","#genomeParentB","#genomeCross","#genomeInterpolate","#genomeDamage","#genomeRegenerate"],"outputs":["#genomeT","#genomeCanvas","#genomeHex","#genomeFamily","#genomeDescriptionBits","#genomeRasterBits","#genomeRatio","#genomeStatus"]},
   "12": {"mode":"live","root":"data-pixel-organism","browser_js":["assets/js/pixel-organism.js"],"controls":["#organismSeed","#organismWorldSeed","#organismSteps","#organismGenerate","#organismRun","#organismMutate","#organismSelect"],"outputs":["#organismStepsOut","#organismBodyCanvas","#organismArenaCanvas","#organismGenomeHex","#organismGeneration","#organismVision","#organismMoveCost","#organismFoodGain","#organismStartEnergy","#organismGenomeDistance","#organismBodyDistance","#organismScore","#organismHeldOut","#organismFood","#organismEnergy","#organismSurvival","#organismInputs","#organismHidden","#organismOutputs","#organismBrainWeights","#organismStatus"]},
-  "A1": {"mode":"live","root":"fieldCanvas","browser_js":["assets/js/field.js"],"controls":["#coupling","#memory","#hierarchy","#shuffle","#runBtn","#stepBtn","#resetBtn","#damageBtn","#exportBtn"],"outputs":["#stepCount","#fieldCanvas","#coherence","#energy","#occupancy","#stability"]}
+  "A1": {"mode":"live","root":"fieldCanvas","browser_js":["assets/js/field.js"],"controls":["#coupling","#memory","#hierarchy","#shuffle","#runBtn","#stepBtn","#resetBtn","#damageBtn","#exportBtn"],"outputs":["#stepCount","#fieldCanvas","#coherence","#energy","#occupancy","#stability"]},
+  "13": {
+  "mode": "live",
+  "root": "data-math-organism",
+  "browser_js": [
+    "assets/js/mathematical-organism.js"
+  ],
+  "controls": [
+    "#mathOrgSeed",
+    "#mathOrgGenerate",
+    "#mathOrgMutate",
+    "#mathOrgMode",
+    "#mathOrgTempo",
+    "#mathOrgPause",
+    "#mathOrgReset"
+  ],
+  "outputs": [
+    "#mathOrgTempoOut",
+    "#mathOrgCanvas",
+    "#mathOrgDistance",
+    "#mathOrgOccupied",
+    "#mathOrgH0",
+    "#mathOrgH1",
+    "#mathOrgGenome",
+    "#mathOrgStatus",
+    "#mathOrgRadius",
+    "#mathOrgK1",
+    "#mathOrgK2",
+    "#mathOrgAmp",
+    "#mathOrgWarp",
+    "#mathOrgPigment"
+  ]
+}
 }
