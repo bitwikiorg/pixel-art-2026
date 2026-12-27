@@ -44,7 +44,7 @@
       const proposal = delta.apply(local.apply(state));
       state = tf.layers.activation({ activation: 'tanh', name: `state_t${t + 1}` }).apply(tf.layers.add().apply([state, proposal]));
     }
-    const pooled = tf.layers.globalMaxPooling2d().apply(state);
+    const pooled = tf.layers.globalMaxPooling2d({}).apply(state);
     model = tf.model({ inputs: input, outputs: readout.apply(pooled), name: 'local_vector_relation_field' });
     model.compile({ optimizer: tf.train.adam(0.003), loss: 'categoricalCrossentropy', metrics: ['accuracy'] });
     layers = { writer, local, delta, readout, steps };

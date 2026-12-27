@@ -13,20 +13,59 @@
         if (label) label.textContent = open ? 'CLOSE' : 'MENU';
       };
       navToggle.addEventListener('click', () => setOpen(!header.classList.contains('nav-open')));
-      header.querySelectorAll('.top-nav a').forEach(link => link.addEventListener('click', () => setOpen(false)));
+      header.querySelectorAll('a.brand').forEach(link => link.addEventListener('click', () => setOpen(false)));
       document.addEventListener('keydown', event => { if (event.key === 'Escape') setOpen(false); });
       window.addEventListener('resize', () => { if (window.innerWidth >= 840) setOpen(false); });
     }
 
-    const filterButtons = [...document.querySelectorAll('[data-research-filter]')];
-    const researchCards = [...document.querySelectorAll('[data-research-tags]')];
-    filterButtons.forEach(btn => btn.addEventListener('click', () => {
-      const filter = btn.dataset.researchFilter;
-      filterButtons.forEach(b => b.classList.toggle('active', b === btn));
-      researchCards.forEach(card => {
-        const tags = (card.dataset.researchTags || '').split(/\s+/).filter(Boolean);
-        card.hidden = filter !== 'all' && !tags.includes(filter);
-      });
-    }));
+    const search = document.querySelector('[data-library-search]');
+    const topic = document.querySelector('[data-library-topic]');
+    if (search && topic) {
+      function filter() {
+        const words = search.value.trim().toLowerCase().split(/\s+/);
+        let count = 0;
+        document.querySelectorAll('[data-research-tags]').forEach(card => {
+          const show = (!topic.value || card.dataset.researchTags.split(' ').includes(topic.value))
+            && words.every(word => card.textContent.toLowerCase().includes(word));
+          card.style.display = show ? '' : 'none';
+          if (show) count++;
+        });
+        document.querySelectorAll('.library-map-row').forEach(row => {
+          const cards = [...row.querySelectorAll('[data-research-tags]')];
+          if (cards.length) row.style.display = cards.some(c => c.style.display !== 'none') ? '' : 'none';
+        });
+        document.querySelector('[data-library-count]').textContent = count + ' chapters';
+      }
+      search.addEventListener('input', filter);
+      topic.addEventListener('change', filter);
+      filter();
+    }
+    const aliases = new Map([
+      ['experiment/#pixelUniverseLab','experiment/interpretation/#apparatus'],
+      ['experiment/#neuralFieldLab','experiment/learned-local-field/#apparatus'],
+      ['experiment/#originalFieldLab','experiment/dynamics/#apparatus'],
+      ['experiment/#experimentMap','research/02-experiment-protocol/'],
+      ['carrier/#text-pixelizer','carrier/#carrierText'],
+      ['carrier/#corruption-channel','experiment/reliability/#apparatus'],
+      ['carrier/#associative-memory','experiment/memory/#apparatus'],
+      ['carrier/#motif-codec','experiment/motif-codec/#apparatus'],
+      ['carrier/#hypervector-field','experiment/hypervector/#apparatus'],
+      ['carrier/#pixel-sound','carrier/#carrierSound'],
+      ['#thesis','research/00-research-thesis/'],
+      ['learn/#cell','glossary/#cell-state'],
+      ['learn/#hierarchy','glossary/#subfield'],
+      ['learn/#local-rule','glossary/#ca'],
+      ['learn/#training','research/06-learning-and-training/']
+    ]);
+    function resolveBookmark() {
+      const home = document.querySelector('a.brand');
+      if (!home) return;
+      const base = new URL(home.href);
+      if (!location.pathname.startsWith(base.pathname)) return;
+      const target = aliases.get(location.pathname.slice(base.pathname.length) + location.hash);
+      if (target) location.replace(new URL(target,base));
+    }
+    window.addEventListener('hashchange', resolveBookmark);
+    resolveBookmark();
   });
 })();

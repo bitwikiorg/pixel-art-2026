@@ -4,7 +4,8 @@
     {"control":"NOT / Mirror / Shift right / Dilate","changes":"Applies the named deterministic transform to the current source bitmap.","fixed":"The carrier remains 256 binary addresses.","watch":"Which addresses change and how CRC/entropy respond."},
     {"control":"Decode packed bytes","changes":"Constructs a recovered field by packing the current 256 bits into 32 bytes and unpacking them again.","fixed":"The current source field.","watch":"Round-trip Hamming distance; an exact pack/unpack gives 0."},
     {"control":"Text input + Encode text into pixels","changes":"When Encode is pressed, the text is UTF-8 encoded with a two-byte length header and replaces the current 256-bit field.","fixed":"Carrier capacity remains 32 bytes total; at most 30 bytes are payload.","watch":"Payload byte count plus the changed bitmap/bitstream/hex view."},
-    {"control":"Decode pixels as text","changes":"Does not alter the field; it attempts to parse the current packed bytes as the length-prefixed UTF-8 format.","fixed":"All 256 source bits.","watch":"Exact decoded text or an explicit decode failure."}
+    {"control":"Decode pixels as text","changes":"Does not alter the field; it attempts to parse the current packed bytes as the length-prefixed UTF-8 format.","fixed":"All 256 source bits.","watch":"Exact decoded text or an explicit decode failure."},
+    {"control":"Play field as sound","changes":"Maps each bit to a tone lasting 10 ms.","fixed":"The source field and its row-major order.","watch":"A 256-bit snapshot plays for 2.56 seconds."}
   ],
   "01C": [
     {"control":"Color A","changes":"The stored 24-bit sRGB codeword being inspected.","fixed":"RGB888 storage convention and deterministic conversion formulas.","watch":"R/G/B, bits, hex, uint24, linear RGB, HSL/HSV, XYZ, Lab, OKLab/OKLCH, and luminance all update from this one value."},
@@ -99,5 +100,43 @@
     {"control":"Reset","changes":"Reconstructs the exact deterministic initial field from seed 20260815 and clears history/step count.","fixed":"Current slider/toggle settings.","watch":"The initial field and metrics reproduce exactly."},
     {"control":"Zero 8×8 region","changes":"Sets all eight state channels to zero for addresses x=10..17, y=10..17.","fixed":"Every other address and the update rule.","watch":"Immediate diagnostic change and subsequent fixed-rule response; this is not semantic regeneration."},
     {"control":"Export diagnostics JSON","changes":"Does not alter field state; serializes current seed, grid/state size, step, settings, and displayed diagnostics into a JSON download.","fixed":"The running experiment state.","watch":"Exported values should match the currently displayed controls/metrics."}
+  ],
+  "13": [
+    {
+      "control": "Seed + Generate",
+      "changes": "Derive 24 bytes from the seed and restart the clock.",
+      "fixed": "Decoder, tempo and mode.",
+      "watch": "Genome, harmonic frequencies and first frame."
+    },
+    {
+      "control": "Mutate",
+      "changes": "Flip one to three distinct bits using the running clock.",
+      "fixed": "Genome size and decoder.",
+      "watch": "Hamming distance. Some edits have no visible effect."
+    },
+    {
+      "control": "Mode",
+      "changes": "Switch between equation-only and recurrent rendering and restart.",
+      "fixed": "Inherited coefficients.",
+      "watch": "Both hidden values stay zero in equation mode."
+    },
+    {
+      "control": "Tempo",
+      "changes": "Scale elapsed phase time per frame.",
+      "fixed": "Genome and feedback rule.",
+      "watch": "The recurrence still updates once per rendered frame."
+    },
+    {
+      "control": "Pause / Resume",
+      "changes": "Suspend or resume automatic time advancement.",
+      "fixed": "The stored genome.",
+      "watch": "While paused the frame holds until an explicit intervention."
+    },
+    {
+      "control": "Reset time + state",
+      "changes": "Set phase and both hidden values to zero, then draw the first frame.",
+      "fixed": "Genome, mode and tempo.",
+      "watch": "In recurrent mode the drawing step immediately updates both hidden values."
+    }
   ]
 }

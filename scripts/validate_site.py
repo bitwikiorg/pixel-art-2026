@@ -42,6 +42,7 @@ EXPERIMENT_ROUTES = (
     "/experiment/primitive-benchmark/",
     "/experiment/pixel-genome/",
     "/experiment/pixel-organism/",
+    "/experiment/mathematical-organism/",
     "/experiment/dynamics/",
 )
 

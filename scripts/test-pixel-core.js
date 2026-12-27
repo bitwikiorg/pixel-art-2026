@@ -9,3 +9,21 @@ for(let seed=10;seed<30;seed++){const bits=seededBits(256,seed),codec=c.motifCod
 const memory=c.makeHopfield(256,1),target=c.preset('checker');assert(memory.store(target));let corrupted=Uint8Array.from(target);for(let i=0;i<24;i++)corrupted[(i*37)%256]^=1;const result=memory.recall(corrupted,4);assert.equal(c.hammingDistance(result.bits,target),0,'single-pattern Hopfield memory should recover this controlled corruption');for(let i=1;i<result.energies.length;i++)assert(result.energies[i]<=result.energies[i-1]+1e-5,'asynchronous sequential Hopfield energy should not increase');
 for(const name of['checker','frame','smile']){const bits=c.preset(name),hv=c.buildFieldHypervector(bits,16,4096),accuracy=c.hypervectorAccuracy(hv,bits,16);assert(accuracy>=.80,`${name} hypervector retrieval too weak: ${accuracy}`);}
 const smile=c.preset('smile');assert.equal(c.hammingDistance(c.transform(c.transform(smile,'not'),'not'),smile),0);assert.equal(c.hammingDistance(c.transform(c.transform(smile,'mirror'),'mirror'),smile),0);console.log('pixel-core behavioral tests passed');
+
+for (let i = 1; i <= 32; i++) {
+  const bits = seededBits(256,i);
+  const field = '#field-v1=' + Buffer.from(c.bitsToBytes(bits)).toString('hex');
+  assert.deepStrictEqual(c.specimenFromHash(field), bits);
+  assert.strictEqual(c.specimenFromHash(field.slice(0,-1)), null);
+  assert.strictEqual(c.specimenFromHash(field + 'f'), null);
+}
+const signal = c.carrierSamples(c.textToCarrier('TEST',256));
+assert.strictEqual(signal.length, 20480);
+for (const bit of [0,1]) {
+  const samples = c.carrierSamples([bit]);
+  for (let j = 0; j < 80; j++) {
+    assert.ok(Math.abs(samples[j] - 0.18 * Math.sin(2*Math.PI*(bit ? 880 : 440)*j/8000)) < 1e-6);
+  }
+}
+require('./test-mathematical-organism.js');
+require('./test-historical-decoders.js');

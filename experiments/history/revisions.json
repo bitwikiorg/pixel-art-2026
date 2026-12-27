@@ -1,0 +1,95 @@
+{
+  "baseline": "9a1ed96d44fc36d78eb2d6d2b86d205e09dc6652",
+  "branches": {
+    "audit/experiment-atlas": "c87c6bc92ffd0063b79b31e6967caa8d19ebee2c",
+    "audit/experiment-self-contained-design": "d9cdffd1dbe763b35fd24e24b3f43da742a956f7",
+    "audit/fully-wired-experiments": "84a64094b7c67eeb50e19015c3d3eedac40c7e98",
+    "audit/research-first-copy": "f93b0d7dfa55b9c114b7eb2682fc0436ae0a7e59",
+    "audit/site-render": "d6385193eb31a8922e27222d12d66dcf9c65492a",
+    "clarity/color-state-foundations": "815008e908b99810b3e418fc8e8387594802a5f1",
+    "clarity/experiment-navigation": "a07c3fd5af27b817bca9c480eb8370ff28815fd9",
+    "clarity/mobile-experiment-density": "4807aa78655552f7a2aa84a4d8b876f633298e49",
+    "clarity/mobile-first-research-interface": "d828c6b45f4c5d88d51adf879d7f047a99628b40",
+    "clarity/mobile-overflow-fix": "1938a235254098c3cf7b3546b6612ebb24e15f15",
+    "design/self-serve-experiments": "2b5d5bd92d9da1b606742fb6dca9f48aa0d2ade5",
+    "eve/pixel-lab-refactor": "9232c596f0e56833ccafd7a0b3891548d455ddc4",
+    "experiment/color-carrier-generative-pixels": "42d006e780037c84ff0966b1c7a7ba5dad1e1b08",
+    "experiment/pixel-organism": "798b27587f7bcb6244bd3d3dbd7dd9188b115814",
+    "fix/navigation-research-glossary": "48a37135c4f520e6e08c89edda404d18d619f6ae",
+    "fix/pixel-organism-audit": "127c52ba06a4f78a61935a0520a01e5de6b68e71",
+    "main": "9a1ed96d44fc36d78eb2d6d2b86d205e09dc6652",
+    "mpf-research-lab": "d6385193eb31a8922e27222d12d66dcf9c65492a"
+  },
+  "pulls": {
+    "2": {
+      "head": "81330a57b1a1cb4be508877a2f28cd03fd094019",
+      "base": "97bd5b52c85bc96dcbb6a4da41e8b47c87d4b516",
+      "landed": "b813cb6817a6b3eda36e4c3bc0aa353563d1be24"
+    },
+    "3": {
+      "head": "21f1a150d66a10b1a547826105cba30ac82d18fc",
+      "base": "b813cb6817a6b3eda36e4c3bc0aa353563d1be24",
+      "landed": "705a23d35a03753f4c7d6f478805621e9303a343"
+    },
+    "4": {
+      "head": "c87c6bc92ffd0063b79b31e6967caa8d19ebee2c",
+      "base": "3fbc025595eddd4200f460462b6e8243413b0cb9",
+      "landed": "9bc419a08f9043f24404ae461151481309b368a4"
+    },
+    "5": {
+      "head": "f93b0d7dfa55b9c114b7eb2682fc0436ae0a7e59",
+      "base": "9bc419a08f9043f24404ae461151481309b368a4",
+      "landed": "892486cc45ccfdd1e1fd60e7c884f375a88205b0"
+    },
+    "6": {
+      "head": "2b5d5bd92d9da1b606742fb6dca9f48aa0d2ade5",
+      "base": "892486cc45ccfdd1e1fd60e7c884f375a88205b0",
+      "landed": "e3dc7645a02816878c5bf8c252387dd17761bff3"
+    },
+    "7": {
+      "head": "815008e908b99810b3e418fc8e8387594802a5f1",
+      "base": "e3dc7645a02816878c5bf8c252387dd17761bff3",
+      "landed": "b603ed7f2faef0d90ba560c83765d5b36440853b"
+    },
+    "8": {
+      "head": "42d006e780037c84ff0966b1c7a7ba5dad1e1b08",
+      "base": "b603ed7f2faef0d90ba560c83765d5b36440853b",
+      "landed": "e2239fcb63891f5afd99be698fdfc0205f0e87a6"
+    },
+    "9": {
+      "head": "798b27587f7bcb6244bd3d3dbd7dd9188b115814",
+      "base": "e2239fcb63891f5afd99be698fdfc0205f0e87a6",
+      "landed": "127c52ba06a4f78a61935a0520a01e5de6b68e71"
+    },
+    "10": {
+      "head": "a07c3fd5af27b817bca9c480eb8370ff28815fd9",
+      "base": "127c52ba06a4f78a61935a0520a01e5de6b68e71",
+      "landed": "429be511c2ad921db2711a24be18a26da0d551a6"
+    },
+    "11": {
+      "head": "48a37135c4f520e6e08c89edda404d18d619f6ae",
+      "base": "429be511c2ad921db2711a24be18a26da0d551a6",
+      "landed": "0a434319612d94b938c341193afa58ae9b55463b"
+    },
+    "12": {
+      "head": "84a64094b7c67eeb50e19015c3d3eedac40c7e98",
+      "base": "0a434319612d94b938c341193afa58ae9b55463b",
+      "landed": "c5a23945159f7362d7f46d880720f65f265c431e"
+    },
+    "13": {
+      "head": "d828c6b45f4c5d88d51adf879d7f047a99628b40",
+      "base": "c5a23945159f7362d7f46d880720f65f265c431e",
+      "landed": "ea0f04665fe6f7f6e8a4325d689e7b99d0917124"
+    },
+    "14": {
+      "head": "76d3bf801b94720e96487ef88d4cacbddda95cca",
+      "base": "ea0f04665fe6f7f6e8a4325d689e7b99d0917124",
+      "landed": "4b79a2f602bde18a7453f3ba991d99c27e00a8d5"
+    },
+    "15": {
+      "head": "1938a235254098c3cf7b3546b6612ebb24e15f15",
+      "base": "4b79a2f602bde18a7453f3ba991d99c27e00a8d5",
+      "landed": "549e2fa7d2b923703a7f0a379671fae57c024201"
+    }
+  }
+}

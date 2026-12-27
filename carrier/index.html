@@ -70,4 +70,11 @@ scripts:
     <div id="carrierTextStatus" class="lab-status">30 UTF-8 payload bytes maximum; 2 bytes are reserved for the length header.</div>
     <p class="lab-explain">Changing from image interpretation to text interpretation does not change the carrier capacity: the field still contains 256 bits.</p>
   </section>
+  <section class="lab-module">
+    <h2>Inspect this same field</h2>
+    <p>Each link carries all 32 bytes in its URL fragment. Anyone with the link or browser history can read the payload.</p>
+    <p><a data-specimen href="{{ '/experiment/reliability/' | relative_url }}">Reliability</a> · <a data-specimen href="{{ '/experiment/memory/' | relative_url }}">Memory</a> · <a data-specimen href="{{ '/experiment/motif-codec/' | relative_url }}">Motif codec</a> · <a data-specimen href="{{ '/experiment/hypervector/' | relative_url }}">Hypervector</a></p>
+    <button type="button" id="carrierSound" class="btn">Play field as sound</button>
+    <p id="carrierSoundStatus" role="status">Each bit lasts 10 ms. Zero uses 440 Hz and one uses 880 Hz.</p>
+  </section>
 </div>

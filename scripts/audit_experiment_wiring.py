@@ -30,7 +30,8 @@ class ApparatusParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
-        self.depth += 1
+        if tag not in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}:
+            self.depth += 1
         if values.get("id") == "apparatus" and self.apparatus_depth is None:
             self.apparatus_depth = self.depth
         if not self.inside:
@@ -50,6 +51,12 @@ class ApparatusParser(HTMLParser):
                     self.controls.add(data_keys[0])
                 else:
                     self.controls.add(f"<{tag}>")
+
+    def handle_startendtag(self, tag: str, attrs) -> None:
+        previous = self.depth
+        self.handle_starttag(tag, attrs)
+        if self.depth > previous:
+            self.handle_endtag(tag)
 
     def handle_endtag(self, tag: str) -> None:
         if self.apparatus_depth is not None and self.depth == self.apparatus_depth:

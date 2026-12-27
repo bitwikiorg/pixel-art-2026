@@ -7,6 +7,32 @@ title: References
 
 Peer-reviewed research, standards, specifications, and technical documentation provide the evidence and implementation basis. Creative projects, games, artworks, and aesthetic examples are treated separately as inspiration and are not part of the research bibliography.
 
+## Spatial computation and neural parameters
+
+### Hewitt, Bishop and Steiger — A Universal Modular ACTOR Formalism for Artificial Intelligence (1973)
+
+Actors share a message interface while their internal implementations can differ.
+
+- [IJCAI proceedings](https://ijcai.org/proceedings/1973/31)
+
+### Ackley, Cannon and Williams — A Movable Architecture for Robust Spatial Computing (2013)
+
+The Movable Feast Machine associates behavior with movable objects. Compare its asynchronous updates with the synchronous [fixed field]({{ '/experiment/dynamics/' | relative_url }}).
+
+- [The Computer Journal](https://doi.org/10.1093/comjnl/bxs129)
+
+### Schürholt et al. — Hyper-Representations as Generative Models (2022)
+
+An encoder learns from a collection of trained networks. Sampling the learned representation yields candidate network weights.
+
+- [Research paper](https://arxiv.org/abs/2209.14733)
+
+### Schürholt et al. — Towards Scalable and Versatile Weight Space Learning (2024)
+
+SANE represents subsets of network weights as tokens. The tokens describe model parameters, distinct from activations produced by a particular input.
+
+- [Research paper](https://arxiv.org/abs/2406.09997)
+
 ## Information, coding, and memory
 
 ### Shannon — A Mathematical Theory of Communication (1948)

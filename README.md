@@ -31,6 +31,7 @@ The source of truth is `_data/experiments.json`.
 Current atlas:
 
 1. Binary Pixel Carrier
+   - 01C. Color Pixel Carrier
 2. Corruption & Error Correction
 3. Associative Pixel Memory
 4. Visual Motif Codec
@@ -41,7 +42,12 @@ Current atlas:
 9. Masked Binary Reconstruction
 10. Primitive Resource Benchmark
 11. Pixel Genome
-A1. Original Field Dynamics (archive/mechanics)
+12. Pixel Organism
+13. Mathematical Organism
+
+A1. Fixed Field Dynamics (active mechanics)
+
+[Research history and reproducible earlier instruments](experiments/history/README.md)
 
 Every experiment identifies its source information, interpretation, operation, measurement, evidence class, and boundary.
 

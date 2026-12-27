@@ -111,7 +111,7 @@ layout: default
       {% if controls %}
       <section id="controls" class="interaction-guide anchor-section">
         <div class="section-head compact"><div class="kicker">{% if apparatus_recorded %}Protocol guide{% else %}Interaction guide{% endif %}</div><h2>{% if apparatus_recorded %}What each recorded protocol changes{% else %}What each control actually does{% endif %}</h2></div>
-        <div class="control-guide-list">{% for item in controls %}<article class="control-guide-row"><div class="control-name"><strong>{{ item.control }}</strong></div><div><small>CHANGES</small><p>{{ item.changes }}</p></div><div><small>STAYS FIXED</small><p>{{ item.fixed }}</p></div><div><small>WATCH</small><p>{{ item.watch }}</p></div></article>{% endfor %}</div>
+        <div class="control-guide-list">{% for item in controls %}<article class="control-guide-row" data-controls="{{ site.data.control_bindings[page.exp_id][forloop.index0] | join: ' ' | escape }}"><div class="control-name"><strong>{{ item.control }}</strong></div><div><small>CHANGES</small><p>{{ item.changes }}</p></div><div><small>STAYS FIXED</small><p>{{ item.fixed }}</p></div><div><small>WATCH</small><p>{{ item.watch }}</p></div></article>{% endfor %}</div>
       </section>
       {% endif %}
 
