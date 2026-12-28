@@ -13,5 +13,6 @@
   "11": "Mutate the genome, damage the image and regenerate it from the changed genome.",
   "12": "Run a lifetime, mutate the organism and rerun it in the same world.",
   "13": "Pause, mutate the genome and inspect the change in shape.",
-  "A1": "Step once, reset and repeat. Check whether coherence returns to the same value."
+  "A1": "Step once, reset and repeat. Check whether coherence returns to the same value.",
+  "14": "Run to end. Change cell 2 from Latch to Relay and compare the last output."
 }

@@ -1,0 +1,130 @@
+{
+  "01": {
+    "purpose": "Encode",
+    "application": "Binary asset interchange",
+    "comparison": "Compare decoded bytes with the original, including a payload at the size limit.",
+    "failure": "Any changed bit breaks exact recovery.",
+    "follow": "Try a one-bit error in the channel.",
+    "related": "02"
+  },
+  "01C": {
+    "purpose": "Encode",
+    "application": "Palette selection for small displays",
+    "comparison": "Compare direct RGB with indices plus the complete palette at the same pixel count.",
+    "failure": "A large palette can outweigh the saved bits. Derived color coordinates add no source bits.",
+    "follow": "Compare a tile dictionary with a color dictionary.",
+    "related": "04"
+  },
+  "02": {
+    "purpose": "Recover",
+    "application": "Telemetry on noisy links",
+    "comparison": "Use the same source and flip probability with and without Hamming coding. Count transmitted bits.",
+    "failure": "Multiple flips in a block can silently produce a different valid word.",
+    "follow": "Compare correction with retrieval from stored examples.",
+    "related": "03"
+  },
+  "03": {
+    "purpose": "Recover",
+    "application": "Pattern lookup from damaged icons",
+    "comparison": "Compare the nearest stored pattern before any updates with the final attractor against the original cue.",
+    "failure": "Convergence to another stored pattern is a retrieval failure even if energy falls.",
+    "follow": "Compare memory lookup with masked inference.",
+    "related": "09"
+  },
+  "04": {
+    "purpose": "Encode",
+    "application": "Tile storage for repeating textures",
+    "comparison": "Compare the theoretical dictionary budget with 256 raw bits and verify the decoded field.",
+    "failure": "A growing dictionary can expand the data. The bit estimate excludes file framing.",
+    "follow": "Test whether palette overhead changes the break-even point.",
+    "related": "01C"
+  },
+  "05": {
+    "purpose": "Retrieve",
+    "application": "Coordinate-indexed associative lookup",
+    "comparison": "Compare lit and dark recovery with the majority prediction. Include vector size.",
+    "failure": "High accuracy on sparse fields can hide missed foreground bits.",
+    "follow": "Compare with full-pattern recall.",
+    "related": "03"
+  },
+  "06": {
+    "purpose": "Program",
+    "application": "Debugger for state hidden behind a display",
+    "comparison": "Inspect raw cell state before and after a step while holding its visible projection fixed where possible.",
+    "failure": "The same color can hide different states. A changing image alone cannot identify the rule.",
+    "follow": "Compose distinct local instructions on a shared interface.",
+    "related": "14"
+  },
+  "07": {
+    "purpose": "Learn",
+    "application": "Relative-position detector",
+    "comparison": "Compare with the one-marker rule. Score both orders on pairs absent from training.",
+    "failure": "A boundary cue can predict a direction without comparing the markers.",
+    "follow": "Inspect the matched resource experiments.",
+    "related": "10"
+  },
+  "08": {
+    "purpose": "Compute",
+    "application": "Binary image processing kernels",
+    "comparison": "Require exact CPU agreement on every output address before considering timing.",
+    "failure": "Readback can dominate small jobs. One dispatch cannot establish a throughput advantage.",
+    "follow": "Compare a recurrent field with an isolated kernel.",
+    "related": "A1"
+  },
+  "09": {
+    "purpose": "Recover",
+    "application": "Repair of incomplete binary images",
+    "comparison": "Compare against all dark, local majority and nearest training image on the same hidden bits.",
+    "failure": "Check lit recall. A dark output can score above 80% without recovering any foreground.",
+    "follow": "Test whole-pattern recall under bit flips.",
+    "related": "03"
+  },
+  "10": {
+    "purpose": "Learn",
+    "application": "Choosing a model for a limited memory budget",
+    "comparison": "Check results by seed within a protocol and compare the shortcut with the recorded model means.",
+    "failure": "Changing the example count and training duration along with the budget confounds rankings.",
+    "follow": "Inspect the live two-marker task.",
+    "related": "07"
+  },
+  "11": {
+    "purpose": "Generate",
+    "application": "Reproducible sprite variants",
+    "comparison": "Compare identical seeds, then measure changes in indices and rendered colors separately.",
+    "failure": "A changed genome can decode to an identical image.",
+    "follow": "Test whether a mutation affects behavior.",
+    "related": "12"
+  },
+  "12": {
+    "purpose": "Generate",
+    "application": "Controller selection in simulated worlds",
+    "comparison": "Compare parent and winner on the same unseen worlds. Separately change only the visible body.",
+    "failure": "A better training score can fail to transfer. Body geometry has no effect on movement here.",
+    "follow": "Inspect the representation behind the body.",
+    "related": "11"
+  },
+  "13": {
+    "purpose": "Generate",
+    "application": "Procedural animation replay",
+    "comparison": "Compare fixed-step recurrence with per-frame recurrence after equal simulated time.",
+    "failure": "Frame-dependent updates can diverge. A moving pattern provides no evidence of adaptation.",
+    "follow": "Compare with a spatially coupled system.",
+    "related": "A1"
+  },
+  "A1": {
+    "purpose": "Compute",
+    "application": "Damage response in a coupled grid",
+    "comparison": "Replay the same initial field with and without damage and compare recovery over time.",
+    "failure": "An attractive steady state may erase the original structure.",
+    "follow": "Test exact recovery of a known pattern.",
+    "related": "03"
+  },
+  "14": {
+    "purpose": "Program",
+    "application": "Event capture for a one-bit sensor",
+    "comparison": "Compare each tick with the batch reference. Cut a link and replace the latch with a relay.",
+    "failure": "A state mismatch invalidates the trace. Agreement alone says nothing about speed.",
+    "follow": "Compare local state with its visible projection.",
+    "related": "06"
+  }
+}

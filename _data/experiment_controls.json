@@ -158,9 +158,24 @@
     {"control":"Run CPU + WebGPU","changes":"Runs the selected operator in the JavaScript CPU reference and, when available, the WGSL storage-buffer compute path.","fixed":"Input field and selected operation are identical for both paths.","watch":"CPU↔GPU mismatch count is the correctness criterion; timing is secondary and GPU timing includes submit/readback."}
   ],
   "09": [
-    {"control":"Mask rate","changes":"The fraction of source pixels hidden in the deterministic example and in the next generated train/test datasets.","fixed":"Pattern family, 745-parameter architecture, and hidden-pixel scoring rule.","watch":"The visual example/baseline recomputes immediately; old aggregate learned/baseline metrics are cleared as stale."},
-    {"control":"Epochs","changes":"The optimization-pass count used by the next training run.","fixed":"Model architecture and deterministic data recipe.","watch":"Changing it clears previous learned/baseline aggregate results until training is rerun."},
-    {"control":"Train reconstruction model","changes":"Builds deterministic 256-example train and 64-example test sets at the selected mask rate, reinitializes the seeded 745-parameter CNN, trains it, then evaluates both learned and local-majority methods on the same held-out hidden pixels.","fixed":"Mask rate and epoch controls are locked during the run; evaluation uses hidden pixels only.","watch":"Training loss/time and LOCAL BASELINE versus LEARNED held-out accuracy for the exact displayed settings."}
+    {
+      "control": "Mask rate",
+      "changes": "The fraction of source pixels hidden in the deterministic example and in the next generated train/test datasets.",
+      "fixed": "Pattern family, 745-parameter architecture, and hidden-pixel scoring rule.",
+      "watch": "The visual example/baseline recomputes immediately; old aggregate learned/baseline metrics are cleared as stale."
+    },
+    {
+      "control": "Epochs",
+      "changes": "The optimization-pass count used by the next training run.",
+      "fixed": "Model architecture and deterministic data recipe.",
+      "watch": "Changing it clears previous learned/baseline aggregate results until training is rerun."
+    },
+    {
+      "control": "Train reconstruction model",
+      "changes": "Train a seeded CNN on 256 unique images and compare four methods on 64 disjoint test images.",
+      "fixed": "Mask rate and epoch controls are locked during the run; evaluation uses hidden pixels only.",
+      "watch": "Balanced accuracy, lit recall, false positives and the all-dark warning."
+    }
   ],
   "10": [
     {"control":"Equal-state recorded protocol","changes":"The comparison rule fixes 16 scalar state values per outer address.","fixed":"Recorded run: 6 recurrent steps, 12 epochs, 1,536 train examples, 384 test examples, seeds 7/17/29.","watch":"Near/far mean accuracy, sample standard deviation, and parameter counts. Runtime was not retained in this recorded file."},
@@ -231,6 +246,44 @@
       "changes": "Set phase and both hidden values to zero, then draw the first frame.",
       "fixed": "Genome, mode and tempo.",
       "watch": "In recurrent mode the drawing step immediately updates both hidden values."
+    }
+  ],
+  "14": [
+    {
+      "control": "Input tape",
+      "changes": "Set 1–32 bits and restart.",
+      "fixed": "Program and link cut.",
+      "watch": "One new bit per tick."
+    },
+    {
+      "control": "Cells 1–3",
+      "changes": "Choose local rules and restart.",
+      "fixed": "Tape and link cut.",
+      "watch": "When does the pulse disappear?"
+    },
+    {
+      "control": "Force a link low",
+      "changes": "Replace one incoming signal with zero and restart.",
+      "fixed": "Other messages and instructions.",
+      "watch": "Compare the final output with an intact run."
+    },
+    {
+      "control": "Step or Run to end",
+      "changes": "Expose one tick or the complete trace.",
+      "fixed": "Synchronous schedule.",
+      "watch": "Compare each output with the reference."
+    },
+    {
+      "control": "Reset",
+      "changes": "Return to tick zero.",
+      "fixed": "Current settings.",
+      "watch": "All four cells start dark."
+    },
+    {
+      "control": "Export JSON",
+      "changes": "Save the completed trace with its settings.",
+      "fixed": "The current run.",
+      "watch": "Compare both state histories offline."
     }
   ]
 }

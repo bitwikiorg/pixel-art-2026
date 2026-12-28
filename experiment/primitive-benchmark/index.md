@@ -11,7 +11,7 @@ source: "same 12×12 relation dataset"
 interpretation: "vector vs 2D tensor vs inner-token micro-transformer"
 learned: "Yes · PyTorch CPU reference"
 measure: "state scalars, parameters, near/far accuracy across seeds; runtime in equal-parameter smoke"
-shows: "Architecture comparisons change when the resource constraint changes, and seed variance can dominate one-off smoke results."
+shows: "These recorded scores vary across seeds and training protocols. Several settings change together."
 does_not_show: "A universal winner. Equal-state, equal-parameter and equal-compute experiments answer different questions; equal-compute is not yet completed."
 steps:
   - label: "Fix the comparison rule"
@@ -29,6 +29,8 @@ technical: |
 ---
 
 [Inspect all 2,352 ordered pairs per model, swap tests and per-seed replication results]({{ '/research/14-evidence/' | relative_url }}).
+
+**Comparison limit.** The two recorded protocols also change epochs, sample counts and test sizes. A change in ranking cannot be attributed to the resource constraint alone. None of these fits establishes an advantage over the one-marker rule on long distances at the architecture-mean level.
 
 ## Different budgets answer different scientific questions
 

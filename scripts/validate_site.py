@@ -44,9 +44,10 @@ EXPERIMENT_ROUTES = (
     "/experiment/pixel-organism/",
     "/experiment/mathematical-organism/",
     "/experiment/dynamics/",
+    "/experiment/programmable/",
 )
 
-RESEARCH_ROUTES = tuple(f"/research/{i:02d}-" for i in range(14))
+RESEARCH_ROUTES = tuple(f"/research/{i:02d}-" for i in range(16))
 
 
 class PageParser(HTMLParser):
@@ -162,7 +163,7 @@ def main() -> int:
         "experiment/learned-local-field/index.html", "experiment/webgpu/index.html",
         "experiment/masked-reconstruction/index.html", "experiment/primitive-benchmark/index.html",
         "experiment/pixel-genome/index.html", "experiment/pixel-organism/index.html",
-        "experiment/dynamics/index.html", "research/index.html",
+        "experiment/programmable/index.html", "experiment/dynamics/index.html", "research/index.html",
         "research/11-color-light-state/index.html", "research/12-generative-pixel-engineering/index.html",
         "research/13-pixel-organisms-artificial-life/index.html",
         "glossary/index.html", "assets/css/style.css", "assets/css/atlas.css", "assets/css/clarity.css",

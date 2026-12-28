@@ -121,6 +121,21 @@ layout: default
 
       <section id="evidence" class="evidence-panel evidence-v2 anchor-section"><div><small>What the result supports</small><p>{{ page.shows }}</p></div><div><small>What remains open</small><p>{{ page.does_not_show }}</p></div></section>
 
+      {% assign use = site.data.applications[page.exp_id] %}
+      {% assign related = site.data.experiments | where: "id", use.related | first %}
+      <section class="application" aria-label="Application and validation">
+        <small>{{ use.purpose }} · Potential application</small>
+        <h2>{{ use.application }}</h2>
+        <p><strong>Comparison</strong> {{ use.comparison }}</p>
+        <p><strong>Failure check</strong> {{ use.failure }}</p>
+        <a href="{{ related.url | relative_url }}">{{ use.follow }} → {{ related.title }}</a>
+        {% if page.exp_id == '07' or page.exp_id == '10' %}<p><a href="{{ '/research/14-evidence/' | relative_url }}">Marker diagnostics</a> · <a href="{{ '/research/15-composition/' | relative_url }}">Experiment 0 · Topology</a></p>{% endif %}
+        <details><summary>Source and verification</summary>
+          {% assign files = exp.code | concat: exp.tests %}
+          {% for file in files %}<a href="https://github.com/bitwikiorg/pixel-art-2026/blob/main/{{ file }}">{{ file }}</a>{% endfor %}
+        </details>
+      </section>
+
       {% if page.technical %}<details id="technical" class="technical-section anchor-section"><summary>Equations and implementation</summary><div class="technical-intro">Formal state definitions, equations, resource counts, and implementation assumptions for the experiment.</div><div class="deep-dive-body">{{ page.technical | markdownify }}</div></details>{% endif %}
 
       {% if references %}<section id="references" class="experiment-references anchor-section"><div class="section-head compact"><h2>Sources</h2></div><div class="reference-cards">{% for ref in references %}<a class="reference-card" href="{% if ref.url contains '://' %}{{ ref.url }}{% else %}{{ ref.url | relative_url }}{% endif %}"><strong>{{ ref.title }}</strong><span>{{ ref.note }}</span></a>{% endfor %}</div></section>{% endif %}

@@ -107,7 +107,59 @@
     return { inputs, targets, hiddenMasks, count, size, cells };
   }
 
-  const api = { generatePattern, maskPattern, majorityBaseline, maskedAccuracy, makeDataset };
+  // Sample the five generators, reserving every fifth unique target for testing.
+  // Rare families exhaust early. Both sets still use the same generator and fixed size.
+  function splitImages(rate) {
+    const seen = new Set(), train = [], test = [];
+    for (let n=1; seen.size<320 && n<=10000; n++) {
+      const seed = (0x1000 + Math.imul(n,2654435761)) >>> 0;
+      const target = generatePattern(16,seed);
+      const key = target.join('');
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const maskSeed = (0x90000000 ^ Math.imul(n+17,2246822519)) >>> 0;
+      (seen.size % 5 ? train : test).push({target,...maskPattern(target,16,rate,maskSeed)});
+    }
+    if (seen.size !== 320) throw Error('Insufficient distinct images');
+    const pack = rows => ({
+      count:rows.length,
+      targets:Float32Array.from(rows.flatMap(r=>Array.from(r.target))),
+      inputs:Float32Array.from(rows.flatMap(r=>Array.from(r.observed))),
+      hiddenMasks:Uint8Array.from(rows.flatMap(r=>Array.from(r.hidden)))
+    });
+    return [pack(train),pack(test)];
+  }
+
+  function compare(train,test,pred) {
+    const local = new Uint8Array(pred.length), nearest = new Uint8Array(pred.length);
+    for(let start=0;start<pred.length;start+=256) {
+      const obs=test.inputs.subarray(start*2,start*2+512);
+      const hidden=test.hiddenMasks.subarray(start,start+256);
+      local.set(majorityBaseline(obs,hidden,16),start);
+      let best=257;
+      for(let offset=0;offset<train.targets.length;offset+=256) {
+        let distance=0;
+        for(let j=0;j<256;j++) if(!hidden[j] && train.targets[offset+j]!==obs[2*j]) distance++;
+        if(distance<best) {
+          best=distance;
+          nearest.set(train.targets.subarray(offset,offset+256),start);
+        }
+      }
+    }
+    return [new Uint8Array(pred.length),local,nearest,pred].map(values=>{
+      let tp=0,tn=0,fp=0,fn=0;
+      for(let i=0;i<values.length;i++) if(test.hiddenMasks[i]) {
+        if(!Number.isFinite(values[i])) throw Error('Non-finite prediction');
+        if(values[i]>=.5) {if(test.targets[i]) tp++; else fp++;}
+        else if(test.targets[i]) fn++; else tn++;
+      }
+      const recall=tp/(tp+fn), specificity=tn/(tn+fp);
+      return {tp,tn,fp,fn,recall,accuracy:(tp+tn)/(tp+tn+fp+fn),balanced:(recall+specificity)/2};
+    });
+  }
+
+
+  const api = { splitImages, compare, generatePattern, maskPattern, majorityBaseline, maskedAccuracy, makeDataset };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof window !== 'undefined') window.MaskedReconstruction = api;
   if (typeof document === 'undefined') return;
@@ -148,6 +200,7 @@
     function invalidateMeasurement(reason) {
       for (const id of ['maskBaseline', 'maskLearned', 'maskTime', 'maskLoss']) root.querySelector(`#${id}`).textContent = '—';
       root.querySelector('#maskProgress').style.width = '0%';
+      root.querySelector('#maskReport').replaceChildren();
       root.querySelector('#maskStatus').textContent = reason;
     }
 
@@ -172,8 +225,7 @@
       button.disabled = true; rateInput.disabled = true; epochsInput.disabled = true;
       const rate = Number(rateInput.value) / 100;
       const epochs = Number(epochsInput.value);
-      const trainSet = makeDataset(256, SIZE, rate, 0x1000);
-      const testSet = makeDataset(64, SIZE, rate, 0x90000000);
+      const [trainSet,testSet] = splitImages(rate);
       const xTrain = tf.tensor4d(trainSet.inputs, [trainSet.count, SIZE, SIZE, 2]);
       const yTrain = tf.tensor4d(trainSet.targets, [trainSet.count, SIZE, SIZE, 1]);
       const xTest = tf.tensor4d(testSet.inputs, [testSet.count, SIZE, SIZE, 2]);
@@ -189,21 +241,16 @@
         } } });
         const predTensor = model.predict(xTest);
         const pred = await predTensor.data();
-        const modelAcc = maskedAccuracy(pred, testSet.targets, testSet.hiddenMasks);
-        let baselineGood = 0, baselineTotal = 0;
-        for (let n = 0; n < testSet.count; n++) {
-          const inputOffset = n * SIZE * SIZE * 2;
-          const cellOffset = n * SIZE * SIZE;
-          const obs = testSet.inputs.slice(inputOffset, inputOffset + SIZE * SIZE * 2);
-          const hidden = testSet.hiddenMasks.slice(cellOffset, cellOffset + SIZE * SIZE);
-          const target = testSet.targets.slice(cellOffset, cellOffset + SIZE * SIZE);
-          const base = majorityBaseline(obs, hidden, SIZE);
-          for (let i = 0; i < hidden.length; i++) if (hidden[i]) { baselineTotal++; if (base[i] === target[i]) baselineGood++; }
-        }
-        root.querySelector('#maskBaseline').textContent = `${(100 * baselineGood / baselineTotal).toFixed(1)}%`;
-        root.querySelector('#maskLearned').textContent = `${(100 * modelAcc).toFixed(1)}%`;
+        predTensor.dispose();
+        const scores=compare(trainSet,testSet,pred);
+        const pct=x=>Number.isFinite(x) ? (100*x).toFixed(1)+'%' : '—';
+        const names=['All dark','Local majority','Nearest image','Learned'];
+        root.querySelector('#maskReport').innerHTML=scores.map((r,i)=>
+          `<tr><th>${names[i]}</th><td>${pct(r.accuracy)}</td><td>${pct(r.balanced)}</td><td>${pct(r.recall)}</td><td>${r.tp} / ${r.tp+r.fn}</td><td>${r.fp}</td></tr>`).join('');
+        root.querySelector('#maskBaseline').textContent=pct(scores[1].accuracy);
+        root.querySelector('#maskLearned').textContent=pct(scores[3].accuracy);
         root.querySelector('#maskTime').textContent = `${((performance.now() - started) / 1000).toFixed(1)} s`;
-        root.querySelector('#maskStatus').textContent = `Measured at ${(rate * 100).toFixed(0)}% mask rate and ${epochs} epochs. Accuracy is scored only on held-out pixels that were hidden.`;
+        root.querySelector('#maskStatus').textContent = `Measured at ${(rate * 100).toFixed(0)}% mask rate and ${epochs} epochs. 256 unique training images · 64 distinct test images · zero shared targets. ${scores[3].tp+scores[3].fp===0?'Warning: the network predicted only dark pixels at hidden positions.':''}`;
 
         const target0 = testSet.targets.slice(0, SIZE * SIZE);
         const hidden0 = testSet.hiddenMasks.slice(0, SIZE * SIZE);
@@ -212,7 +259,6 @@
         const pred0 = pred.slice(0, SIZE * SIZE);
         paint(originalCanvas, target0); paint(inputCanvas, visible0, hidden0, true); paint(outputCanvas, pred0);
         root.querySelector('#maskExampleStatus').textContent = 'First test field. Gray cells mark hidden input. The output shows the trained prediction. Scores cover all 64 test fields.';
-        predTensor.dispose();
       } catch (err) {
         invalidateMeasurement(`Training failed: ${err.message}`);
       } finally {

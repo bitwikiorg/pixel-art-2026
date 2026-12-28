@@ -40,8 +40,21 @@
     {"title":"Experimental method","url":"/research/02-experiment-protocol/","note":"Correctness-before-performance and matched-input comparison principles."}
   ],
   "09": [
-    {"title":"He et al. · Masked Autoencoders Are Scalable Vision Learners","url":"https://arxiv.org/abs/2111.06377","note":"Influential masked-reconstruction reference; the live baseline is intentionally much smaller and conventional."},
-    {"title":"Experimental method","url":"/research/02-experiment-protocol/","note":"Why hidden-only evaluation and a simple local baseline are necessary controls."}
+    {
+      "title": "Vincent et al. · Denoising autoencoders",
+      "url": "https://www.jmlr.org/papers/v11/vincent10a.html",
+      "note": "Learning from corrupted inputs. The browser CNN is a separate baseline."
+    },
+    {
+      "title": "He et al. · Masked Autoencoders Are Scalable Vision Learners",
+      "url": "https://arxiv.org/abs/2111.06377",
+      "note": "Influential masked-reconstruction reference; the live baseline is intentionally much smaller and conventional."
+    },
+    {
+      "title": "Experimental method",
+      "url": "/research/02-experiment-protocol/",
+      "note": "Why hidden-only evaluation and a simple local baseline are necessary controls."
+    }
   ],
   "10": [
     {"title":"Experimental method","url":"/research/02-experiment-protocol/","note":"Equal-state, equal-parameter, equal-compute, repeated-seed, and variance-reporting rules."},
@@ -72,6 +85,18 @@
       "title": "Pixel organisms and artificial life",
       "url": "/research/13-pixel-organisms-artificial-life/",
       "note": "Distinguish inherited morphology and transient feedback from a controller evaluated in an environment."
+    }
+  ],
+  "14": [
+    {
+      "title": "Viroli et al. · Computational fields",
+      "url": "https://arxiv.org/abs/1610.08116",
+      "note": "A formal treatment of local programs and collective behavior. The relay implements a much narrower synchronous rule."
+    },
+    {
+      "title": "Research thesis · Message interface",
+      "url": "/research/00-research-thesis/",
+      "note": "Address, state and observation conventions."
     }
   ]
 }

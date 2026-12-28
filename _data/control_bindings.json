@@ -282,5 +282,28 @@
     [
       "#exportBtn"
     ]
+  ],
+  "14": [
+    [
+      "#cellTape"
+    ],
+    [
+      "#cellOne",
+      "#cellTwo",
+      "#cellThree"
+    ],
+    [
+      "#cellCut"
+    ],
+    [
+      "#cellStep",
+      "#cellRun"
+    ],
+    [
+      "#cellReset"
+    ],
+    [
+      "#cellSave"
+    ]
   ]
 }

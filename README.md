@@ -19,7 +19,7 @@ https://bitwikiorg.github.io/pixel-art-2026/
 ## Site structure
 
 - [Foundations](learn/index.md) introduces address, state and interpretation.
-- [Experiments](experiment/index.html) lists 14 browser experiments and one recorded benchmark.
+- [Experiments](experiment/index.html) lists 15 browser experiments and one recorded benchmark.
 - [Research](research/index.md) connects the thesis to controls, open hypotheses and evidence.
 - [Glossary](glossary/index.md) and [references](research/04-references.md) link terminology to primary sources.
 - [Code and replication](experiments/README.md) covers browser checks and CPU models.
@@ -33,6 +33,10 @@ https://bitwikiorg.github.io/pixel-art-2026/
 [Exhaustive checks](research/14-evidence.md) cover 2,352 legal ordered pairs per fit. On the far distances an analytic rule using A alone scores 54.46%. The strongest of the three fresh model means is 47.25%. This makes a high score relative to uniform guessing insufficient evidence of relational computation. The task also leaves generalization to longer chains of relations untested.
 
 [Counts](_data/observations.json) · [Replication discrepancies](experiments/results/seed-7-replay.json) · [Original benchmark](experiments/results/equal-state-audit.json)
+
+## Reusing the catalogue
+
+[Download the JSON catalogue](https://bitwikiorg.github.io/pixel-art-2026/experiment/catalogue.json). Join experiments, applications and references by string ID. Application entries describe proposed uses, comparison procedures, failure checks and related instruments. Example uses have not been validated as products.
 
 ## Canonical experiments
 
@@ -54,6 +58,7 @@ Current atlas:
 11. Pixel Genome
 12. Pixel Organism
 13. Mathematical Organism
+14. Programmable Pixel Relay
 
 A1. Fixed Field Dynamics (active mechanics)
 

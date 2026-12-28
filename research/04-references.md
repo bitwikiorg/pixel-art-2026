@@ -258,6 +258,10 @@ SANE represents subsets of network weights as tokens. The tokens describe model 
 
 - [arXiv](https://arxiv.org/abs/1906.00446)
 
+### Vincent et al. — Stacked Denoising Autoencoders (2010)
+
+[Learning to recover corrupted inputs](https://www.jmlr.org/papers/v11/vincent10a.html) motivates the reconstruction task. Experiment 09 uses a small supervised convolutional network, with separate controls for class imbalance and template lookup.
+
 ### He et al. — Masked Autoencoders Are Scalable Vision Learners (2022)
 **Relevance:** masked reconstruction as a representation-learning objective; the lab's binary reconstruction model is intentionally a much smaller conventional control.
 
@@ -353,7 +357,7 @@ SANE represents subsets of network weights as tokens. The tokens describe model 
 
 ## Controlled reasoning benchmarks
 
-- [bAbI](https://research.facebook.com/downloads/babi/) — controlled textual reasoning tasks.
+- [bAbI task paper](https://arxiv.org/abs/1502.05698) — controlled textual reasoning tasks.
 - [CLUTRR](https://arxiv.org/abs/1908.06177) — compositional kinship reasoning and length generalization.
 - [CLEVR](https://cs.stanford.edu/people/jcjohns/clevr/) — compositional visual reasoning.
 - [RAVEN](https://arxiv.org/abs/1903.02741) — Raven-style visual analogical reasoning.

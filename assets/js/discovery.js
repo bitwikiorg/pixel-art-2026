@@ -26,6 +26,7 @@
   const search = document.querySelector('[data-search]');
   if (!search) return;
   const topic = document.querySelector('[data-topic]');
+  const purpose = document.querySelector('[data-purpose-filter]');
   const groups = Array.from(document.querySelectorAll('.atlas-group, .glossary-family'));
   const index = groups.map(group => {
     const title = group.querySelector('h2').textContent;
@@ -41,7 +42,7 @@
     for (const {group, entries, anchor} of index) {
       let visible = 0;
       for (const {el, text} of entries) {
-        const match = (!topic?.value || topic.value === group.id) && words.every(w => text.includes(w));
+        const match = (!purpose?.value || purpose.value === el.dataset.purpose) && (!topic?.value || topic.value === group.id) && words.every(w => text.includes(w));
         el.style.display = match ? '' : 'none';
         if (match) visible++;
       }
@@ -56,11 +57,13 @@
     if (target && !target.getClientRects().length) {
       search.value = '';
       if (topic) topic.value = '';
+      if (purpose) purpose.value = '';
       filter();
       target.scrollIntoView();
     }
   }
   search.addEventListener('input', filter);
+  purpose?.addEventListener('change',filter);
   topic?.addEventListener('change', filter);
   window.addEventListener('hashchange', revealTarget);
   filter();

@@ -16,7 +16,7 @@ does_not_show: "An MPF advantage. The first learned model is intentionally a con
 steps:
   - label: "Mask known fields"
     text: "Generate structured binary patterns, hide a chosen fraction of addresses, and keep the unmasked ground truth for scoring."
-  - label: "Compare two reconstructions"
+  - label: "Compare four reconstructions"
     text: "A local-majority rule uses visible neighbors. A 745-parameter convolutional network learns reconstruction from many masked examples."
   - label: "Score only missing values"
     text: "Accuracy is measured on held-out pixels that were actually hidden, preventing already visible inputs from inflating the reported result."
@@ -25,7 +25,9 @@ technical: |
 
   Training uses deterministic synthetic examples and seeded layer initialization. The optimization loss is computed over the reconstructed field, while the headline evaluation metric is restricted to hidden pixels on held-out examples. That distinction matters because visible pixels are much easier to reproduce than genuinely missing values.
 
-  The local-majority control estimates a hidden bit from nearby visible bits without learned parameters. Beating it shows a learned effect on the controlled data distribution, not a Pixel Photon or MPF advantage. Stronger comparisons require matched recurrent CNN, NCA, Transformer, or other architecture controls.
+  The browser takes every fifth distinct generated image for testing. Masks are drawn separately. This removes exact target overlap across splits, but relatives of an image can remain, and rare families may be underrepresented. The nearest-image method scans the 256 training targets and uses the first image with minimum Hamming distance at visible positions. It needs the template collection at prediction time. This is an accuracy control with a different storage budget.
+
+  The local-majority control estimates a hidden bit from nearby visible bits without learned parameters. An all-dark predictor can beat it on sparse inputs. Stronger comparisons require matched recurrent CNN, NCA, Transformer, or other architecture controls.
 tfjs: true
 scripts:
   - /assets/js/masked-reconstruction.js
@@ -35,5 +37,14 @@ scripts:
   <section class="canvas-triplet"><div class="lab-module canvas-panel"><small>GROUND TRUTH</small><canvas id="maskOriginal"></canvas></div><div class="lab-module canvas-panel"><small>INPUT · GRAY = HIDDEN</small><canvas id="maskInput"></canvas></div><div class="lab-module canvas-panel"><small>RECONSTRUCTION</small><canvas id="maskOutput"></canvas></div></section>
   <div id="maskExampleStatus" class="lab-status"></div>
   <div class="information-ledger"><div><small>MODEL PARAMS</small><strong id="maskParams">—</strong></div><div><small>LOCAL BASELINE</small><strong id="maskBaseline">—</strong></div><div><small>LEARNED</small><strong id="maskLearned">—</strong></div><div><small>TRAIN TIME</small><strong id="maskTime">—</strong></div></div><div class="lab-status">Loss: <span id="maskLoss">—</span>. CPU reference: <code>experiments/masked_binary.py</code>.</div>
-  <p class="lab-explain">The reported baseline and learned accuracies are evaluated on hidden pixels, where reconstruction is actually required.</p>
+  <section class="lab-module">
+    <h2>Hidden pixels only</h2>
+    <p>Balanced accuracy gives equal weight to lit and dark pixels. A model that always predicts dark scores 50% here when both classes occur. Recall measures how many missing lit pixels it finds.</p>
+    <table><thead><tr><th>Method</th><th>Accuracy</th><th>Balanced</th><th>Recall</th><th>Lit found</th><th>False lights</th></tr></thead><tbody id="maskReport" aria-live="polite"></tbody></table>
+    <p>Each method sees the same masked inputs. Nearest image searches the stored training collection. The Python example uses a separate generator and protocol.</p>
+    <details><summary>Why the scoring changed</summary>
+      <p>The <a href="https://github.com/bitwikiorg/pixel-art-2026/blob/627c15fedb300380ef8cf48965f36afeea3141c0/assets/js/masked-reconstruction.js">earlier generator</a> produced 29 test images that also appeared in training, sometimes with different masks. The current split removes identical targets. Scores across the two versions use different images.</p>
+      <p>In a Chromium CPU run with TensorFlow.js 4.22.0, 45% masking and five epochs, all 1,386 hidden lit pixels were missed despite 81.2% accuracy. At 50% masking and 15 epochs, the network found 820 of 1,546 lit pixels. Nearest image found 915. These are individual observations on a fixed split, not a ranking across seeds or devices.</p>
+    </details>
+  </section>
 </div>

@@ -159,15 +159,36 @@
     ],
     "mental_model": "Cover some squares of a patterned 16×16 card. A local-majority rule guesses from nearby visible squares; a tiny convolutional model learns recurring structure from many examples. Only the covered squares count toward the headline score.",
     "terms": [
-      {"term":"mask rate","definition":"fraction of source pixels hidden from the model"},
-      {"term":"visibility channel","definition":"binary input indicating whether a source value is observed"},
-      {"term":"baseline","definition":"simpler reference method the learned model must beat to show added value"},
-      {"term":"hidden-pixel accuracy","definition":"accuracy computed only where the source was masked"}
+      {
+        "term": "mask rate",
+        "definition": "fraction of source pixels hidden from the model"
+      },
+      {
+        "term": "visibility channel",
+        "definition": "binary input indicating whether a source value is observed"
+      },
+      {
+        "term": "baseline",
+        "definition": "simpler reference method the learned model must beat to show added value"
+      },
+      {
+        "term": "hidden-pixel accuracy",
+        "definition": "accuracy computed only where the source was masked"
+      }
     ],
     "outcomes": [
-      {"label":"Learned > local baseline","meaning":"Training captured structure not fully used by the neighborhood heuristic on this distribution."},
-      {"label":"Learned ≈ baseline","meaning":"The learned model adds little over the simple local rule under this protocol."},
-      {"label":"Learned < baseline","meaning":"Optimization, capacity, or inductive bias is worse than the simple control for the tested distribution."}
+      {
+        "label": "Always dark",
+        "meaning": "Zero lit recall can accompany high accuracy. Check the class counts."
+      },
+      {
+        "label": "Nearest image wins",
+        "meaning": "A stored collection can outperform this fit. Count storage and search cost."
+      },
+      {
+        "label": "Network wins",
+        "meaning": "Check both balanced accuracy and recall on new generators before inferring transfer."
+      }
     ]
   },
   "10": {
@@ -225,6 +246,19 @@
       {"label":"Settling dynamics","meaning":"State changes shrink and the system approaches a stable configuration."},
       {"label":"Persistent oscillation or motion","meaning":"The fixed rule continues producing nontrivial temporal dynamics."},
       {"label":"Damage diffuses or reorganizes","meaning":"Local/regional coupling redistributes state after the intervention; this is not semantic regeneration without a task target."}
+    ]
+  },
+  "14": {
+    "mental_model": "Each square has one instruction. The same pulse can be copied, flipped, stored or counted modulo two.",
+    "outcomes": [
+      {
+        "label": "Agreement",
+        "meaning": "Both evaluation orders match on this trace. This alone says nothing about speed."
+      },
+      {
+        "label": "Mismatch",
+        "meaning": "The field or the reference violated the shared timing or state convention."
+      }
     ]
   }
 }

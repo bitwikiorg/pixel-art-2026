@@ -106,7 +106,7 @@ def main() -> int:
                         if marker not in rendered:
                             errors.append(f"{exp_id}: rendered clarity marker missing: {marker}")
 
-    expected = {"01", "01C", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "A1"}
+    expected = {"01", "01C", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "A1"}
     if ids != expected:
         errors.append(f"registry IDs differ from canonical atlas: got {sorted(ids)}, expected {sorted(expected)}")
     if set(controls) != expected:

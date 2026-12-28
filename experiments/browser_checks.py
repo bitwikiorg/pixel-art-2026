@@ -110,6 +110,7 @@ def check(page, id):
         )
         print("near, far", text("nearAcc"), text("farAcc"), flush=True)
         assert "133/288" in text("splitReport") and "204/384" in text("splitReport")
+        assert "Both orders correct" in text("unseenPairs")
         pair = [text(n) for n in ("pairReadout", "truth", "distanceReadout")]
         before = image("neuralCanvas")
         click("neuralShuffle")
@@ -145,7 +146,11 @@ def check(page, id):
             "baseline, learned", text("maskBaseline"), text("maskLearned"), flush=True
         )
         assert image("maskOutput") != initial and "trained" in text("maskExampleStatus")
+        assert page.locator("#maskReport tr").count() == 4
+        assert "zero shared targets" in text("maskStatus")
+        assert "50.0%" in text("maskReport")
         set_value("maskEpochs", 6)
+        assert not text("maskReport")
         assert text("maskLearned") == text("maskBaseline") == "—"
         assert image("maskOutput") == initial and "baseline" in text(
             "maskExampleStatus"
@@ -184,11 +189,13 @@ def check(page, id):
         start = bits("memCurrentGrid")
         click("memCorrupt")
         assert len(start) == 256 and start != bits("memCurrentGrid")
+        assert "nearest stored match" in text("memCompare")
         click("memSweep")
         click("memConverge")
         assert start == bits("memCurrentGrid") and "distance 0" in text("memStatus")
         click("memReset")
         assert text("memPatternCount") == "0"
+        assert "nearest stored match" not in text("memCompare")
     elif id == "04":
         totals = set()
         for preset in ("checker", "frame"):
@@ -287,6 +294,29 @@ def check(page, id):
         page.wait_for_function(
             "b=>document.querySelector('#mathOrgCanvas').toDataURL()!==b", arg=still
         )
+    elif id == "14":
+        click("cellStep")
+        assert "Tick 1 of 9" in text("cellStatus")
+        click("cellRun")
+        assert "0 mismatches" in text("cellStatus")
+        def output():
+            return page.locator("#cellTrace tr:last-child td").nth(3).inner_text()
+        assert output() == "1"
+        with page.expect_download() as download:
+            click("cellSave")
+        data = json.loads(download.value.path().read_text())
+        assert data["field"] == data["control"] and data["field"][4][-1] == 1
+        page.select_option("#cellCut", "2")
+        assert page.is_disabled("#cellSave")
+        click("cellRun")
+        assert output() == "0"
+        page.select_option("#cellCut", "0")
+        page.select_option("#cellTwo", "relay")
+        click("cellRun")
+        assert output() == "0"
+        click("cellReset")
+        page.fill("#cellTape", "bad")
+        assert page.is_disabled("#cellRun")
     elif id == "A1":
         click("stepBtn")
         after = image("fieldCanvas")

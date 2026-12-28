@@ -233,3 +233,27 @@
   .interior .control-guide-list .control-guide-row,.interior .experiment-reading-main .evidence-v2 {grid-template-columns:1fr;gap:10px}
   .interior .experiment-next {display:grid;grid-template-columns:1fr}
 }
+.signal-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.signal-grid label {display:grid;gap:6px;min-width:0}
+.signal-grid :is(input,select) {width:100%}
+.signal-bit {padding:14px;background:var(--wash);color:var(--navy);border-radius:8px}
+.signal-bit[data-value="1"] {background:#2444c4;color:white}
+.signal-bit strong {display:block;font:600 32px var(--mono)}
+.signal-bit small {font:500 13px var(--mono);color:inherit}
+.signal-controls {display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.signal-controls label {display:grid;gap:6px}
+@media(max-width:650px){.signal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.interior .use-case {display:block;color:var(--green);font-size:14px;margin-top:5px}
+.interior .application {margin:28px 0;padding:24px 0;border-block:1px solid var(--edge)}
+.interior .application small {font:600 12px var(--mono);color:var(--green);text-transform:uppercase}
+.interior .application h2 {margin:10px 0 16px;font:650 clamp(22px,2.3vw,31px)/1.18 var(--sans);letter-spacing:-.04em}
+.interior .application p {max-width:75ch;margin:10px 0;font:400 16px/1.5 var(--sans)}
+.interior .application details {padding:0;margin:18px 0 0;border:0;background:transparent}
+.interior .application details a {display:block;margin:10px 0;font:14px var(--mono)}
+.interior .application summary {cursor:pointer}
+.interior :is(.application,.catalogue-links) a {color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.interior .catalogue-links {margin-top:32px}
+.interior #cellTrace td {font-family:var(--mono);text-align:center}
+.interior [data-programmable] table,.interior [data-masked-reconstruction] table {white-space:nowrap;margin:16px 0}
+.interior :is([data-programmable],[data-masked-reconstruction]) :is(td,th) {padding:9px 12px;border-bottom:1px solid var(--edge);font-size:15px}

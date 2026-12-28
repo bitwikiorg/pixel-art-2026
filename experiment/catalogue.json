@@ -1,0 +1,4 @@
+---
+layout: null
+---
+{"version":1,"experiments":{{ site.data.experiments | jsonify }},"applications":{{ site.data.applications | jsonify }},"references":{{ site.data.experiment_references | jsonify }},"groups":{{ site.data.experiment_groups | jsonify }}}

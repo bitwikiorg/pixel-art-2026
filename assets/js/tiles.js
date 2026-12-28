@@ -23,6 +23,7 @@
         '10': y>8+(x>>3)*4 ? (x>>3)+1 : 0,
         '11': Math.abs(v-Math.sin(x*.36)*10)<2 ? 4 : Math.abs(v+Math.sin(x*.36)*10)<2 ? 2 : 0,
         '12': r<9+4*Math.cos(a*5) ? r<5 ? 5 : 3 : 0,
+        '14': y>11 && y<20 && x%8<6 ? (x<16?4:2) : 0,
         '13': 2+2*Math.sin(.5*r+Math.sin(a*6))
       }[tile.dataset.preview];
       ctx.fillStyle=palette[Math.round(c)] || palette[1];

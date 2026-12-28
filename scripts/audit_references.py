@@ -22,6 +22,7 @@ CREATIVE_REFERENCE_MARKERS = (
 )
 
 ACADEMIC_OR_TECH_DOMAINS = (
+    "jmlr.org",
     "doi.org",
     "pnas.org",
     "arxiv.org",

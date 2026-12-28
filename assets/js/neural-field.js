@@ -20,6 +20,7 @@
   function clearLog() { q('#trainingLog').textContent = ''; }
   function clearMeasurements(reason = '') {
     q('#trainProgress').style.width = '0';
+    q('#unseenPairs').textContent = 'Train to test both marker orders on positions excluded from training.';
     q('#splitReport').textContent = 'Train to check repeated pairs and compare with a rule that sees only marker A.';
     for (const id of ['nearAcc','farAcc','trainAcc','trainLoss','trainTime']) q(`#${id}`).textContent = '—';
     q('#distanceProfile').textContent = 'Train to measure accuracy at each distance. Near pairs may repeat training inputs.';
@@ -68,6 +69,33 @@
     ts.forEach(t => t.dispose()); data.x.dispose(); data.y.dispose();
     return { examples: data.examples, loss: vals[0][0], acc: vals[1] ? vals[1][0] : NaN };
   }
+
+  async function checkBothOrders(training) {
+    const rows=Task.unseenPairs(training,N);
+    const guesses=[];
+    for(let i=0;i<rows.length;i+=64) {
+      const batch=rows.slice(i,i+64);
+      const data=new Float32Array(batch.length*N*N*2);
+      batch.forEach(({a,b},j)=>{
+        const offset=j*N*N*2;
+        data[offset+2*a]=1;
+        data[offset+2*b+1]=1;
+      });
+      const result=tf.tidy(()=>model.predict(tf.tensor4d(data,[batch.length,N,N,2])).argMax(1));
+      try { guesses.push(...await result.data()); } finally { result.dispose(); }
+    }
+    let correct=0,both=0;
+    rows.forEach((r,i)=>{
+      if(guesses[i]===r.label) {
+        correct++;
+        if(i%2 && guesses[i-1]===rows[i-1].label) both++;
+      }
+    });
+    q('#unseenPairs').textContent=rows.length ?
+      'Unseen near pairs · '+correct+'/'+rows.length+' correct. Both orders correct for '+both+'/'+(rows.length/2)+' pairs.' :
+      'No unseen pairs remain for this training set.';
+  }
+
 
   function reportSplit(training, near, far) {
     const n = Task.splitCheck(training, near, N);
@@ -215,6 +243,7 @@
         await distanceProfile(trainData.examples);
         log('Balanced profile by distance. Near examples can repeat training inputs.');
       }
+      await checkBothOrders(trainData.examples);
       q('#trainTime').textContent = `${((performance.now() - started) / 1000).toFixed(1)} s`;
       setStatus(`trained · seed ${modelSeed} · ${epochs} epochs · ${steps} recurrent steps`, 'ready'); await newExample();
     } catch (err) {

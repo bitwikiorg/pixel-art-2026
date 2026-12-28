@@ -1,0 +1,52 @@
+---
+layout: experiment
+title: Programmable Pixel Relay
+exp_id: "14"
+category: Computation
+status: "EXACT · LIVE"
+question: "Can a signal travel through different pixel programs and remain readable after the input disappears?"
+explanation: "Four addresses form a one-way line. Address 0 accepts one input bit per tick. Three programmable cells each read their left neighbor’s previous bit. A batch calculation independently predicts each state."
+source: "1–32 bits, three operator choices and an optional link cut"
+interpretation: "One bit per address with a local instruction"
+measure: "State mismatches, output history and delay"
+shows: "A shared one-bit interface can connect distinct local rules and retain a pulse. The reference checks every state on the selected trace."
+does_not_show: "An efficiency advantage, arbitrary computation or a learned general-purpose interpreter."
+steps:
+  - label: "Store an event"
+    text: "Run 100000 with Relay, Latch and Relay. The output first lights at tick 4 and stays lit after the input clears."
+  - label: "Remove memory"
+    text: "Change the middle cell to Relay. Run the same input. Only the pulse should survive at tick 4."
+  - label: "Intervene"
+    text: "Restore Latch and force the second link low. The same pulse should never reach the output. Compare with the batch reference."
+technical: |
+  At tick zero every address stores zero. Address 0 reads the next input. Each other cell computes from its own old state and the previous value to its left. All writes commit together. Cutting a link replaces that incoming bit with zero at every tick. An inverter can still emit one downstream of a cut.
+
+  The reference computes full time series one column at a time, delaying each input by one tick. It implements latch as a positive cumulative count and parity as the count modulo two. Both implementations share the program and input convention.
+
+  The four mutable bits exclude six instruction bits, two cut-selection bits, the input tape, interpreter, clock and stored trace. Three trailing zero inputs allow the last bit to travel across three links. They do not reset memory.
+scripts:
+  - /assets/js/programmable.js
+---
+<section data-programmable class="lab-module">
+  <div class="signal-grid">
+    <label>Input tape<input type="text" id="cellTape" value="100000" maxlength="32" inputmode="numeric"></label>
+    {% for cell in (1..3) %}
+    <label>Cell {{ cell }}<select id="cell{% cycle 'One','Two','Three' %}">
+      <option value="relay">Relay</option><option value="invert">Invert</option>
+      <option value="latch"{% if cell == 2 %} selected{% endif %}>Latch</option><option value="parity">Parity</option>
+    </select></label>
+    {% endfor %}
+  </div>
+  <p>Relay copies. Invert flips. Latch remembers the first 1. Parity toggles on each 1. Each link takes one tick.</p>
+  <div id="cellStrip" class="signal-grid"></div>
+  <div class="signal-controls">
+    <label>Force a link low <select id="cellCut"><option value="0">None</option><option value="1">0 → 1</option><option value="2">1 → 2</option><option value="3">2 → 3</option></select></label>
+    <button class="btn primary" id="cellStep">Step</button>
+    <button class="btn" id="cellRun">Run to end</button>
+    <button class="btn" id="cellReset">Reset</button>
+    <button class="btn" id="cellSave">Export JSON</button>
+  </div>
+  <p id="cellStatus" class="lab-status" role="status"></p>
+  <p>Cell 3 is the output. Three trailing zeros let the final bit reach it. The check compares all four cells against an independent calculation.</p>
+  <table><thead><tr><th>Tick</th><th>Input</th><th>Cell 1</th><th>Cell 2</th><th>Output</th><th>Reference output</th></tr></thead><tbody id="cellTrace"></tbody></table>
+</section>

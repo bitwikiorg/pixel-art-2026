@@ -33,5 +33,21 @@
     }
     return {repeated, correct, count: examples.length};
   }
-  const api = { splitCheck, LABELS, rng, sample, dataset, validateExample }; if (typeof module !== 'undefined' && module.exports) module.exports = api; if (typeof window !== 'undefined') window.RelationTask = api;
+  function unseenPairs(training, grid=12) {
+    const index = p => p.y*grid+p.x;
+    const key = (a,b) => Math.min(a,b)*grid*grid+Math.max(a,b);
+    const used = new Set(training.map(e=>key(index(e.a),index(e.b))));
+    const rows=[];
+    for(let a=0;a<grid*grid;a++) for(const d of [2,3,4]) {
+      for(const delta of [d,d*grid]) {
+        const b=a+delta;
+        if(b>=grid*grid || (delta===d && a%grid+d>=grid) || used.has(key(a,b))) continue;
+        const label=delta===d ? 1 : 3;
+        rows.push({a,b,label},{a:b,b:a,label:label-1});
+      }
+    }
+    return rows;
+  }
+
+  const api = { unseenPairs, splitCheck, LABELS, rng, sample, dataset, validateExample }; if (typeof module !== 'undefined' && module.exports) module.exports = api; if (typeof window !== 'undefined') window.RelationTask = api;
 })();

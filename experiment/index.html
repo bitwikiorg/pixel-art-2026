@@ -7,12 +7,17 @@ description: Laboratory in binary and color information, coding, representation,
 ---
 <div class="page-shell library-page" data-library-page="experiments">
 
-  <header class="library-hero compact-library"><div><div class="library-kicker">Laboratory</div><h1>Experiments</h1><p class="hero-deck">Choose a question to test. Experiment 10 contains recorded results. The other 14 run in your browser.</p></div><canvas class="mosaic" width="112" height="30" aria-hidden="true" data-art="06"></canvas></header>
+  <header class="library-hero compact-library"><div><div class="library-kicker">Laboratory</div><h1>Experiments</h1><p class="hero-deck">Choose a question to test. Experiment 10 contains recorded results. The other 15 run in your browser.</p></div><canvas class="mosaic" width="112" height="30" aria-hidden="true" data-art="06"></canvas></header>
 
   <div class="search-tools">
     <label>Find an experiment <input type="search" data-search></label>
     <label>Group <select data-topic><option value="">All groups</option>
       {% for group in site.data.experiment_groups %}<option value="{{ group.id }}">{{ group.title }}</option>{% endfor %}
+    </select></label>
+    <label>Purpose <select data-purpose-filter><option value="">All purposes</option>
+      {% capture purpose_list %}{% for exp in site.data.experiments %}{{ site.data.applications[exp.id].purpose }}|{% endfor %}{% endcapture %}
+      {% assign purposes = purpose_list | split: "|" | uniq | sort %}
+      {% for purpose in purposes %}<option>{{ purpose }}</option>{% endfor %}
     </select></label>
     <output role="status" data-result-count></output>
   </div>
@@ -25,11 +30,13 @@ description: Laboratory in binary and color information, coding, representation,
       <div class="atlas-group-heading"><span>0{{ forloop.index }}</span><div><h2>{{ group.title }}</h2><p>{{ group.short }}</p></div></div>
       <div class="atlas-list">
         {% for id in group.ids %}{% assign exp = site.data.experiments | where: "id", id | first %}
-        <a class="atlas-row" data-keywords="{{ exp.operation | escape }} {{ exp.measure | escape }} {{ exp.shows | escape }}" href="{{ exp.url | relative_url }}"><span class="atlas-id"><canvas aria-hidden="true" width="32" height="32" data-preview="{{ exp.id }}"></canvas>{{ exp.id }}</span><h3>{{ exp.title }}</h3><p>{{ site.data.questions[exp.id] }}</p><span class="atlas-measure">{% if exp.id == "10" %}Recorded{% else %}{{ exp.status_label }}{% endif %} ↗</span></a>
+        {% assign use = site.data.applications[id] %}
+        <a class="atlas-row" data-purpose="{{ use.purpose }}" data-keywords="{{ use.application | escape }} {{ use.comparison | escape }} {{ use.failure | escape }} {{ use.purpose }} {{ exp.operation | escape }} {{ exp.measure | escape }} {{ exp.shows | escape }}" href="{{ exp.url | relative_url }}"><span class="atlas-id"><canvas aria-hidden="true" width="32" height="32" data-preview="{{ exp.id }}"></canvas>{{ exp.id }}</span><h3>{{ exp.title }}</h3><p>{{ site.data.questions[exp.id] }}<span class="use-case">{{ use.application }}</span></p><span class="atlas-measure">{% if exp.id == "10" %}Recorded{% else %}{{ exp.status_label }}{% endif %} ↗</span></a>
         {% endfor %}
       </div>
     </section>
   {% endfor %}
 
+  <p class="catalogue-links"><a href="{{ '/experiment/catalogue.json' | relative_url }}" download>Download catalogue (JSON)</a> · <a href="{{ '/research/15-composition/' | relative_url }}">Experiment 0 · Topology study</a></p>
   <section class="section" style="padding-left:0;padding-right:0"><p class="core-note"><strong>Resource boundary.</strong> Derived state, redundancy, model parameters, dictionaries, palettes, inherited controllers, runtime state, and memory weights are additional or shared resources. They may improve robustness or computation, but they are not new independent source information.</p></section>
 </div>

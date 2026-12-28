@@ -37,6 +37,7 @@ jobs:
           node scripts/test-relation-task.js
           node scripts/test-webgpu-field.js
           node scripts/test-masked-reconstruction.js
+          node scripts/test-programmable.js
           node scripts/test-pixel-genome.js
           node scripts/test-pixel-organism.js
           node scripts/test-pixel-universe.js
@@ -81,3 +82,7 @@ jobs:
 
       - name: Validate rendered output, links, fragments and IDs
         run: python3 scripts/validate_site.py
+      - name: Validate application catalogue and published evidence
+        run: |
+          python3 scripts/audit_applications.py
+          python3 scripts/audit_observations.py
