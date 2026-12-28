@@ -184,7 +184,9 @@ specified question
 
 Negative and unstable results are valuable when they identify mechanisms that do not justify their cost or protocols that are not yet reliable.
 
-## Relational composition remains an open test
+## Relational composition and persistent addresses
+
+[Experiment 0 · Results, step curves and interventions]({{ '/research/15-composition/' | relative_url }}) covers unit directional chains with three address schedules. It tests length transfer with a known order-independent solution. Recovering a chain from unordered facts or handling distractors remains open.
 
 The original [Experiment 0](https://github.com/bitwikiorg/pixel-art-2026/issues/1) asks whether a model trained on chains of **2–4 relations** can compose **5–8 relations**. The running [two-marker experiment]({{ '/experiment/learned-local-field/' | relative_url }}) varies the distance between endpoints of a single relation. The two tests share numbers but measure different kinds of generalization.
 

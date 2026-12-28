@@ -24,6 +24,10 @@ https://bitwikiorg.github.io/pixel-art-2026/
 - [Glossary](glossary/index.md) and [references](research/04-references.md) link terminology to primary sources.
 - [Code and replication](experiments/README.md) covers browser checks and CPU models.
 
+## Experiment 0
+
+[Spatial topology and relation chains](https://bitwikiorg.github.io/pixel-art-2026/research/15-composition/) compares three matched address schedules across five seeds and two training depths. [Code](experiments/composition.py) · [Counts and fixed permutations](_data/composition.json) · [Protocol and results](research/15-composition.md)
+
 ## What the two-marker task measures
 
 [Exhaustive checks](research/14-evidence.md) cover 2,352 legal ordered pairs per fit. On the far distances an analytic rule using A alone scores 54.46%. The strongest of the three fresh model means is 47.25%. This makes a high score relative to uniform guessing insufficient evidence of relational computation. The task also leaves generalization to longer chains of relations untested.
