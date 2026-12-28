@@ -145,10 +145,19 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
       }
       ctx.putImageData(image, 0, 0);
     }
-    paint(srcCanvas, input); paint(outCanvas, input);
+    paint(srcCanvas, input);
+    const run = root.querySelector('#gpuRun'), picker = root.querySelector('#gpuOp');
+    function invalidate() {
+      for (const id of ['gpuCpu','gpuGpu','gpuMismatch']) root.querySelector('#' + id).textContent = '—';
+      outCanvas.getContext('2d').clearRect(0, 0, SIZE, SIZE);
+      root.querySelector('#gpuStatus').textContent = 'Choose Run to calculate ' + picker.selectedOptions[0].textContent + '.';
+    }
+    picker.addEventListener('change', invalidate);
+    invalidate();
 
     root.querySelector('#gpuRun').addEventListener('click', async () => {
-      const op = root.querySelector('#gpuOp').value;
+      invalidate();
+      const op = picker.value;
       const cpuStart = performance.now();
       let cpu = null;
       for (let i = 0; i < 20; i++) cpu = cpuFieldOp(input, SIZE, SIZE, op);
@@ -161,6 +170,8 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
         root.querySelector('#gpuMismatch').textContent = '—';
         return;
       }
+      run.disabled = picker.disabled = true;
+      root.querySelector('#gpuStatus').textContent = 'CPU complete. Comparing the same input on WebGPU…';
       try {
         const gpu = await runWebGPU(input, SIZE, SIZE, op);
         const mismatches = hammingU32(cpu, gpu.result);
@@ -170,6 +181,9 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
         if (mismatches === 0) paint(outCanvas, gpu.result);
       } catch (err) {
         root.querySelector('#gpuStatus').textContent = `WebGPU run failed: ${err.message}. CPU reference remains valid.`;
+        root.querySelector('#gpuGpu').textContent = 'failed';
+      } finally {
+        run.disabled = picker.disabled = false;
       }
     });
   });

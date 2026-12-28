@@ -29,6 +29,12 @@
     });
   }
   const rate = get('channelRate'), seed = get('channelSeed');
+  for (const input of [rate, seed]) input.oninput = () => {
+    get('channelReport').textContent = 'Channel settings changed. Send to measure again.';
+  };
+  get('carrierText').oninput = () => {
+    get('carrierTextStatus').textContent = 'Text edited. Encode to update the field.';
+  };
   get('channelSend').onclick = () => {
     if (!valid(rate, seed)) return;
     original = bits.slice();

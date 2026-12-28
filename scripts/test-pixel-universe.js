@@ -10,6 +10,8 @@ class ElementStub {
     this.classList = { toggle() {} };
   }
 
+  setAttribute(name, value) { this[name] = value; }
+
   addEventListener(name, fn) {
     (this.handlers[name] ||= []).push(fn);
   }

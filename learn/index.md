@@ -15,10 +15,21 @@ A computational pixel has three parts:
 The simplest useful case is a black-and-white pixel. Richer cases change the carrier while keeping the address explicit.
 
 <div class="progression">
-  <div class="progression-card"><small>01 · ONE BIT</small><h3>Black / white</h3><p>`0` or `1`. Exact source information, exact packing, exact decoding.</p></div>
+  <div class="progression-card"><small>01 · ONE BIT</small><h3>Black / white</h3><p><code>0</code> or <code>1</code>. Exact source information, exact packing, exact decoding.</p></div>
   <div class="progression-card color-stage"><small>02 · COLOR</small><h3>RGB or palette index</h3><div class="color-bar" aria-hidden="true"></div><p>A larger finite alphabet. RGB888 carries 24 stored bits; indexed color carries an index plus palette accounting.</p></div>
   <div class="progression-card"><small>03 · RICHER STATE</small><h3>Vector, tensor, tokens, memory</h3><p>More internal structure becomes available, but every component still has finite precision and cost.</p></div>
 </div>
+
+## One input, three different questions
+
+Draw a mark in the [binary carrier]({{ '/carrier/' | relative_url }}). Decode it and compare all 256 positions. Then send that same grid to the motif codec and to the hypervector experiment using the links beside the editor.
+
+1. **Identity.** A lossless decode must restore every bit.
+2. **Cost.** The dictionary and the indices together can be larger than the original.
+3. **Recall.** An approximate query can miss the few pixels that define the shape. Compare it with always predicting the more common value.
+
+The address is unchanged across these operations. What differs is the stored representation, the decoder and the definition of success.
+
 
 ## Binary gives exact ground truth
 

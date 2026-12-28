@@ -39,6 +39,7 @@
   let params = null;
   let h = [0, 0];
   let phaseTime = 0;
+  let pendingTicks = 0;
   let lastTimestamp = performance.now();
   let running = true;
   let inheritedDistance = 0;
@@ -135,7 +136,7 @@
   }
 
   function recurrentStep(t, p) {
-    if (ui.mode.value !== 'recurrent') {
+    if (ui.mode.value === 'equation') {
       h[0] = 0;
       h[1] = 0;
       return;
@@ -169,13 +170,13 @@
       for (let px = 0; px < WIDTH; px++) {
         const nx = ((px + 0.5) / WIDTH) * 2 - 1;
 
-        const recurrentWarp = ui.mode.value === 'recurrent' ? 1 + h[1] * 0.28 : 1;
+        const recurrentWarp = ui.mode.value !== 'equation' ? 1 + h[1] * 0.28 : 1;
         const wx = nx + p.warp * recurrentWarp * Math.sin(p.warpFreq * ny * Math.PI + t * 0.75 + h[0]);
         const wy = ny + p.warp * (1 - h[0] * 0.20) * Math.cos((p.warpFreq + 1) * nx * Math.PI - t * 0.58 + h[1]);
 
         const r = Math.hypot(wx, wy);
         const theta = Math.atan2(wy, wx);
-        const recurrentAmp = ui.mode.value === 'recurrent' ? 1 + h[0] * 0.32 : 1;
+        const recurrentAmp = ui.mode.value !== 'equation' ? 1 + h[0] * 0.32 : 1;
         const phi1 = t * p.phaseRate1 + h[0] * 1.35;
         const phi2 = t * p.phaseRate2 - h[1] * 1.15;
         const boundary = p.baseRadius
@@ -242,6 +243,7 @@
     inheritedDistance = distance;
     h = [0, 0];
     phaseTime = 0;
+    pendingTicks = 0;
     lastTimestamp = performance.now();
     updateParameterReadout();
     renderField(phaseTime);
@@ -275,6 +277,7 @@
   function resetDynamics() {
     h = [0, 0];
     phaseTime = 0;
+    pendingTicks = 0;
     lastTimestamp = performance.now();
     renderField(0);
     setStatus('Time and recurrent state reset. The genome is unchanged.');
@@ -285,12 +288,27 @@
     lastTimestamp = timestamp;
     if (running) {
       const tempo = Number(ui.tempo.value) / 100;
-      phaseTime += delta * tempo;
-      renderField(phaseTime);
+      if (ui.mode.value === 'fixed') {
+        // Use the same 50 ms cap as the historical mode after a long pause.
+        pendingTicks += delta * 60;
+        const ticks = Math.floor(pendingTicks + 1e-9);
+        pendingTicks -= ticks;
+        for (let i=0; i<ticks; i++) {
+          phaseTime += tempo / 60;
+          if (i + 1 === ticks) renderField(phaseTime);
+          else recurrentStep(phaseTime, params);
+        }
+      } else {
+        phaseTime += delta * tempo;
+        renderField(phaseTime);
+      }
     }
     requestAnimationFrame(animationFrame);
   }
 
+  ui.seed.addEventListener('input', () => {
+    setStatus('Seed edited. Generate to replace the current genome.');
+  });
   ui.generate.addEventListener('click', () => {
     loadGenome(genomeFromSeed(ui.seed.value), 0, `Seed “${ui.seed.value || 'HARMONIC-ORGANISM'}” deterministically decoded into a new 192-bit mathematical genome.`);
   });
@@ -299,7 +317,7 @@
 
   ui.mode.addEventListener('change', () => {
     resetDynamics();
-    setStatus(ui.mode.value === 'recurrent'
+    setStatus(ui.mode.value !== 'equation'
       ? 'Recurrent modulation enabled: previous hidden state now feeds back into morphology.'
       : 'Equation-only control enabled: the same genome is rendered with h₀ = h₁ = 0.');
   });

@@ -5,7 +5,9 @@
   if (phase) {
     const wave = document.getElementById('wave');
     const ctx = wave.getContext('2d');
-    const colors = ['#101f32','#173e54','#007875','#49b9a7','#b2d8bd','#fff2ca','#ffba6d','#fa693b','#bd3228'];
+    const colors = wave.closest('.phase-demo') ?
+      ['#080e31','#18216c','#253cb3','#3c65ee','#80bcff','#c2eeff','#fff4cd','#ffa468','#ff593e'] :
+      ['#101f32','#173e54','#007875','#49b9a7','#b2d8bd','#fff2ca','#ffba6d','#fa693b','#bd3228'];
     const draw = () => {
       const p = phase.valueAsNumber * Math.PI / 180;
       document.getElementById('phaseReadout').textContent = phase.value + '°';
@@ -63,4 +65,20 @@
   window.addEventListener('hashchange', revealTarget);
   filter();
   revealTarget();
+})();
+
+// Topic filters progressively enhance ordinary links. Tiles are icons, never result data.
+(() => {
+  const topics = document.querySelector('.front .topics');
+  if (!topics) return;
+  topics.hidden = false;
+  for (const button of topics.children) {
+    button.addEventListener('click', () => {
+      const group = button.dataset.group;
+      for (const b of topics.children) b.setAttribute('aria-pressed', String(b === button));
+      for (const entry of document.querySelectorAll('[data-subject]')) {
+        entry.hidden = !!group && group !== entry.dataset.subject;
+      }
+    });
+  }
 })();

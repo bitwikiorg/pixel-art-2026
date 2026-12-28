@@ -57,18 +57,7 @@ scripts:
   - /assets/js/pixel-genome.js
 ---
 <div data-genome-lab>
-  <section class="lab-module family-boundary-box">
-    <div class="lab-label">GENOTYPE → MORPHOLOGY GRAMMAR → INDEXED PIXELS</div>
-    <h2>One genome can now select different kinds of generated body structure</h2>
-    <p class="lab-explain">The decoder contains six finite shape grammars rather than one universal body template. Different seeds can therefore produce orb, biped, quadruped, winged, crawler, or radial forms. Outputs inside each family still share a strong prior because the rules are intentionally transparent and hand-written.</p>
-    <div class="genome-trait-map">
-      <div><small>BYTE 0</small><strong>morphology family</strong></div>
-      <div><small>BYTES 1–3</small><strong>dimensions · pattern spacing</strong></div>
-      <div><small>BYTES 4–9</small><strong>segments · offsets · appendages · limbs · pattern · orientation</strong></div>
-      <div><small>BYTES 10–12</small><strong>pattern phase · body / accent color</strong></div>
-      <div><small>BYTES 13–15</small><strong>background color</strong></div>
-    </div>
-  </section>
+
 
   <section class="lab-module">
     <div class="lab-label">Try it</div>
@@ -94,5 +83,19 @@ scripts:
       <figure><canvas id="genomeIndexed" width="24" height="24" class="pixel-canvas" aria-label="First indexed interpretation"></canvas>
         <figcaption>Original indexed · e3dc764 · 1,152 index bits, palette derived from genome</figcaption></figure>
     </div>
+  </details>
+  <details class="definition-drawer"><summary>How 16 bytes encode a body</summary>
+  <section class="lab-module family-boundary-box">
+    <div class="lab-label">GENOTYPE → MORPHOLOGY GRAMMAR → INDEXED PIXELS</div>
+    <h2>One genome can now select different kinds of generated body structure</h2>
+    <p class="lab-explain">The decoder contains six finite shape grammars rather than one universal body template. Different seeds can therefore produce orb, biped, quadruped, winged, crawler, or radial forms. Outputs inside each family still share a strong prior because the rules are intentionally transparent and hand-written.</p>
+    <div class="genome-trait-map">
+      <div><small>BYTE 0</small><strong>morphology family</strong></div>
+      <div><small>BYTES 1–3</small><strong>dimensions · pattern spacing</strong></div>
+      <div><small>BYTES 4–9</small><strong>segments · offsets · appendages · limbs · pattern · orientation</strong></div>
+      <div><small>BYTES 10–12</small><strong>pattern phase · body / accent color</strong></div>
+      <div><small>BYTES 13–15</small><strong>background color</strong></div>
+    </div>
+  </section>
   </details>
 </div>

@@ -8,6 +8,7 @@
   canvas.width=N;
   canvas.height=N;
 
+  const operations=[];
   let state,buffer,step=0,running=false,timer=null,history=[];
   function seeded(seed){let x=(seed>>>0)||0x9E3779B9;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return(x>>>0)/4294967296;};}
 
@@ -24,6 +25,7 @@
     }
     step=0;
     history=[];
+    operations.length=0;
     render();
     metrics();
   }
@@ -57,6 +59,10 @@
     const beta=+q('#memory').value;
     const useHierarchy=q('#hierarchy').checked;
     const shuffle=q('#shuffle').checked;
+    const last=operations.at(-1);
+    if(last?.type==='evolve' && last.coupling===alpha && last.memory===beta &&
+       last.hierarchy===useHierarchy && last.shuffle===shuffle) last.count++;
+    else operations.push({type:'evolve',count:1,coupling:alpha,memory:beta,hierarchy:useHierarchy,shuffle});
     const permutation=shuffle?shuffledCells():null;
 
     for(let y=0;y<N;y++)for(let x=0;x<N;x++){
@@ -143,6 +149,7 @@
   q('#stepBtn').addEventListener('click',evolve);
   q('#resetBtn').addEventListener('click',()=>{if(running)run();fresh();});
   q('#damageBtn').addEventListener('click',()=>{
+    operations.push({type:'damage',step});
     for(let y=10;y<18;y++)for(let x=10;x<18;x++)for(let d=0;d<D;d++)state[idx(x,y,d)]=0;
     render();
     metrics();
@@ -154,6 +161,8 @@
       grid:[N,N],
       dimensions:D,
       steps:step,
+      operations,
+      field:Array.from(state),
       settings:{
         coupling:+q('#coupling').value,
         memory:+q('#memory').value,

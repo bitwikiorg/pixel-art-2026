@@ -28,6 +28,8 @@ technical: |
   The equal-parameter JSON is deliberately a short six-epoch smoke test with 768 train examples and 192 test examples near a 4,000-parameter target. Its standard deviations are also sample standard deviations recomputed from the three recorded seed runs. Most models remain undertrained, so it validates the matching machinery rather than providing an architecture ranking.
 ---
 
+[Inspect all 2,352 ordered pairs per model, swap tests and per-seed replication results]({{ '/research/14-evidence/' | relative_url }}).
+
 ## Different budgets answer different scientific questions
 
 | Protocol | Held constant | Allowed to change |
@@ -49,6 +51,10 @@ Protocol: **16 state scalars/address · 6 recurrent steps · 12 epochs · 1,536 
 | 16D vector | 4,036 | 87.8% ± 10.6 | 35.8% ± 12.8 |
 | 4×4 tensor | 4,588 | 78.7% ± 11.5 | 49.1% ± 11.9 |
 | 2×8D inner-token attention | 3,396 | 55.0% ± 25.4 | 31.8% ± 6.3 |
+
+**A shortcut in this task.** Guess the direction with the most space between marker A and an edge. Break ties in the order left, right, above, below. This rule ignores marker B and scores **627/1,152 (54.4%)** on the far examples across the same three seeds. The highest recorded model mean was 49.1%. On the near test, 836 of 1,152 rows repeat a training pair. Accuracy alone cannot establish that a model learned the relation between both markers. These checks do not identify the strategy used by any model.
+
+Reproduce these counts with `python experiments/marker_control.py` from the repository root.
 
 The variance is large enough to change the interpretation of a one-seed result. The tensor has the highest mean farther-distance score in these runs, but its parameter count and compute are not matched to the other models, so that observation does not establish tensor superiority. Runtime was not retained in this equal-state audit file and is therefore not displayed as if it had been measured there.
 

@@ -21,5 +21,17 @@
     return { xs, ys, examples };
   }
   function validateExample(ex) { const dx = ex.b.x - ex.a.x, dy = ex.b.y - ex.a.y; if (ex.label === 0) return dy === 0 && dx === -ex.dist; if (ex.label === 1) return dy === 0 && dx === ex.dist; if (ex.label === 2) return dx === 0 && dy === -ex.dist; if (ex.label === 3) return dx === 0 && dy === ex.dist; return false; }
-  const api = { LABELS, rng, sample, dataset, validateExample }; if (typeof module !== 'undefined' && module.exports) module.exports = api; if (typeof window !== 'undefined') window.RelationTask = api;
+  function splitCheck(training, examples, grid = 12) {
+    const key = ({a,b}) => [a.x,a.y,b.x,b.y].join(',');
+    const seen = new Set(training.map(key));
+    let repeated = 0, correct = 0;
+    for (const example of examples) {
+      if (seen.has(key(example))) repeated++;
+      const {x,y} = example.a;
+      const room = [x,grid-1-x,y,grid-1-y];
+      if (room.indexOf(Math.max(...room)) === example.label) correct++;
+    }
+    return {repeated, correct, count: examples.length};
+  }
+  const api = { splitCheck, LABELS, rng, sample, dataset, validateExample }; if (typeof module !== 'undefined' && module.exports) module.exports = api; if (typeof window !== 'undefined') window.RelationTask = api;
 })();

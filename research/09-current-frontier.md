@@ -7,6 +7,13 @@ title: Current Frontier 2025–2026
 
 Recent work on Neural Cellular Automata, recurrent latent depth, cellular reasoning tasks, and ARC-style abstraction makes several baselines unavoidable. Iterative latent computation is already an active research direction; a persistent pixel field needs to isolate what spatial address, memory, topology, or internal cell structure contributes beyond recurrence itself.
 
+
+## Which frontier result would change the interpretation?
+
+[Béna et al.](https://arxiv.org/abs/2505.13058) report training cellular systems for matrix operations and emulation of a digit classifier. Their work puts a stronger baseline under a claim of programmable cells. Compare a family of operations with one shared interpreter, test previously unseen sequences, and include intermediate readouts. Success on a collection of separately fitted tasks leaves the shared-interpreter question open.
+
+[Rodkin et al.](https://aclanthology.org/2026.findings-acl.2103/) split cellular rules between training and evaluation. Apply that principle to distinguish a new input from a new rule. [Latent recurrence](https://arxiv.org/abs/2502.05171) also gives a nonspatial comparison. Match total updates and memory at evaluation time before attributing an improvement to spatial organization. The lab’s current [pair audit]({{ '/research/14-evidence/' | relative_url }}) changes distance under one rule. It cannot answer the rule-transfer question.
+
 ## Neural Cellular Automata for ARC-AGI
 
 Kevin Xu and Risto Miikkulainen apply gradient-trained NCA update rules to ARC-AGI transformations. The system learns iterative local transformations from training examples and applies them to test inputs.

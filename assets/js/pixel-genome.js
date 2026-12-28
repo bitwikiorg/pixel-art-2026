@@ -309,7 +309,8 @@
     if (!root) return;
     const SIZE = 24;
     const BITS_PER_INDEX = 2;
-    let parentA = genomeFromSeed(root.querySelector('#genomeSeed').value);
+    let activeSeed = root.querySelector('#genomeSeed').value;
+    let parentA = genomeFromSeed(activeSeed);
     let parentB = genomeFromSeed(root.querySelector('#genomeParentB').value);
     let genome = Uint8Array.from(parentA);
     let raster = renderGenome(genome, SIZE);
@@ -361,14 +362,21 @@
       raster = renderGenome(genome, SIZE); paint(); root.querySelector('#genomeStatus').textContent = note;
     }
 
+    for (const id of ['#genomeSeed', '#genomeParentB']) {
+      root.querySelector(id).addEventListener('input', () => {
+        root.querySelector('#genomeStatus').textContent =
+          'Seed edited. The current genome is unchanged. Generate reads A. Cross and Interpolate read both parents.';
+      });
+    }
     root.querySelector('#genomeGenerate').addEventListener('click', () => {
-      parentA = genomeFromSeed(root.querySelector('#genomeSeed').value); genome = Uint8Array.from(parentA); mutationCounter = 0; regenerate(`Generated ${genomeTraits(genome).family} morphology, four-color palette, and 2-bit indexed raster from the Parent A seed.`);
+      activeSeed = root.querySelector('#genomeSeed').value;
+      parentA = genomeFromSeed(activeSeed); genome = Uint8Array.from(parentA); mutationCounter = 0; regenerate(`Generated ${genomeTraits(genome).family} morphology, four-color palette, and 2-bit indexed raster from the Parent A seed.`);
     });
     root.querySelector('#genomeMutate').addEventListener('click', () => {
       mutationCounter += 1;
       const before = Uint8Array.from(genome);
       const beforeFamily = genomeTraits(before).family;
-      genome = mutateGenome(genome, `${root.querySelector('#genomeSeed').value}:mutation:${mutationCounter}`);
+      genome = mutateGenome(genome, `${activeSeed}:mutation:${mutationCounter}`);
       const changed = genomeBitDistance(before, genome);
       const afterFamily = genomeTraits(genome).family;
       regenerate(`Deterministic mutation #${mutationCounter}: flipped exactly ${changed} genome bit${changed === 1 ? '' : 's'}; morphology family ${beforeFamily}${beforeFamily === afterFamily ? ' stayed ' : ' changed to '}${afterFamily}.`);
@@ -376,6 +384,7 @@
     root.querySelector('#genomeCross').addEventListener('click', () => {
       const seedA = root.querySelector('#genomeSeed').value;
       const seedB = root.querySelector('#genomeParentB').value;
+      activeSeed = seedA;
       parentA = genomeFromSeed(seedA); parentB = genomeFromSeed(seedB);
       genome = crossGenomes(parentA, parentB, `${seedA}:${seedB}:cross`); mutationCounter = 0;
       regenerate(`Crossed the visible Parent A and Parent B genomes byte-by-byte. Child morphology family: ${genomeTraits(genome).family}.`);
@@ -383,6 +392,7 @@
     root.querySelector('#genomeInterpolate').addEventListener('input', e => {
       const seedA = root.querySelector('#genomeSeed').value;
       const seedB = root.querySelector('#genomeParentB').value;
+      activeSeed = seedA;
       parentA = genomeFromSeed(seedA); parentB = genomeFromSeed(seedB);
       const t = Number(e.target.value) / 100; genome = interpolateGenomes(parentA, parentB, t); mutationCounter = 0;
       regenerate(`Interpolated the visible Parent A and Parent B genomes at t=${t.toFixed(2)}. Current morphology family: ${genomeTraits(genome).family}.`); root.querySelector('#genomeT').textContent = t.toFixed(2);

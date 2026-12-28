@@ -11,24 +11,21 @@ layout: default
 {% assign terms = teach.terms | default: page.terms %}
 {% assign outcomes = teach.outcomes | default: page.outcomes %}
 {% assign category_slug = page.category | slugify %}
+{% assign ordered_ids = '' | split: ',' %}
+{% for group in site.data.experiment_groups %}{% assign ordered_ids = ordered_ids | concat: group.ids %}{% endfor %}
 {% assign current_index = 0 %}
-{% for nav_exp in site.data.experiments %}{% if nav_exp.id == page.exp_id %}{% assign current_index = forloop.index0 %}{% endif %}{% endfor %}
+{% for nav_id in ordered_ids %}{% if nav_id == page.exp_id %}{% assign current_index = forloop.index0 %}{% endif %}{% endfor %}
 {% assign last_index = site.data.experiments.size | minus: 1 %}
-{% if current_index > 0 %}{% assign prev_index = current_index | minus: 1 %}{% assign prev_exp = site.data.experiments[prev_index] %}{% endif %}
-{% if current_index < last_index %}{% assign next_index = current_index | plus: 1 %}{% assign next_exp = site.data.experiments[next_index] %}{% endif %}
+{% if current_index > 0 %}{% assign prev_index = current_index | minus: 1 %}{% assign prev_exp = site.data.experiments | where: "id", ordered_ids[prev_index] | first %}{% endif %}
+{% if current_index < last_index %}{% assign next_index = current_index | plus: 1 %}{% assign next_exp = site.data.experiments | where: "id", ordered_ids[next_index] | first %}{% endif %}
 {% assign apparatus_recorded = false %}{% if wiring.mode == 'recorded' %}{% assign apparatus_recorded = true %}{% endif %}
 <div class="page-shell experiment-shell exp-{{ category_slug }} experiment-shell-v4">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a><span>›</span><a href="{{ '/experiment/' | relative_url }}">Experiments</a><span>›</span><span>{{ page.exp_id }}</span></nav>
 
   <div class="experiment-reading-layout">
     <aside class="experiment-side-nav experiment-side-nav-v2" aria-label="Experiment navigation">
-      <div class="side-current-experiment">
-        <span class="side-current-id">{{ page.exp_id }}</span>
-        <div><small>{{ page.category }}</small><strong>{{ page.title }}</strong></div>
-      </div>
-
-      <nav class="side-local-outline" aria-label="On this experiment">
-        <strong class="side-nav-title">On this experiment</strong>
+      <nav class="side-local-outline" aria-label="Contents">
+        <strong class="side-nav-title">Contents</strong>
         <a href="#overview"><span>01</span>Overview</a>
         <a href="#apparatus"><span>02</span>{% if apparatus_recorded %}Results{% else %}Experiment{% endif %}</a>
         {% if controls %}<a href="#controls"><span>03</span>{% if apparatus_recorded %}Protocols{% else %}Controls{% endif %}</a>{% endif %}
@@ -56,11 +53,11 @@ layout: default
       </details>
 
       <div class="side-group-nav">
-        <strong class="side-nav-title">Experiment groups</strong>
+        <strong class="side-nav-title">Browse by topic</strong>
         {% for group in site.data.experiment_groups %}
           {% assign group_current = false %}{% if group.ids contains page.exp_id %}{% assign group_current = true %}{% endif %}
           <details class="side-group"{% if group_current %} open{% endif %}>
-            <summary><span>{{ group.title }}</span><small>{{ group.short }}</small></summary>
+            <summary><span>{{ group.title }}</span></summary>
             <div class="side-group-items">
               {% for id in group.ids %}{% assign nav_exp = site.data.experiments | where: "id", id | first %}
                 <a href="{{ nav_exp.url | relative_url }}"{% if nav_exp.id == page.exp_id %} aria-current="page" class="current"{% endif %}><span>{{ nav_exp.id }}</span><strong>{{ nav_exp.title }}</strong></a>
@@ -71,6 +68,7 @@ layout: default
       </div>
 
       <div class="side-nav-block side-nav-links">
+        <a href="{{ '/research/14-evidence/' | relative_url }}">Measured results ↗</a>
         <a href="{{ '/experiment/' | relative_url }}">All experiments</a>
         <a href="{{ '/learn/' | relative_url }}">Foundations</a>
         <a href="{{ '/research/02-experiment-protocol/' | relative_url }}">Experimental method</a>
@@ -80,11 +78,19 @@ layout: default
     <div class="experiment-reading-main">
       <section id="overview" class="anchor-section">
         <header class="experiment-hero experiment-hero-v2">
-          <div class="experiment-meta"><span class="exp-number">{{ page.exp_id }}</span><span class="exp-status">{{ page.status }}</span><span class="exp-category">{{ page.category }}</span></div>
+          <div class="experiment-meta"><canvas aria-hidden="true" width="32" height="32" data-preview="{{ page.exp_id }}"></canvas><span class="exp-number">{{ page.exp_id }}</span><span class="exp-status">{{ page.status }}</span><span class="exp-category">{{ page.category }}</span></div>
           <h1>{{ page.title }}</h1>
           {% if page.question %}<p class="research-question">{{ page.question }}</p>{% endif %}
         </header>
 
+      </section>
+
+      <section id="apparatus" class="apparatus-block apparatus-v2 anchor-section">
+        <div class="apparatus-heading"><span class="section-token">{% if apparatus_recorded %}RECORDED BENCHMARK{% else %}LIVE EXPERIMENT{% endif %}</span><h2>{{ site.data.first_actions[page.exp_id] }}</h2></div>
+        <article class="experiment-content">{{ content }}</article>
+      </section>
+
+      <details class="definition-drawer"><summary>How it works and what to measure</summary>
         <section class="experiment-schema" aria-label="Experimental schema">
           <div class="schema-node"><small>INPUT <span class="help-tip" tabindex="0" data-tip="The source data or starting state supplied to the experiment.">?</span></small><strong>{{ page.source }}</strong></div>
           <span class="schema-arrow" aria-hidden="true">→</span>
@@ -100,17 +106,10 @@ layout: default
           {% if mental_model %}<div class="outline-row"><h2>How to think about it</h2><p>{{ mental_model }}</p></div>{% endif %}
         </section>
         {% if background %}<details class="definition-drawer preflight-drawer"><summary>Know before running</summary><ul>{% for item in background %}<li>{{ item }}</li>{% endfor %}</ul></details>{% endif %}
-      </section>
-
-      <section id="apparatus" class="apparatus-block apparatus-v2 anchor-section">
-        <div class="apparatus-heading"><span class="section-token">{% if apparatus_recorded %}RECORDED BENCHMARK{% else %}LIVE EXPERIMENT{% endif %}</span><h2>{{ page.title }}</h2></div>
-        {% unless apparatus_recorded %}<div class="apparatus-start"><strong>Run condition</strong><p>Change one control at a time when possible. Watch the declared measurements, then use the interaction guide to distinguish what changed from what remained fixed.</p></div>{% endunless %}
-        <article class="experiment-content">{{ content }}</article>
-      </section>
-
+      </details>
       {% if controls %}
       <section id="controls" class="interaction-guide anchor-section">
-        <div class="section-head compact"><div class="kicker">{% if apparatus_recorded %}Protocol guide{% else %}Interaction guide{% endif %}</div><h2>{% if apparatus_recorded %}What each recorded protocol changes{% else %}What each control actually does{% endif %}</h2></div>
+        <div class="section-head compact"><div class="kicker">{% if apparatus_recorded %}Protocol guide{% else %}Interaction guide{% endif %}</div><h2>{% if apparatus_recorded %}Compare protocols{% else %}Control guide{% endif %}</h2></div>
         <div class="control-guide-list">{% for item in controls %}<article class="control-guide-row" data-controls="{{ site.data.control_bindings[page.exp_id][forloop.index0] | join: ' ' | escape }}"><div class="control-name"><strong>{{ item.control }}</strong></div><div><small>CHANGES</small><p>{{ item.changes }}</p></div><div><small>STAYS FIXED</small><p>{{ item.fixed }}</p></div><div><small>WATCH</small><p>{{ item.watch }}</p></div></article>{% endfor %}</div>
       </section>
       {% endif %}
@@ -120,11 +119,11 @@ layout: default
       {% if page.steps %}<section id="method" class="method-block method-block-v2 anchor-section"><h2>Method</h2><ol class="method-outline">{% for step in page.steps %}<li><strong>{{ step.label }}</strong><span>{{ step.text }}</span></li>{% endfor %}</ol></section>{% endif %}
       {% if outcomes %}<section id="outcomes" class="result-guide anchor-section"><h2>Possible outcomes</h2><div class="result-outline">{% for item in outcomes %}<div><strong>{{ item.label }}</strong><p>{{ item.meaning }}</p></div>{% endfor %}</div></section>{% endif %}
 
-      <section id="evidence" class="evidence-panel evidence-v2 anchor-section"><div><small>SUPPORTED</small><p>{{ page.shows }}</p></div><div><small>NOT SUPPORTED</small><p>{{ page.does_not_show }}</p></div></section>
+      <section id="evidence" class="evidence-panel evidence-v2 anchor-section"><div><small>What the result supports</small><p>{{ page.shows }}</p></div><div><small>What remains open</small><p>{{ page.does_not_show }}</p></div></section>
 
-      {% if page.technical %}<details id="technical" class="technical-section anchor-section"><summary>Technical details · equations, implementation, formal definitions</summary><div class="technical-intro">Formal state definitions, equations, resource counts, and implementation assumptions for the experiment.</div><div class="deep-dive-body">{{ page.technical | markdownify }}</div></details>{% endif %}
+      {% if page.technical %}<details id="technical" class="technical-section anchor-section"><summary>Equations and implementation</summary><div class="technical-intro">Formal state definitions, equations, resource counts, and implementation assumptions for the experiment.</div><div class="deep-dive-body">{{ page.technical | markdownify }}</div></details>{% endif %}
 
-      {% if references %}<section id="references" class="experiment-references anchor-section"><div class="section-head compact"><div class="kicker">References</div><h2>Research and technical sources</h2></div><div class="reference-cards">{% for ref in references %}<a class="reference-card" href="{% if ref.url contains '://' %}{{ ref.url }}{% else %}{{ ref.url | relative_url }}{% endif %}"><strong>{{ ref.title }}</strong><span>{{ ref.note }}</span></a>{% endfor %}</div></section>{% endif %}
+      {% if references %}<section id="references" class="experiment-references anchor-section"><div class="section-head compact"><h2>Sources</h2></div><div class="reference-cards">{% for ref in references %}<a class="reference-card" href="{% if ref.url contains '://' %}{{ ref.url }}{% else %}{{ ref.url | relative_url }}{% endif %}"><strong>{{ ref.title }}</strong><span>{{ ref.note }}</span></a>{% endfor %}</div></section>{% endif %}
 
       <nav class="experiment-next">
         {% if prev_exp %}<a class="btn" href="{{ prev_exp.url | relative_url }}">← {{ prev_exp.id }} · {{ prev_exp.title }}</a>{% else %}<a class="btn" href="{{ '/experiment/' | relative_url }}">← All experiments</a>{% endif %}

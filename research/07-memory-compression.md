@@ -9,6 +9,13 @@ A multidimensional field can be useful memory without being compact. Memory asks
 
 Those questions should remain separate.
 
+
+## A retrieval score and a storage claim need different denominators
+
+The [associative memory]({{ '/experiment/memory/' | relative_url }}) allocates a 256×256 Float32 weight matrix. That is 262,144 bytes even for a single pattern. Four packed patterns require 128 bytes. The matrix therefore uses 2,048 times the packed capacity of its four-pattern limit before the display copies and workspace. This buys a dynamical retrieval mechanism. A nearest-neighbor scan over packed patterns is the direct cost and accuracy control.
+
+For [addressable external memory](https://arxiv.org/abs/1410.5401), separate the controller, write budget, delay and number of reads. For [learned image coding](https://arxiv.org/abs/1611.01704), report a bitstream or call the rate an estimate. In the motif demonstration a dictionary of *k* distinct 2×2 tiles costs 5 + 4*k* + 64⌈log₂ *k*⌉ bits with fixed shape and traversal. Eight motifs cost 229 bits. Nine cost 297. The extra index bit at every tile can cost much more than the additional dictionary entry.
+
 ## Raw field size
 
 A 32×32 field with 64 state values per cell contains

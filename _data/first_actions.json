@@ -1,0 +1,17 @@
+{
+  "01": "Decode the grid, flip one bit, then decode again. Compare the packed bytes.",
+  "01C": "Change Color A and watch its bytes. Then compare the same palette shared across 4 and 5 pixels.",
+  "02": "Run 200 trials with noise at zero. Increase the noise and compare failures.",
+  "03": "Store a pattern, corrupt it, then run to convergence. Check the remaining errors.",
+  "04": "Encode a repeating pattern and compare the total cost with 256 raw bits.",
+  "05": "Run the dimension sweep. Compare recall as the vector grows.",
+  "06": "Choose memory, select a pixel and step once. Compare its two stored values.",
+  "07": "Train the field, then shuffle the latent state. Watch the scores for the same marker pair.",
+  "08": "Run an operation and compare the output with the CPU reference.",
+  "09": "Train on masked images. Compare the model with the baseline on hidden pixels.",
+  "10": "Compare near and far accuracy within one resource budget before switching budgets.",
+  "11": "Mutate the genome, damage the image and regenerate it from the changed genome.",
+  "12": "Run a lifetime, mutate the organism and rerun it in the same world.",
+  "13": "Pause, mutate the genome and inspect the change in shape.",
+  "A1": "Step once, reset and repeat. Check whether coherence returns to the same value."
+}

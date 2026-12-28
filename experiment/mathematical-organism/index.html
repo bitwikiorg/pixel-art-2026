@@ -34,7 +34,7 @@ outcomes:
   - label: "Equation-only and recurrent modes diverge"
     meaning: "The inherited morphology equation is identical, but recurrence feeds previous hidden state back into phase, radial amplitude, and spatial warp."
   - label: "Reset restores the same starting condition"
-    meaning: "Each redraw advances the recurrent state. Replaying the same trajectory requires the same time increments and update count."
+    meaning: "Fixed mode advances 60 times per simulated second. Per-frame mode advances once per redraw and depends on display timing."
 steps:
   - label: "Decode the mathematical genome"
     text: "Twenty-four deterministic bytes are mapped into body radius, harmonic frequencies, amplitudes, phase coupling, spatial warp, palette parameters, and recurrent weights."
@@ -53,18 +53,12 @@ technical: |
 
   **Mutation.** The mutation control flips exactly one to three unique bits in the 192-bit genome. The displayed Hamming distance is therefore exactly the inherited edit size, while the phenotype difference can be spatially large because one coefficient influences many pixel addresses.
 
-  **Determinism boundary.** Record the genome bytes, mode, time increments, tempo and update count. In recurrent mode the first draw after reset already applies one update. Mutation also uses the live clock, so record the resulting genome separately. The experiment demonstrates compact procedural generation and recurrent modulation, not biological morphogenesis or learned neural cellular automata.
+  **Determinism boundary.** Record the genome bytes, mode, time increments, tempo and update count. Both recurrent modes perform one update on reset. Fixed mode then advances in 1/60-second steps independent of display refresh. Per-frame mode preserves the original cadence. Each frame contributes at most 50 ms of elapsed time, so slow frames can retard simulation time. Mutation also uses the live clock, so record the resulting genome separately. The experiment demonstrates compact procedural generation and recurrent modulation, not biological morphogenesis or learned neural cellular automata.
 scripts:
   - /assets/js/mathematical-organism.js
 ---
 <div data-math-organism>
-  <section class="lab-module math-organism-principle">
-    <div class="lab-label">GENOME → EQUATION → RECURRENT MODULATION → PIXEL FIELD</div>
-    <h2>Make the hidden bridge visible</h2>
-    <p class="lab-explain">Pixel Genome showed inherited procedural morphology. Pixel Organism added an inherited recurrent controller. Here they are fused into one inspectable equation: the genome supplies coefficients, the equation supplies body structure, and transient recurrence bends that structure through time.</p>
-    <pre class="carrier-code wrap math-equation">R(θ,t,h) = b + a₁·sin(k₁θ + φ₁(t,h)) + a₂·sin(k₂θ − φ₂(t,h))
-hₜ₊₁ = tanh(Wₕhₜ + Wₓ[sin(t), cos(t)] + b)</pre>
-  </section>
+
 
   <section class="lab-module">
     <div class="lab-controls math-organism-controls">
@@ -73,7 +67,8 @@ hₜ₊₁ = tanh(Wₕhₜ + Wₓ[sin(t), cos(t)] + b)</pre>
       <button id="mathOrgMutate" class="btn">Mutate 1–3 bits</button>
       <label>Dynamics
         <select id="mathOrgMode">
-          <option value="recurrent" selected>Equation + recurrence</option>
+          <option value="fixed" selected>Recurrence · fixed 60 Hz</option>
+          <option value="recurrent">Recurrence · per frame</option>
           <option value="equation">Equation only</option>
         </select>
       </label>
@@ -129,4 +124,13 @@ hₜ₊₁ = tanh(Wₕhₜ + Wₓ[sin(t), cos(t)] + b)</pre>
       </div>
     </div>
   </section>
+  <details class="definition-drawer"><summary>How the equation and recurrent state interact</summary>
+  <section class="lab-module math-organism-principle">
+    <div class="lab-label">GENOME → EQUATION → RECURRENT MODULATION → PIXEL FIELD</div>
+    <h2>Make the hidden bridge visible</h2>
+    <p class="lab-explain">Pixel Genome showed inherited procedural morphology. Pixel Organism added an inherited recurrent controller. Here they are fused into one inspectable equation: the genome supplies coefficients, the equation supplies body structure, and transient recurrence bends that structure through time.</p>
+    <pre class="carrier-code wrap math-equation">R(θ,t,h) = b + a₁·sin(k₁θ + φ₁(t,h)) + a₂·sin(k₂θ − φ₂(t,h))
+hₜ₊₁ = tanh(Wₕhₜ + Wₓ[sin(t), cos(t)] + b)</pre>
+  </section>
+  </details>
 </div>

@@ -46,7 +46,7 @@
   "02": {"mode":"live","root":"data-reliability-lab","browser_js":["assets/js/reliability-lab.js"],"controls":["data-rel-preset","#relNoise","#relSeed","#relRun","#relTrials"],"outputs":["#relNoiseValue","#relSourceGrid","#relRawGrid","#relEccGrid","#relSingleStatus","#relTrialStatus"]},
   "03": {"mode":"live","root":"data-memory-lab","browser_js":["assets/js/memory-lab.js"],"controls":["data-mem-preset","#memStore","#memNoise","#memSeed","#memCorrupt","#memSweep","#memConverge","#memReset"],"outputs":["#memNoiseValue","#memCurrentGrid","#memNearestGrid","#memStatus","#memPatternCount","#memWeightStorage"]},
   "04": {"mode":"live","root":"data-motif-lab","browser_js":["assets/js/motif-lab.js"],"controls":["data-motif-preset","#motifRun"],"outputs":["#motifSourceGrid","#motifDecodedGrid","#motifStatus","#motifDictionary"]},
-  "05": {"mode":"live","root":"data-hypervector-lab","browser_js":["assets/js/hypervector-lab.js"],"controls":["data-hv-preset","#hvDim","#hvBuild","#hvX","#hvY","#hvQuery","#hvRunSweep"],"outputs":["#hvSourceGrid","#hvAccuracy","#hvQueryStatus","#hvLogical","#hvBrowser","#hvSweep"]},
+  "05": {"mode":"live","root":"data-hypervector-lab","browser_js":["assets/js/hypervector-lab.js"],"controls":["data-hv-preset","#hvDim","#hvBuild","#hvX","#hvY","#hvQuery","#hvRunSweep"],"outputs":["#hvSourceGrid","#hvAccuracy","#hvComparison","#hvQueryStatus","#hvLogical","#hvBrowser","#hvSweep"]},
   "06": {"mode":"live","root":"pixelUniverseCanvas","browser_js":["assets/js/pixel-universe.js"],"controls":["data-pixel-mode","#pixelUniverseRun","#pixelUniverseStepBtn","#pixelUniverseReset","#pixelUniverseInject"],"outputs":["#pixelModeTitle","#pixelModeDesc","#pixelModeFormula","#pixelUniverseStep","#pixelUniverseCanvas","#pixelInspector","#pixelModeDims","#pixelModeScalars"]},
   "07": {
     "mode": "live",
@@ -67,6 +67,8 @@
       "#samplingRecipe"
     ],
     "outputs": [
+      "#pairReadout",
+      "#splitReport",
       "#neuralStatus",
       "#trainProgress",
       "#paramCount",

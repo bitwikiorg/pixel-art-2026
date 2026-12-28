@@ -5,7 +5,121 @@ title: References
 
 # References
 
-Peer-reviewed research, standards, specifications, and technical documentation provide the evidence and implementation basis. Creative projects, games, artworks, and aesthetic examples are treated separately as inspiration and are not part of the research bibliography.
+This bibliography includes peer-reviewed research, preprints, standards and technical documentation. Preprints report claims that may change during review. Creative projects, games, artworks, and aesthetic examples are treated separately as inspiration and are not part of the research bibliography.
+
+## Field programs and generality
+
+### Viroli et al. — A Higher-order Calculus of Computational Fields (2016 preprint)
+
+A typed account of aggregate programs and their execution on local devices. A moving computation needs a rule for aligning neighbors and their histories.
+
+- [Formal semantics](https://arxiv.org/abs/1610.08116)
+
+### Battaglia et al. — Relational inductive biases, deep learning, and graph networks (2018)
+
+Separates node, edge and global operations. A spatial layout makes a testable contribution only if the comparison controls the information passed along those edges.
+
+- [Graph networks](https://arxiv.org/abs/1806.01261)
+
+### Xie et al. — Neural Fields in Visual Computing and Beyond (2021 preprint)
+
+A coordinate can query a shared function. Compare the cost of storing that function with a table of persistent cell states.
+
+- [Survey](https://arxiv.org/abs/2111.11426)
+
+### Cai, Shin and Song — Making Neural Programming Architectures Generalize via Recursion (2017)
+
+Recursive calls provide a way to vary problem size while preserving a local contract. Test base cases and composition separately.
+
+- [Program induction](https://arxiv.org/abs/1704.06611)
+
+### Béna et al. — A Path to Universal Neural Cellular Automata (2025 preprint)
+
+Matrix operations and a classifier inside a cellular state provide a concrete comparison for a field that executes programs. A set of implemented operations leaves universality open.
+
+- [Computational primitives](https://arxiv.org/abs/2505.13058)
+
+### Chan — Lenia, Biology of Artificial Life (2018 preprint)
+
+Continuous cellular dynamics yield autonomous patterns. Distinguish persistence under local interaction from reconstructing a body from its genome.
+
+- [Artificial life](https://arxiv.org/abs/1812.05433)
+
+## Evaluation and shortcuts
+
+### Johnson et al. — CLEVR (2017)
+
+Controlled scene construction separates individual operations and supplies the intended answer program. The lab can vary one factor while fixing the others.
+
+- [Diagnostic visual reasoning](https://arxiv.org/abs/1612.06890)
+
+### Islam, Jia and Bruce — How Much Position Information Do Convolutional Neural Networks Encode? (2020)
+
+Convolutions can carry absolute position cues. Test their contribution separately from the label bias induced by the placement sampler.
+
+- [Spatial information](https://arxiv.org/abs/2001.08248)
+
+### Geirhos et al. — Shortcut Learning in Deep Neural Networks (2020)
+
+A decision rule can work under one sampling process and fail under a distribution change. The marker audit constructs such a rule explicitly.
+
+- [Shortcut learning](https://arxiv.org/abs/2004.07780)
+
+### Graves, Wayne and Danihelka — Neural Turing Machines (2014)
+
+A controller reads and writes external memory. Compare retention after input removal with a controller allowed the same state budget.
+
+- [Memory addressing](https://arxiv.org/abs/1410.5401)
+
+### Ballé, Laparra and Simoncelli — End-to-end Optimized Image Compression (2016 preprint)
+
+Quantization and coding cost belong in a reconstruction comparison. Latent width alone gives no compressed file size.
+
+- [Rate and distortion](https://arxiv.org/abs/1611.01704)
+
+## Weight generation, symmetry and editing
+
+### Ha, Dai and Le — HyperNetworks (2016 preprint)
+
+One network generates another network’s weights. Account for the generator and distinguish generated weights from activations.
+
+- [Hypernetworks](https://arxiv.org/abs/1609.09106)
+
+### Navon et al. — Equivariant Architectures for Learning in Deep Weight Spaces (2023)
+
+Permuting hidden channels can preserve function. Raw parameter positions require a symmetry-aware interpretation.
+
+- [Weight symmetries](https://arxiv.org/abs/2301.12780)
+
+### Zhou et al. — Neural Functional Transformers (2023)
+
+Attention can operate on parameters. Compare weight-space processing with attention over tokens within an address.
+
+- [Neural functionals](https://arxiv.org/abs/2305.13546)
+
+### Li et al. — WeightCode (November 2026 preprint)
+
+Programs modify parameters to add behavior. Test preservation of existing functions on a separate set.
+
+- [Direct parameter editing](https://arxiv.org/abs/2611.25476)
+
+### Hu et al. — Exploring Weight-Space Programming (November 2026 preprint)
+
+Variation between editing trajectories makes selection cost and transfer essential to report.
+
+- [Editing trajectories](https://arxiv.org/abs/2611.09382)
+
+### Ahmed — Exploring weight-space programming and memorization (November 2026 preprint)
+
+Probes what an agent can infer from accessible weight patterns and familiar dataset priors. Reading probes and executed interventions answer different questions.
+
+- [Reading controls](https://arxiv.org/abs/2611.08070)
+
+### Elsayed et al. — Looped Weight-Space Programming (December 2026 preprint)
+
+A written update inside a repeated block separates the existence of a working solution from the ability of a training recipe to discover it. Reported results await independent replication here.
+
+- [Constructive controls](https://arxiv.org/abs/2612.41432)
 
 ## Spatial computation and neural parameters
 
@@ -122,7 +236,7 @@ SANE represents subsets of network weights as tokens. The tokens describe model 
 
 - [Scholarpedia](https://www.scholarpedia.org/article/Kohonen_network)
 
-### Battaglia et al. / Distill — graph message passing background
+### Sanchez-Lengeling et al. — A Gentle Introduction to Graph Neural Networks (2021)
 **Relevance:** a grid is one graph topology among many; graph message passing supplies a direct control for claims about Cartesian spatial organization.
 
 - [A Gentle Introduction to Graph Neural Networks · Distill](https://distill.pub/2021/gnn-intro/)

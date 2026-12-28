@@ -13,7 +13,7 @@ source: "256-bit genome + fixed world seed"
 interpretation: "128-bit morphology/palette + 128-bit recurrent controller/physiology"
 measure: "genome Hamming distance, changed body pixels, food eaten, survival, energy, world score, held-out score"
 shows: "A finite random seed can deterministically specify both a visible phenotype and a small inherited controller. Bit mutations can alter morphology, physiology, or behavior, and selection can be measured under a fixed task."
-does_not_show: "Open-ended evolution, consciousness, general intelligence, gradient learning, ecological realism, or a universal advantage for pixel organisms. Selection here is a deterministic one-generation hill-climbing baseline."
+does_not_show: "A causal role for visible body geometry. Only controller and physiology bytes drive movement and costs. Open-ended evolution, consciousness, general intelligence, gradient learning, ecological realism, or a universal advantage for pixel organisms. Selection here is a deterministic one-generation hill-climbing baseline."
 mental_model: "Think of the 256-bit genome as a tiny inherited instruction tape. The first half is interpreted as a body-building program. The second half is interpreted as a recurrent steering circuit. A lifetime is what happens when that inherited tape is decoded and placed inside a particular world."
 background:
   - "Genotype is inherited description; phenotype is the generated visible organism and its expressed traits. A mutation changes genotype bits before the phenotype is regenerated."
@@ -62,15 +62,7 @@ scripts:
   - /assets/js/pixel-organism.js
 ---
 <div data-pixel-organism>
-  <section class="lab-module apparatus-sequence-box">
-    <div class="lab-label">BUTTON SEQUENCE · WHAT ACTUALLY HAPPENS</div>
-    <div class="apparatus-sequence">
-      <div><small>1 · GENERATE ORGANISM</small><strong>seed → 256-bit genome → body + palette + controller + physiology</strong><p>No lifetime runs yet. The inherited description is only decoded.</p></div>
-      <div><small>2 · RUN LIFETIME</small><strong>sense → recurrent update → choose action → move → spend/gain energy</strong><p>The genome does not change. Only transient lifetime state and the food world evolve.</p></div>
-      <div><small>3 · MUTATE 1–3 BITS</small><strong>flip inherited bits → decode the mutated organism again</strong><p>A mutation can alter visible body state, hidden controller weights, physiology, or several of them.</p></div>
-      <div><small>4 · SELECT ONE GENERATION</small><strong>parent + 8 mutants → same world → score → keep best → test 3 held-out worlds</strong><p>This is deterministic greedy hill climbing, not population ecology.</p></div>
-    </div>
-  </section>
+
 
   <section class="lab-module organism-controls">
     <div class="lab-controls organism-control-grid">
@@ -155,4 +147,15 @@ scripts:
   </section>
 
   <div id="organismStatus" class="lab-status"></div>
+  <details class="definition-drawer"><summary>What each step of selection does</summary>
+  <section class="lab-module apparatus-sequence-box">
+    <div class="lab-label">BUTTON SEQUENCE · WHAT ACTUALLY HAPPENS</div>
+    <div class="apparatus-sequence">
+      <div><small>1 · GENERATE ORGANISM</small><strong>seed → 256-bit genome → body + palette + controller + physiology</strong><p>No lifetime runs yet. The inherited description is only decoded.</p></div>
+      <div><small>2 · RUN LIFETIME</small><strong>sense → recurrent update → choose action → move → spend/gain energy</strong><p>The genome does not change. Only transient lifetime state and the food world evolve.</p></div>
+      <div><small>3 · MUTATE 1–3 BITS</small><strong>flip inherited bits → decode the mutated organism again</strong><p>A mutation can alter visible body state, hidden controller weights, physiology, or several of them.</p></div>
+      <div><small>4 · SELECT ONE GENERATION</small><strong>parent + 8 mutants → same world → score → keep best → test 3 held-out worlds</strong><p>This is deterministic greedy hill climbing, not population ecology.</p></div>
+    </div>
+  </section>
+  </details>
 </div>

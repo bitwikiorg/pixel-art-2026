@@ -1,15 +1,28 @@
 ---
 layout: default
 ---
-<div class="page-shell research-page">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a><span>›</span><a href="{{ '/research/' | relative_url }}">Research</a><span>›</span><span>{{ page.title }}</span></nav>
-  <div class="research-layout">
-    <article class="prose reading-card">
-      <details data-chapter-index hidden><summary>Chapter contents</summary>
-        <nav aria-label="Chapter contents"><ol></ol></nav>
-      </details>
-      {{ content }}
-      <nav class="reading-next" aria-label="Related material"><a href="{{ '/research/' | relative_url }}">Research</a><a href="{{ '/experiment/' | relative_url }}">Experiments</a><a href="{{ '/glossary/' | relative_url }}">Glossary</a></nav>
-    </article>
-  </div>
+{% assign slug = page.url | split: '/' | last %}
+{% assign chapter = site.data.chapters | where: 'slug', slug | first %}
+{% assign example_id = chapter.example | default: '01' %}
+{% assign example = site.data.experiments | where: 'id', example_id | first %}
+<div class="reader{% if chapter.topic == 'Bibliography' %} bibliography{% endif %}">
+  <aside class="chapter-rail">
+    <a class="back-link" href="{{ '/research/' | relative_url }}">← Research library</a>
+    <details data-chapter-index hidden><summary>Contents</summary>
+      <nav aria-label="Chapter contents"><ol></ol></nav>
+    </details>
+  </aside>
+  <article class="prose">
+    <div class="chapter-head">
+      <canvas aria-hidden="true" width="32" height="32" data-preview="{{ example_id }}"></canvas>
+      <span>{{ chapter.topic | default: 'Foundations' }}</span>
+      <a href="{{ example.url | relative_url }}">{{ example.title }} ↗</a>
+    </div>
+    {{ content }}
+    <nav class="reading-next" aria-label="Related material">
+      <a href="{{ example.url | relative_url }}">Try {{ example.title }} ↗</a>
+      <a href="{{ '/research/' | relative_url }}">All research →</a>
+    </nav>
+  </article>
 </div>
+{% if chapter.topic == 'Bibliography' %}<script src="{{ '/assets/js/bibliography.js' | relative_url }}" defer></script>{% endif %}

@@ -14,3 +14,12 @@ const draw = t.dataset(options);
 assert.deepStrictEqual(draw, t.dataset(options));
 assert.notDeepStrictEqual(draw.ys, t.dataset({...options, balanced: true}).ys);
 assert.ok(draw.examples.every(ex => t.validateExample(ex)));
+
+const train = t.dataset({count:768,seed:400007}).examples;
+const group = distances => distances.flatMap(d => t.dataset({
+  count:96,seed:800000+d*1009,minDist:d,maxDist:d
+}).examples);
+const near = t.splitCheck(train, group([2,3,4]));
+const far = t.splitCheck(train, group([5,6,7,8]));
+assert.strictEqual(near.repeated,133);
+assert.deepStrictEqual(far,{count:384,repeated:0,correct:204});

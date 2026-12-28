@@ -48,6 +48,26 @@ python experiments/masked_binary.py --epochs 12 --mask 0.5
 
 This is intentionally **not** an MPF model. It establishes a learned reconstruction baseline before richer persistent-cell architectures are compared.
 
+## Replicating the site’s measurements
+
+[Marker audit](../research/14-evidence.md) gives the exact training commands, outcomes, comparison with archived values and limitations. The benchmark command above uses its own defaults. To reproduce one audit fit use PyTorch 2.8.0 CPU, four threads and the dedicated script.
+
+```bash
+OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 python experiments/pair_audit.py tensor 17
+python experiments/marker_control.py
+python scripts/audit_observations.py
+```
+
+The audit script uses Python and Node, replays the field checks and independently enumerates the board geometry. It verifies the stored counts and summary tables without retraining. The full seed-7 replay additionally needs NumPy and records equality across updates. The reported repeats are observations, not guaranteed targets.
+
+After building the Jekyll site, install Python Playwright and its Chromium browser. Supply a local copy of the TensorFlow.js 4.22.0 browser bundle. The test serves the build and bundle through intercepted requests and blocks other network access.
+
+```bash
+TFJS_PATH=/path/to/tf.min.js python experiments/browser_checks.py
+```
+
+Set `WEBGPU=1` to require the additional software GPU comparison. Set `SITE_DIR` or `BROWSER_PATH` for non-default paths.
+
 ## Reporting standard
 
 For learned experiments report together:

@@ -153,7 +153,7 @@
 
     function buildModel() {
       if (typeof tf === 'undefined') return null;
-      if (model) model.dispose();
+      if (model) { model.optimizer.dispose(); model.dispose(); }
       const init1 = tf.initializers.glorotUniform({ seed: 101 });
       const init2 = tf.initializers.glorotUniform({ seed: 202 });
       const init3 = tf.initializers.glorotUniform({ seed: 303 });
@@ -177,6 +177,7 @@
       const xTrain = tf.tensor4d(trainSet.inputs, [trainSet.count, SIZE, SIZE, 2]);
       const yTrain = tf.tensor4d(trainSet.targets, [trainSet.count, SIZE, SIZE, 1]);
       const xTest = tf.tensor4d(testSet.inputs, [testSet.count, SIZE, SIZE, 2]);
+      example(rate);
       buildModel();
       invalidateMeasurement(`Training at ${(rate * 100).toFixed(0)}% mask rate for ${epochs} epoch${epochs === 1 ? '' : 's'}…`);
       const started = performance.now();
@@ -210,9 +211,10 @@
         const visible0 = new Float32Array(SIZE * SIZE); for (let i = 0; i < visible0.length; i++) visible0[i] = obs0[i * 2];
         const pred0 = pred.slice(0, SIZE * SIZE);
         paint(originalCanvas, target0); paint(inputCanvas, visible0, hidden0, true); paint(outputCanvas, pred0);
+        root.querySelector('#maskExampleStatus').textContent = 'First test field. Gray cells mark hidden input. The output shows the trained prediction. Scores cover all 64 test fields.';
         predTensor.dispose();
       } catch (err) {
-        root.querySelector('#maskStatus').textContent = `Training failed: ${err.message}`;
+        invalidateMeasurement(`Training failed: ${err.message}`);
       } finally {
         xTrain.dispose(); yTrain.dispose(); xTest.dispose(); button.disabled = false; rateInput.disabled = false; epochsInput.disabled = false;
       }
@@ -225,6 +227,7 @@
     });
     epochsInput.addEventListener('input', e => {
       root.querySelector('#maskEpochsValue').textContent = e.target.value;
+      example(Number(rateInput.value) / 100);
       invalidateMeasurement('Epoch count changed. Previous training measurements are cleared until Train reconstruction model runs again.');
     });
     root.querySelector('#maskTrain').addEventListener('click', train);

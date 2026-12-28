@@ -7,6 +7,13 @@ title: Open Mechanisms
 
 The broad object `F[i,j] = O_ij` leaves several independent choices unresolved: what one address contains, how addresses communicate, how state persists, how scales interact, how representations are compressed, and how geometry or routing changes computation.
 
+
+## Programs as pixel state
+
+Consider three types with a common message format. A register receives a bit. An instruction chooses one of two neighbor ports. A stack saves a return address. For a minimal test, keep data fixed, swap the two branch targets and predict which register changes. Erase the instruction and test whether a hidden central dispatcher still supplies the answer.
+
+A nested field can implement a single call with no recursion. A stricter recursive test needs a base case, an argument that gets smaller, a return operation and a bound on stack storage. [Cai, Shin and Song](https://arxiv.org/abs/1704.06611) motivate testing the local subproblem and unseen depth separately. Compare with a loop that uses an explicit stack of the same size. The 3×3 subfield in the sandbox demonstrates nesting only.
+
 ## What one address contains
 
 ### Tensor structure inside a pixel

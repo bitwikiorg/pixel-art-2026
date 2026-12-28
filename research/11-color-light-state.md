@@ -23,6 +23,13 @@ A value can belong to more than one layer only when the representation explicitl
 
 <div class="warning-box"><strong>Information rule.</strong> A deterministic transform changes coordinates, not independent source information. RGB → HSL → Lab can produce many useful measurements while still describing overlapping information. New carrier capacity exists only when additional state is actually stored or supplied as side information.</div>
 
+
+## Reproducing a color measurement
+
+Set Color A to pure red in the [color carrier]({{ '/experiment/color-carrier/' | relative_url }}). Its three stored bytes are 255, 0, 0. The relative luminance calculation linearizes the channels before weighting them. Red gives 0.2126 with the displayed coefficient convention. A middle gray of 128 in each channel gives approximately 0.216 despite its encoded channel value being about 0.502. Treating those bytes as linear light changes the measurement.
+
+The [CSS Color 4 conversion procedures](https://www.w3.org/TR/css-color-4/) distinguish encoded and linear sRGB. For an alpha composite, also declare the compositing space, alpha convention and backdrop using the [W3C compositing model](https://www.w3.org/TR/compositing-1/). The phase image in this lab maps signed wave sums to a display palette. It measures neither irradiance nor a photon’s quantum state.
+
 ## Binary is the minimum carrier
 
 Black and white can encode a one-bit alphabet:

@@ -6,16 +6,16 @@ title: Glossary
 description: Operational definitions for multidimensional pixel fields, representation, learning, memory, coding, geometry, color, and evaluation, with academic and reference links.
 ---
 <div class="page-shell library-page" data-library-page="glossary">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a><span>›</span><span>Glossary</span></nav>
 
-  <header class="library-hero compact-library">
+
+  <header class="library-hero compact-library"><div>
     <div class="library-kicker">Operational definitions + sources</div>
-    <h1>Glossary</h1>
-    <p class="hero-deck">Terms are defined by the state, operation, resource, or measurement they refer to. External links point to standards, primary research, Scholarpedia, Distill, or Wikipedia. Project-specific terms are marked by their internal research source rather than presented as established terminology.</p>
-    <label>Search terms and definitions <input type="search" data-search></label>
+    <h1>Glossary</h1><p class="hero-deck">Look up a term, its operational definition and its sources.</p>
+  </div><canvas class="mosaic" width="112" height="30" aria-hidden="true" data-art="04"></canvas></header>
+  <div class="search-tools"><label>Search terms and definitions <input type="search" data-search></label>
     <output role="status" data-result-count></output>
-    <nav class="glossary-tools" aria-label="Glossary groups"><a href="#glossary-core">Core state</a><a href="#glossary-compute">Computation</a><a href="#glossary-memory">Memory & coding</a><a href="#glossary-color">Color & light</a><a href="#glossary-geometry">Geometry</a><a href="#glossary-evaluation">Evaluation</a></nav>
-  </header>
+  </div>
+  <nav class="glossary-tools" aria-label="Glossary groups"><a href="#glossary-core">Core state</a><a href="#glossary-compute">Computation</a><a href="#glossary-memory">Memory & coding</a><a href="#glossary-color">Color & light</a><a href="#glossary-geometry">Geometry</a><a href="#glossary-evaluation">Evaluation</a></nav>
 
   <div class="library-map glossary-map">
     <section class="library-map-row glossary-family" id="glossary-core">
@@ -25,10 +25,10 @@ description: Operational definitions for multidimensional pixel fields, represen
         <article class="glossary-card" id="computational-pixel"><h3>Computational pixel <small>· project definition</small></h3><p>A spatial address plus finite carrier or computational state plus an interpretation. The internal object is not restricted to visible RGB.</p><div class="links"><a class="internal-ref" href="{{ '/learn/' | relative_url }}">Foundations</a><a class="external-ref" href="https://en.wikipedia.org/wiki/Pixel">Pixel · Wikipedia</a></div></article>
         <article class="glossary-card" id="source-information"><h3>Source information</h3><p>Independent information supplied before derived representations, hidden state, model parameters, metadata, or side information are added.</p><div class="links"><a class="internal-ref" href="{{ '/research/00-research-thesis/' | relative_url }}">Research thesis</a><a class="external-ref" href="https://en.wikipedia.org/wiki/Information_theory">Information theory · Wikipedia</a></div></article>
         <article class="glossary-card" id="projection"><h3>Projection / visualization</h3><p>A lower-dimensional or visible view of richer internal state. Mapping latent values to color makes them observable without making the rendered image identical to the stored object.</p><div class="links"><a class="external-ref" href="https://en.wikipedia.org/wiki/Dimensionality_reduction">Dimensionality reduction · Wikipedia</a></div></article>
-        <article class="glossary-card" id="tensor"><h3>Tensor pixel <small>· project usage</small></h3><p>A pixel whose internal state has explicit array axes, such as a 4×4 latent matrix. The factorization matters only when operations preserve or exploit it.</p><div class="links"><a class="internal-ref" href="{{ '/experiment/primitive-benchmark/' | relative_url }}">Primitive benchmark</a><a class="external-ref" href="https://en.wikipedia.org/wiki/Tensor">Tensor · Wikipedia</a></div></article>
+        <article class="glossary-card" id="tensor"><span id="tensor-pixel"></span><h3>Tensor pixel <small>· project usage</small></h3><p>A pixel whose internal state has explicit array axes, such as a 4×4 latent matrix. The factorization matters only when operations preserve or exploit it.</p><div class="links"><a class="internal-ref" href="{{ '/experiment/primitive-benchmark/' | relative_url }}">Primitive benchmark</a><a class="external-ref" href="https://en.wikipedia.org/wiki/Tensor">Tensor · Wikipedia</a></div></article>
         <article class="glossary-card" id="micro-transformer"><h3>Internal-token / micro-transformer pixel <small>· project usage</small></h3><p>Several latent tokens occupy one outer address and self-attention mixes them. A field Transformer instead attends between outer addresses.</p><div class="links"><a class="internal-ref" href="{{ '/experiment/interpretation/' | relative_url }}">Pixel interpretations</a><a class="external-ref" href="https://arxiv.org/abs/2103.00112">Transformer in Transformer</a></div></article>
         <article class="glossary-card" id="cell-state"><h3>Cell / pixel state</h3><p>The complete numerical state associated with one spatial address at one moment. Depending on the experiment this may be a scalar, vector, tensor, token set, memory state or nested field.</p></article>
-        <article class="glossary-card" id="tensor-pixel"><h3>Tensor pixel</h3><p>A pixel whose internal state is structured as a tensor rather than one flat vector. For example, one address may contain a 4×4 latent matrix. It should be compared with an equal-scalar-count vector using operations that respect the tensor structure.</p></article>
+
         <article class="glossary-card" id="subfield"><h3>Subfield pixel</h3><p>A pixel interpreted as a smaller field. An outer grid can therefore become a field of fields, with computation occurring both inside each subfield and between outer addresses.</p></article>
         <article class="glossary-card" id="multiresolution"><h3>Multiresolution / recursive field</h3><p>A representation that operates at several scales such as cell, region and field. “Recursive” becomes stronger when the same kind of computational object or update rule is reused across scales.</p></article>
       </div>
@@ -94,6 +94,10 @@ description: Operational definitions for multidimensional pixel fields, represen
     <section class="library-map-row glossary-family" id="glossary-evaluation">
       <div class="library-map-label"><small>06</small><h2>Evaluation</h2></div>
       <div class="glossary-card-grid">
+        <article class="glossary-card" id="shortcut"><h3>Shortcut</h3><p>A decision rule that exploits a regularity of the sample without using the intended evidence. An edge-distance rule can guess a relation using one marker.</p><div class="links"><a class="internal-ref" href="{{ '/research/14-evidence/' | relative_url }}">Marker audit</a><a class="external-ref" href="https://arxiv.org/abs/2004.07780">Geirhos et al.</a></div></article>
+        <article class="glossary-card" id="swap-consistency"><h3>Swap consistency</h3><p>The fraction of ordered pairs for which exchanging A and B inverts the predicted direction. A model can invert two wrong answers consistently.</p><div class="links"><a class="internal-ref" href="{{ '/research/14-evidence/' | relative_url }}">Both orders correct</a></div></article>
+        <article class="glossary-card" id="weight-space-programming"><h3>Weight-space programming</h3><p>Constructing or editing parameters that define a model’s behavior. A state edit changes an input to the rule. A weight edit can change the rule itself.</p><div class="links"><a class="internal-ref" href="{{ '/research/06-learning-and-training/' | relative_url }}">Parameter controls</a></div></article>
+
         <article class="glossary-card" id="ablation"><h3>Ablation</h3><p>A controlled intervention that removes or alters one mechanism while leaving the rest of the system as unchanged as possible.</p><div class="links"><a class="internal-ref" href="{{ '/research/02-experiment-protocol/' | relative_url }}">Experimental method</a></div></article>
         <article class="glossary-card" id="ood"><h3>OOD / out-of-distribution</h3><p>Evaluation on cases that systematically differ from training, such as longer distances, larger grids, deeper relation chains, or unseen environments.</p><div class="links"><a class="internal-ref" href="{{ '/research/02-experiment-protocol/' | relative_url }}">Experimental method</a><a class="external-ref" href="https://en.wikipedia.org/wiki/Out-of-distribution_detection">OOD detection · Wikipedia</a></div></article>
       </div>

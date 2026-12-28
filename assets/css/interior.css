@@ -1,0 +1,235 @@
+/* Shared reading and working views */
+.interior {
+  --navy:#121a38;--sub:#4c566e;--edge:#d9deea;--wash:#eef2ff;
+  --exp-accent:var(--accent);--exp-soft:var(--wash);
+}
+.interior :is(h1,h2,h3,h4) {text-wrap:pretty}
+.interior :is(article,section,nav,aside,header,div) {min-width:0}
+.interior :is(h2,h3,section,article,details)[id] {scroll-margin-top:100px}
+.interior a:focus-visible,.interior :is(select,input,button,summary):focus-visible {outline:3px solid #4262dc;outline-offset:3px}
+.interior [hidden] {display:none!important}
+.interior .site-footer {max-width:1280px;margin:60px auto 0;padding:30px clamp(18px,4vw,40px);border-top:1px solid var(--edge);background:transparent;box-shadow:none}
+.interior .site-footer a {color:var(--sub)}
+.interior :is(.page-shell.library-page,.reader) {max-width:1280px;padding:0 32px;margin:auto}
+.interior .library-hero.compact-library {
+  display:grid;max-width:none;width:100%;grid-template-columns:1.1fr 1fr;gap:7%;align-items:center;padding:50px 0 34px;margin:0;
+}
+.interior .library-kicker,.chapter-head span,.feature-link small,.chapter-rail summary,.interior .side-nav-title {
+  font:600 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--green);
+}
+.interior .library-hero.compact-library h1 {font:700 clamp(42px,5.2vw,75px)/1.05 var(--sans);letter-spacing:-.072em;margin:10px 0 14px}
+.interior .compact-library .hero-deck {font:400 18px/1.5 var(--sans);max-width:52ch;color:var(--sub)}
+.mosaic {display:block;width:100%;image-rendering:pixelated;border-radius:12px}
+.interior .search-tools {
+  display:flex;gap:14px 22px;flex-wrap:wrap;align-items:end;padding:22px 0;
+  border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);margin:0 0 20px;
+}
+.interior .search-tools label,.plot label {display:grid;gap:6px;font:600 14px/1.4 var(--sans);color:var(--ink);letter-spacing:-.02em;flex:1 1 180px;min-width:0}
+.interior .search-tools label:first-child {flex:2 1 290px}
+.interior .search-tools :is(input,select),.plot select {
+  width:100%;background:white;border:1px solid #bdc6d9;border-radius:7px;min-width:0;
+  font:400 16px/1.4 var(--sans);color:var(--ink);padding:10px 14px;min-height:46px;
+}
+.interior .search-tools output {font:500 13px/1.3 var(--mono);color:var(--green);padding:13px 0;min-width:115px;text-align:right}
+.interior :is(.experiment-path,.glossary-tools) {display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px;padding:0}
+.interior :is(.experiment-path,.glossary-tools) a {
+  display:flex;gap:6px;padding:10px 15px;border:1px solid var(--edge);border-radius:24px;color:var(--navy);
+  font:500 14px/1.2 var(--sans);letter-spacing:-.01em;background:none;min-height:0;
+}
+.interior .experiment-path a small {display:none}
+.interior .experiment-path a strong {font:inherit;margin:0}
+.interior :is(.experiment-path,.glossary-tools) a:hover {background:var(--wash);border-color:var(--accent)}
+.interior .atlas-group {margin:42px 0 0;padding:0}
+.interior .atlas-group-heading {display:flex;align-items:center;gap:14px;padding:0 0 18px;border-bottom:1px solid var(--edge);margin:0}
+.interior :is(.atlas-group-heading>span,.library-map-label small) {
+  font:500 13px/1.3 var(--mono);color:var(--green);padding:0;display:inline;background:none;
+}
+.interior :is(.atlas-group-heading h2,.library-map-label h2) {font:650 30px/1.14 var(--sans);letter-spacing:-.055em;margin:0}
+.interior .atlas-group-heading p {display:none}
+.interior .atlas-list {gap:0;border:0}
+.interior .atlas-row {
+  display:grid;grid-template-columns:100px 1fr 1.24fr .65fr;gap:22px;align-items:center;padding:18px 0;
+  background:none;border:0;border-radius:0;border-bottom:1px solid var(--edge);box-shadow:none;
+}
+.interior .atlas-id {display:flex;gap:14px;align-items:center;font:500 14px/1 var(--mono);color:var(--green)}
+.interior [data-preview] {display:block;image-rendering:pixelated;width:54px;height:54px;border-radius:6px}
+.interior .atlas-row h3 {font:600 20px/1.2 var(--sans);letter-spacing:-.04em;margin:0;color:var(--ink)}
+.interior .atlas-row p,.feature-link span {font:400 16px/1.45 var(--sans);color:var(--sub);margin:0}
+.interior .atlas-measure {color:var(--green);font:500 11px/1.4 var(--mono);text-align:right}
+.interior .atlas-row:hover h3,.interior .library-link-card:hover strong {color:var(--green)}
+.interior .feature-link {display:flex;text-decoration:none;gap:20px;align-items:center;border-radius:10px;background:var(--navy);padding:22px;color:white;margin:24px 0}
+.interior .feature-link [data-preview] {width:84px;height:84px}
+.interior .feature-link b {margin-left:auto;font-size:25px}
+.interior .feature-link small {color:#ffc599}
+.feature-link strong {display:block;font-size:clamp(20px,2.4vw,30px);line-height:1.21;letter-spacing:-.04em;margin:4px 0}
+.feature-link span {color:#cbd5fb}
+.interior .library-map {display:block;margin:0;padding:0}
+.interior .library-map-row {display:grid;grid-template-columns:23% minmax(0,1fr);gap:5%;padding:32px 0;background:none;box-shadow:none;border:0;border-bottom:1px solid var(--edge);border-radius:0;margin:0;align-items:start}
+.interior .library-map-label {position:sticky;top:98px;align-self:start;background:none;border:0;padding:0}
+.interior .library-map-label h2 {margin-top:8px;color:var(--ink)}
+.interior .library-link-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.interior a.library-link-card {
+  display:block;position:relative;min-height:0;padding:20px 34px 20px 20px;border:1px solid var(--edge);border-radius:9px;
+  background:#fff;box-shadow:none;
+}
+.interior .library-link-card:after {position:absolute;content:'↗';top:15px;right:14px;color:var(--green)}
+.interior .library-link-card:hover {border-color:var(--accent);transform:none}
+.interior .library-link-card strong,.interior .glossary-card h3 {display:block;font:600 21px/1.22 var(--sans);letter-spacing:-.04em;color:var(--ink);margin:0 0 8px}
+.interior .library-link-card span,.interior .glossary-card p {display:block;color:var(--sub);font:400 16px/1.52 var(--sans);margin:0}
+.interior .glossary-card-grid {display:block}
+.interior .glossary-card {
+  display:grid;grid-template-columns:28% minmax(0,1fr);gap:10px 28px;padding:20px 0;
+  background:transparent;border:0;border-bottom:1px solid var(--edge);border-radius:0;box-shadow:none;
+}
+.interior .glossary-card>span:empty {position:absolute}
+.interior .glossary-card:first-child {padding-top:0}
+.interior .glossary-card:last-child {border:0;padding-bottom:0}
+.interior .glossary-card h3 small {display:block;font:400 12px/1.4 var(--mono);letter-spacing:0;color:var(--green)}
+.interior .glossary-card .links {grid-column:2;display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.interior .glossary-card .links a {font:500 14px/1.4 var(--sans);background:none;padding:0;border:0;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.interior .glossary-card:target {background:var(--wash)}
+.interior .feature-link:hover strong {text-decoration:underline;text-underline-offset:4px}
+/* Reading room */
+.interior .reader {display:grid;grid-template-columns:240px minmax(0,780px);gap:clamp(50px,7vw,120px);padding-top:46px}
+.reader .chapter-rail {position:sticky;top:100px;max-height:calc(100vh - 125px);overflow:auto;align-self:start;padding:0 12px 0 0;scrollbar-width:thin}
+.reader .back-link {color:var(--green);font-size:15px;font-weight:600}
+.reader .chapter-rail details {margin:24px 0 0;border:0;border-top:1px solid var(--edge);padding:18px 0;background:transparent;border-radius:0}
+.chapter-rail summary {cursor:pointer}
+.reader .chapter-rail ol {padding:0;list-style:none;margin:14px 0 0}
+.reader .chapter-rail li {margin:0}
+.reader .chapter-rail ol a {display:block;padding:7px 10px;font:450 14px/1.35 var(--sans);color:var(--sub);border-left:2px solid var(--edge)}
+.reader .chapter-rail ol a:is(:hover,[aria-current]) {color:var(--green);border-color:var(--accent);background:var(--wash)}
+.reader .chapter-head {display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.reader .chapter-head a {font:500 14px/1.35 var(--sans);margin-left:auto;text-align:right;color:var(--green)}
+.reader .prose {
+  width:100%;max-width:none;padding:0;border:0;box-shadow:none;background:none;color:#2e364c;
+  font:400 18px/1.7 var(--sans);letter-spacing:-.012em;overflow-wrap:anywhere;
+}
+.reader .prose h1 {font:700 clamp(36px,4.25vw,62px)/1.05 var(--sans);letter-spacing:-.066em;color:var(--ink);margin:0 0 24px;max-width:25ch}
+.reader .prose h1+p {font:400 clamp(18px,1.7vw,22px)/1.52 var(--sans);letter-spacing:-.025em;color:var(--sub)}
+.reader .prose h2 {font:650 clamp(26px,2.5vw,35px)/1.15 var(--sans);letter-spacing:-.047em;color:var(--ink);margin:44px 0 18px;padding:24px 0 0;border-top:1px solid var(--edge)}
+.reader .prose h3 {font:600 22px/1.25 var(--sans);letter-spacing:-.035em;color:var(--ink);margin:24px 0 12px}
+.reader .prose p {margin:0 0 1em}
+.reader .prose strong {color:var(--ink)}
+.reader .prose a {color:var(--green);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.reader .prose a:hover {color:var(--green2)}
+.reader .prose :is(ul,ol) {margin:14px 0;padding-left:24px}
+.reader .prose li {margin-bottom:8px}
+.reader .prose :is(code,pre) {font:400 .88em/1.55 var(--mono);overflow-wrap:anywhere}
+.reader .prose pre {margin:18px 0 22px;white-space:pre-wrap;font-size:15px;color:#e3ebff;background:var(--navy);padding:20px;border-radius:9px;overflow:auto}
+.reader .prose pre code {font-size:inherit;background:none;color:inherit;padding:0}
+.reader .prose :is(.layer-map,.progression) {display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.reader .prose :is(.progression-card,.layer-map>div,.family-row,.warning-box) {background:white;border:1px solid var(--edge);padding:18px;border-radius:9px;font-size:16px}
+.reader .prose :is(.progression-card,.family-row) h3 {margin:8px 0}
+.reader .prose .progression-card small {color:var(--green)}
+.reader .prose .warning-box {border-left:4px solid var(--accent)}
+.reader .prose table {margin:24px 0;display:block;width:100%;overflow-x:auto;background:#fff;max-width:100%;border:1px solid var(--edge);border-radius:8px;border-collapse:collapse;font-size:15px;line-height:1.45;overflow-wrap:normal}
+.reader .prose :is(th,td) {color:var(--ink);padding:12px 14px;border:0;border-bottom:1px solid var(--edge);font-variant-numeric:tabular-nums}
+.reader .prose th {background:var(--wash);color:var(--green2)}
+.reader .prose .publications article {border-bottom:1px solid var(--edge);padding:18px 0}
+.reader .prose .publications h3 {margin:0 0 10px;font-size:21px}
+.reader .prose .publications :is(p,li) {font-size:16px;line-height:1.55;margin:6px 0}
+.reader .prose .publications ul {list-style:none;padding:0;margin:0}
+.reader .prose .publications a {font-weight:500}
+.reader .prose .publications a:after {content:' ↗'}
+.reader .prose .plot {background:#fff;border-radius:10px;border:1px solid var(--edge);padding:22px}
+.plot-controls {display:flex;gap:12px;flex-wrap:wrap}
+.plot svg {width:100%;font:14px var(--mono);fill:var(--sub);margin:15px 0 0}
+.plot .distance-control {display:flex;align-items:center;gap:16px}
+.plot input {min-width:20px;flex:1;accent-color:var(--accent)}
+.plot-values {display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0;gap:12px}
+.plot-values span {font:600 14px/1.6 var(--sans)}
+.plot-values b {display:block;font-size:21px;font-variant-numeric:tabular-nums}
+.reader .plot #denominator {font-size:14px;color:var(--sub);margin:0}
+
+/* Experiment workspaces */
+.interior .experiment-shell.experiment-shell-v4 {
+  --exp-accent:var(--accent);--exp-soft:var(--wash);max-width:1440px;padding:20px 32px 0;margin:auto
+}
+.interior .experiment-shell .breadcrumbs {margin:0 0 22px;font:500 13px/1.5 var(--sans);color:var(--sub)}
+.interior .experiment-shell .experiment-reading-layout {grid-template-columns:214px minmax(0,1fr);gap:clamp(26px,3vw,50px)}
+.interior .experiment-shell .experiment-side-nav-v2 {
+  position:sticky;top:94px;max-height:calc(100vh - 114px);padding:0 14px 0 0;
+  border:0;border-right:1px solid var(--edge);background:none;border-radius:0;box-shadow:none;overflow:auto;scrollbar-width:thin
+}
+.interior .experiment-side-nav-v2 .side-nav-title {display:block;margin:0 0 12px;padding:0}
+.interior .experiment-side-nav-v2 :is(.side-local-outline,.side-nav-block,.side-group-nav,.side-sequence) {padding:0 0 14px;margin:0 0 16px;border:0;border-bottom:1px solid var(--edge);background:none}
+.interior .side-local-outline a,.interior .side-group-items a,.interior .side-nav-links a {font:500 14px/1.3 var(--sans);color:var(--sub);padding:8px 6px;border-radius:5px;gap:8px}
+.interior .experiment-side-nav-v2 .side-group {background:none;border:0}
+.interior .experiment-side-nav-v2 .side-group summary {color:var(--ink);padding:9px 0;font:550 14px/1.3 var(--sans)}
+.interior .experiment-side-nav-v2 a:is(:hover,[aria-current],.active) {color:var(--green);background:var(--wash)}
+.interior .side-sequence a {font:500 13px/1.2 var(--sans);border:0;background:none;color:var(--green);padding:6px 2px}
+.interior .side-sequence a small {font:inherit}
+.interior .experiment-hero.experiment-hero-v2 {padding:0 0 24px;margin:0;border:0}
+.interior .experiment-hero .experiment-meta {display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px}
+.interior .experiment-meta [data-preview] {width:42px;height:42px}
+.interior .experiment-meta :is(.exp-number,.exp-category,.exp-status) {font:500 12px/1.3 var(--mono);color:var(--green);background:none;border:0;border-radius:0;padding:0;letter-spacing:0}
+.interior .experiment-meta .exp-category {color:var(--sub)}
+.interior .experiment-hero-v2 h1 {font:700 clamp(38px,4.2vw,64px)/1.05 var(--sans);letter-spacing:-.065em;margin:0 0 12px;color:var(--ink)}
+.interior .experiment-hero .research-question {font:400 clamp(17px,1.45vw,21px)/1.5 var(--sans);letter-spacing:-.015em;color:var(--sub);max-width:76ch;margin:0}
+.interior .experiment-reading-main .apparatus-block.apparatus-v2 {padding:0;border:0;background:none;box-shadow:none}
+.interior .apparatus-heading {background:var(--navy);padding:16px 20px;gap:16px}
+.interior .apparatus-v2 .apparatus-heading h2 {font-size:16px;color:white}
+.interior .apparatus-heading .section-token {color:#ffcfac;font-size:12px}
+.interior .experiment-content :is(.lab-module,.panel,.lab-card,.lab-controls) {border:1px solid var(--edge);border-radius:10px;box-shadow:none;background:#fff}
+.interior .experiment-content :is(.lab-controls,.panel,.lab-module,.lab-card) label {color:var(--sub);font:550 14px/1.45 var(--sans)}
+.interior .experiment-content input[type=range] {accent-color:var(--accent);cursor:pointer}
+.interior .experiment-content :is(input[type=text],input[type=number],select) {font:400 15px/1.4 var(--sans);color:var(--ink);padding:8px 10px;border-radius:6px;background:white;border:1px solid #bdc6d9}
+.interior .experiment-content .btn,.interior .experiment-next a {font:550 15px/1.25 var(--sans);letter-spacing:-.015em;color:var(--navy);border:1px solid #bdc6d9;background:white;box-shadow:none;border-radius:7px;min-height:40px}
+.interior .experiment-content .btn.primary,.interior .experiment-content .btn:hover:enabled,.interior .experiment-next a:hover {color:white;background:var(--accent);border-color:var(--accent)}
+.interior .experiment-content .btn.primary:hover:enabled {background:var(--green2)}
+.interior .experiment-content .btn:disabled {opacity:.55;cursor:default}
+.interior .experiment-reading-main>:is(.definition-drawer,.technical-section) {padding:16px 20px;background:#fff;border:1px solid var(--edge);border-radius:8px;box-shadow:none}
+.interior .experiment-reading-main>details>summary {font:600 17px/1.4 var(--sans);letter-spacing:-.02em;color:var(--green)}
+.interior .experiment-reading-main>:is(.method-block,.result-guide,.experiment-references,.interaction-guide) {margin:36px 0;padding:0;border:0;background:none;box-shadow:none}
+.interior .experiment-reading-main :is(.method-block,.result-guide,.experiment-references,.interaction-guide) h2 {font:650 29px/1.2 var(--sans);letter-spacing:-.05em;margin:0 0 16px;color:var(--ink)}
+.interior .interaction-guide .kicker {display:none}
+.interior .control-guide-list {display:block;border:0;background:none}
+.interior .control-guide-list .control-guide-row {border:0;border-top:1px solid var(--edge);border-radius:0;background:none;padding:18px 0;gap:16px;box-shadow:none}
+.interior .control-guide-row p,.interior .result-outline p,.interior .evidence-v2 p,.interior .method-outline span {font:400 16px/1.52 var(--sans);color:var(--sub)}
+.interior .experiment-reading-main .evidence-v2 {background:var(--wash);border:0;padding:20px;border-radius:8px;box-shadow:none}
+.interior .experiment-reading-main :is(.control-guide-row,.evidence-v2) small {font:550 12px/1.4 var(--mono);color:var(--green)}
+.interior .experiment-references .reference-card {background:white;border:1px solid var(--edge);border-radius:8px;box-shadow:none}
+.interior .experiment-references .reference-card:hover {border-color:var(--accent)}
+@media(max-width:999px) {
+  .interior .reader,.interior .experiment-shell .experiment-reading-layout {display:block}
+  .interior .experiment-shell .experiment-side-nav-v2,.reader .chapter-rail {position:static;display:block;max-height:none;overflow:visible;border:0;padding:0;margin:0 0 22px}
+  .reader .chapter-rail details {margin:12px 0 0;padding:14px 0;border-bottom:1px solid var(--edge)}
+  .interior .experiment-shell .experiment-side-nav-v2>:not(.mobile-experiment-menu) {display:none}
+  .interior .experiment-side-nav-v2 .mobile-experiment-menu {display:block;background:white;border:1px solid var(--edge);border-radius:7px}
+  .interior .experiment-side-nav-v2 .mobile-experiment-menu summary {font:550 15px/1.3 var(--sans);color:var(--green);padding:12px;cursor:pointer}
+  .interior .atlas-row {grid-template-columns:88px 1fr 1.2fr;gap:8px 15px}
+  .interior .atlas-measure {grid-column:3;text-align:left}
+  .interior .library-map-row {grid-template-columns:1fr;gap:18px}
+  .interior .library-map-label {position:static}
+}
+@media(max-width:760px) {
+  .interior :is(.page-shell.library-page,.reader,.experiment-shell.experiment-shell-v4) {padding:16px;margin:0 auto}
+  .interior .library-hero.compact-library {grid-template-columns:1fr;padding:8px 0 22px;gap:20px}
+  .interior .compact-library .hero-deck {font-size:17px}
+  .mosaic {height:76px;object-fit:cover;border-radius:6px}
+  .interior .library-link-grid {grid-template-columns:1fr}
+  .interior .feature-link {align-items:start;gap:14px;padding:16px}
+  .interior .feature-link [data-preview] {width:44px;height:44px}
+  .interior .feature-link b {display:none}
+  .interior .feature-link small {font-size:11px}
+  .interior .search-tools {gap:10px;padding:14px 0}
+  .interior .search-tools output {padding:6px 0;text-align:left}
+  .interior .atlas-row {grid-template-columns:48px minmax(0,1fr);gap:6px 14px}
+  .interior .atlas-id {grid-row:1/4;flex-direction:column;gap:8px;align-self:start}
+  .interior .atlas-id [data-preview] {width:46px;height:46px}
+  .interior .atlas-row :is(h3,p,.atlas-measure) {grid-column:2;text-align:left}
+  .interior .glossary-card {display:block}
+  .interior .glossary-card .links {margin-top:12px}
+  .reader .prose {font-size:17px;line-height:1.58}
+  .reader .prose h1 {font-size:clamp(32px,9vw,44px)}
+  .reader .prose .plot {padding:12px}
+  .plot-values {grid-template-columns:1fr 1fr}
+  .plot svg {font-size:19px}
+  .interior .experiment-hero-v2 h1 {font-size:clamp(32px,8.7vw,42px)}
+  .interior .experiment-hero .experiment-meta {gap:6px 10px}
+  .interior .experiment-meta :is(.exp-status,.exp-category,.exp-number) {font-size:11px}
+  .interior .apparatus-v2 .apparatus-heading {display:grid;gap:5px;padding:14px}
+  .interior .control-guide-list .control-guide-row,.interior .experiment-reading-main .evidence-v2 {grid-template-columns:1fr;gap:10px}
+  .interior .experiment-next {display:grid;grid-template-columns:1fr}
+}

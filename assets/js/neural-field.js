@@ -20,20 +20,22 @@
   function clearLog() { q('#trainingLog').textContent = ''; }
   function clearMeasurements(reason = '') {
     q('#trainProgress').style.width = '0';
+    q('#splitReport').textContent = 'Train to check repeated pairs and compare with a rule that sees only marker A.';
     for (const id of ['nearAcc','farAcc','trainAcc','trainLoss','trainTime']) q(`#${id}`).textContent = '—';
-    q('#distanceProfile').textContent = 'Train the current model to measure held-out accuracy separately at each distance.';
+    q('#distanceProfile').textContent = 'Train to measure accuracy at each distance. Near pairs may repeat training inputs.';
     if (reason) setStatus(reason, 'ready');
   }
   function lockTrainingControls(locked) {
     training = locked;
-    for (const selector of ['#samplingRecipe','#trainBtn','#newExampleBtn','#resetNeuralBtn','#epochs','#recurrentSteps','#farExample','#neuralShuffle']) q(selector).disabled = locked;
+    for (const selector of ['#traceSlider','#samplingRecipe','#trainBtn','#newExampleBtn','#resetNeuralBtn','#epochs','#recurrentSteps','#farExample','#neuralShuffle']) q(selector).disabled = locked;
   }
 
   function init(seed, offset) { return tf.initializers.glorotUniform({ seed: seed + offset }); }
   function makeModel(steps = 6) {
     currentTrace.forEach(t => t.dispose?.()); currentTrace = [];
     if (currentProbs) { currentProbs.dispose(); currentProbs = null; }
-    if (model) model.dispose();
+    if (model) { model.optimizer.dispose(); model.dispose(); }
+    traceId++; frameId++;
     const input = tf.input({ shape: [N, N, 2], name: 'field_input' });
     const writer = tf.layers.conv2d({ filters: D, kernelSize: 1, padding: 'same', activation: 'tanh', kernelInitializer: init(modelSeed, 11), biasInitializer: 'zeros', name: 'writer' });
     const local = tf.layers.conv2d({ filters: D, kernelSize: 3, padding: 'same', activation: 'relu', kernelInitializer: init(modelSeed, 23), biasInitializer: 'zeros', name: 'shared_local' });
@@ -64,13 +66,23 @@
     const ts = Array.isArray(out) ? out : [out];
     const vals = await Promise.all(ts.map(t => t.data()));
     ts.forEach(t => t.dispose()); data.x.dispose(); data.y.dispose();
-    return { loss: vals[0][0], acc: vals[1] ? vals[1][0] : NaN };
+    return { examples: data.examples, loss: vals[0][0], acc: vals[1] ? vals[1][0] : NaN };
   }
 
-  async function distanceProfile() {
+  function reportSplit(training, near, far) {
+    const n = Task.splitCheck(training, near, N);
+    const f = Task.splitCheck(training, far, N);
+    q('#splitReport').textContent = 'Near pairs also seen in training: ' + n.repeated + '/' + n.count +
+      '. Far accuracy using only A: ' + f.correct + '/' + f.count + ' (' +
+      (100*f.correct/f.count).toFixed(1) + '%).';
+  }
+
+  async function distanceProfile(training) {
     const rows = [];
     for (let d = 1; d <= 8; d++) rows.push({ d, ...(await evaluateDistance(d, 96)) });
     q('#distanceProfile').textContent = rows.map(r => `distance ${String(r.d).padStart(2, ' ')}  ${(r.acc * 100).toFixed(1).padStart(5, ' ')}%`).join('\n');
+    const pairs = (lo,hi) => rows.filter(r => r.d>=lo && r.d<=hi).flatMap(r=>r.examples);
+    reportSplit(training, pairs(2,4), pairs(5,8));
     const mean = (lo, hi) => rows.filter(r => r.d >= lo && r.d <= hi).reduce((s, r) => s + r.acc, 0) / (hi - lo + 1);
     q('#nearAcc').textContent = `${(mean(2, 4) * 100).toFixed(1)}%`;
     q('#farAcc').textContent = `${(mean(5, 8) * 100).toFixed(1)}%`;
@@ -85,6 +97,7 @@
   }
 
   async function traceExample(ex, shuffle = false) {
+    frameId++;
     currentTrace.forEach(t => t.dispose?.()); currentTrace = [];
     if (currentProbs) { currentProbs.dispose(); currentProbs = null; }
     const input = tf.tensor4d(ex.x, [1, N, N, 2]);
@@ -101,10 +114,14 @@
     return Array.from(probs);
   }
 
+  let frameId = 0;
   async function renderTrace(index) {
     if (!currentTrace.length) return;
     const step = Math.max(0, Math.min(currentTrace.length - 1, index));
-    const data = await currentTrace[step].data(), image = ctx.createImageData(N, N);
+    const request = ++frameId;
+    const data = await currentTrace[step].data();
+    if (request !== frameId) return;
+    const image = ctx.createImageData(N, N);
     for (let i = 0; i < N * N; i++) {
       const k = i * D;
       image.data[i * 4] = (Math.tanh(data[k]) * .5 + .5) * 255;
@@ -130,8 +147,19 @@
   async function newExample() {
     const far = q('#farExample').checked, exampleIndex = exampleCounter++, random = Task.rng(100000 + modelSeed * 1000 + exampleIndex);
     currentExample = Task.sample({ grid: N, direction: exampleIndex % 4, minDist: far ? 5 : 2, maxDist: far ? 8 : 4, random });
+    return rerunExample();
+  }
+
+  let traceId = 0;
+  async function rerunExample() {
+    if (!currentExample || !layers) return;
+    const id = ++traceId;
     const probs = await traceExample(currentExample, q('#neuralShuffle').checked);
-    updateScores(probs); q('#distanceReadout').textContent = currentExample.dist;
+    if (id !== traceId) return;
+    updateScores(probs);
+    q('#distanceReadout').textContent = currentExample.dist;
+    q('#pairReadout').textContent = 'A (' + currentExample.a.x + ', ' + currentExample.a.y +
+      ')   B (' + currentExample.b.x + ', ' + currentExample.b.y + ')';
     q('#traceSlider').max = layers.steps; q('#traceSlider').value = layers.steps; await renderTrace(layers.steps);
   }
 
@@ -157,7 +185,10 @@
   }
 
   async function train() {
-    if (training) return;
+    if (training || !model) return;
+    makeModel(+q('#recurrentSteps').value);
+    ctx.clearRect(0,0,N,N);
+    for (const id of ['pairReadout','prediction','truth','distanceReadout','traceStep','score0','score1','score2','score3']) q('#'+id).textContent = '—';
     lockTrainingControls(true); clearLog(); clearMeasurements(); setStatus(`training seeded model ${modelSeed}`, 'busy');
     const epochs = +q('#epochs').value, steps = layers.steps;
     const sampled = q('#samplingRecipe').value === 'sampled';
@@ -177,16 +208,17 @@
         q('#nearAcc').textContent = (near.acc * 100).toFixed(1) + '%';
         q('#farAcc').textContent = (far.acc * 100).toFixed(1) + '%';
         q('#distanceProfile').textContent = '128 randomly sampled pairs per range (2–4 and 5–8).';
+        reportSplit(trainData.examples, near.examples, far.examples);
         log('Random labels, seeded epoch permutations, sampled range accuracy.');
       } else {
         await model.fit(trainData.x, trainData.y, { epochs, batchSize: 32, shuffle: false, callbacks: { onEpochEnd } });
-        await distanceProfile();
+        await distanceProfile(trainData.examples);
         log('Balanced profile by distance. Near examples can repeat training inputs.');
       }
       q('#trainTime').textContent = `${((performance.now() - started) / 1000).toFixed(1)} s`;
       setStatus(`trained · seed ${modelSeed} · ${epochs} epochs · ${steps} recurrent steps`, 'ready'); await newExample();
     } catch (err) {
-      console.error(err); log(`error: ${err.message}`); setStatus('training error — see log', 'error');
+      console.error(err); log(`error: ${err.message}`); clearMeasurements(); setStatus('training error — see log', 'error');
     } finally {
       trainData.x.dispose(); trainData.y.dispose(); lockTrainingControls(false);
     }
@@ -207,7 +239,7 @@
     modelSeed += 1; exampleCounter = 0; makeModel(+q('#recurrentSteps').value); clearLog(); clearMeasurements(`new deterministic initialization · seed ${modelSeed} · train to produce measurements`); await newExample();
   });
   q('#traceSlider').addEventListener('input', e => renderTrace(+e.target.value));
-  q('#neuralShuffle').addEventListener('change', newExample); q('#farExample').addEventListener('change', newExample);
+  q('#neuralShuffle').addEventListener('change', rerunExample); q('#farExample').addEventListener('change', newExample);
   q('#epochs').addEventListener('input', e => {
     q('[data-value="epochs"]').textContent = e.target.value;
     if (!training) clearMeasurements(`epoch setting changed to ${e.target.value} · train again to produce measurements`);

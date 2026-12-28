@@ -17,6 +17,15 @@ RESOURCE LEDGER   bits, state, parameters, side information, runtime
 BOUNDARY          conclusions not licensed by the measurement
 ```
 
+
+## Separate the sampler, the rule and the learner
+
+[Shortcut learning](https://arxiv.org/abs/2004.07780) motivates testing a restricted predictor. [CLEVR](https://arxiv.org/abs/1612.06890) illustrates how controlled generation can expose which operations a problem requires. In the marker task, begin with a predictor that discards B. Next, hold A fixed and move B. Finally, exchange the two markers and invert the target.
+
+Keep ordered coordinates, seeds and labels. Group a pair together with its reversal before splitting if the goal is transfer to unseen relations. For translation transfer, also hold out whole sets of translated arrangements. Separate unseen coordinates, unseen distances and unseen operations in the report. These splits impose different demands.
+
+If a shortcut survives, rerun the task on a larger grid with all four directions legal per anchor, a direction-balanced draw for every anchor and distance, and a held-out set of anchors. Stratify by distance from the boundary. A good score there would still leave the site of computation unresolved. [See the exhaustive checks and their denominators]({{ '/research/14-evidence/' | relative_url }}).
+
 ## Evidence classes
 
 **Exact** evidence applies when a deterministic property can be checked bit-for-bit or address-by-address. A codec either reconstructs every bit or it does not.

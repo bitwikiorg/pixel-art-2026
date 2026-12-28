@@ -1,0 +1,77 @@
+[
+  {
+    "slug": "00-research-thesis",
+    "example": "06",
+    "topic": "Core hypothesis"
+  },
+  {
+    "slug": "01-prior-art",
+    "example": "06",
+    "topic": "Prior work"
+  },
+  {
+    "slug": "02-experiment-protocol",
+    "example": "10",
+    "topic": "Methods"
+  },
+  {
+    "slug": "03-concepts-to-explore",
+    "example": "A1",
+    "topic": "Open questions"
+  },
+  {
+    "slug": "04-references",
+    "example": "01",
+    "topic": "Bibliography"
+  },
+  {
+    "slug": "05-neural-architecture",
+    "example": "07",
+    "topic": "Architecture"
+  },
+  {
+    "slug": "06-learning-and-training",
+    "example": "07",
+    "topic": "Learning"
+  },
+  {
+    "slug": "07-memory-compression",
+    "example": "03",
+    "topic": "Information"
+  },
+  {
+    "slug": "08-geometry-vsa",
+    "example": "05",
+    "topic": "Representation"
+  },
+  {
+    "slug": "09-current-frontier",
+    "example": "07",
+    "topic": "Recent research"
+  },
+  {
+    "slug": "10-pixel-photon-primitives",
+    "example": "06",
+    "topic": "Mechanisms"
+  },
+  {
+    "slug": "11-color-light-state",
+    "example": "01C",
+    "topic": "Measurement"
+  },
+  {
+    "slug": "12-generative-pixel-engineering",
+    "example": "11",
+    "topic": "Generation"
+  },
+  {
+    "slug": "13-pixel-organisms-artificial-life",
+    "example": "12",
+    "topic": "Artificial life"
+  },
+  {
+    "slug": "14-evidence",
+    "example": "10",
+    "topic": "Results"
+  }
+]

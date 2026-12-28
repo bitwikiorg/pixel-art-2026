@@ -153,7 +153,7 @@ def accuracy(model, loader) -> float:
     return good / max(total, 1)
 
 
-def run_experiment(mode: str, scalars: int = 16, steps: int = 6, epochs: int = 15, train_count: int = 2048, test_count: int = 256, batch: int = 128, seed: int = 7, lr: float = 3e-3, grid: int = 12) -> Result:
+def run_experiment(mode: str, scalars: int = 16, steps: int = 6, epochs: int = 15, train_count: int = 2048, test_count: int = 256, batch: int = 128, seed: int = 7, lr: float = 3e-3, grid: int = 12, inspect_model=None) -> Result:
     random.seed(seed); torch.manual_seed(seed); torch.set_num_threads(max(1, min(4, torch.get_num_threads())))
     near_max = min(4, grid - 2); far_min = min(5, grid - 1); far_max = min(8, grid - 1)
     train_ds = RelationDataset(train_count, grid, 2, near_max, seed); near_ds = RelationDataset(test_count, grid, 2, near_max, seed + 1_000_000); far_ds = RelationDataset(test_count, grid, far_min, far_max, seed + 2_000_000)
@@ -174,6 +174,8 @@ def run_experiment(mode: str, scalars: int = 16, steps: int = 6, epochs: int = 1
         repeats = 10
         for _ in range(repeats): model(probe_x)
         inference_us = (time.perf_counter() - t0) * 1e6 / (repeats * probe_x.shape[0])
+    if inspect_model is not None:
+        inspect_model(model, train_ds)
     return Result(mode, scalars, shape, sum(p.numel() for p in model.parameters()), grid, epochs, steps, seed, accuracy(model, train_eval), accuracy(model, near_loader), accuracy(model, far_loader), train_seconds, inference_us)
 
 

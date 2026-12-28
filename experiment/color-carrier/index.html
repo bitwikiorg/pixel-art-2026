@@ -60,15 +60,7 @@ scripts:
   - /assets/js/color-carrier.js
 ---
 <div data-color-carrier>
-  <section class="lab-module">
-    <div class="lab-label">START HERE · CHANGE ONE VALUE AND WATCH WHAT MOVES</div>
-    <div class="home-boundary">
-      <div><strong>1 · Change Color A</strong><p>Stored bytes, binary, hex, uint24, color-space coordinates, luminance, assigned readings, and pairwise comparisons update from the same 24-bit codeword.</p></div>
-      <div><strong>2 · Change Color B</strong><p>Only relational measurements change: ΔE76, OKLab distance, and luminance contrast. Color A remains fixed.</p></div>
-      <div><strong>3 · Move the palette slider</strong><p>The colors do not change. Only the storage ledger changes as a fixed 96-bit four-color palette is amortized over more or fewer pixels.</p></div>
-      <div><strong>Question being tested</strong><p>Which quantities are directly stored, which are deterministic descriptions of the same state, which depend on another color, and which require information RGB does not contain?</p></div>
-    </div>
-  </section>
+
 
   <section class="lab-module color-carrier-controls">
     <div class="color-pair">
@@ -144,4 +136,15 @@ scripts:
     <div class="boundary-tags"><span>unique wavelength</span><span>spectral power distribution</span><span>polarization</span><span>coherence</span><span>reflectance spectrum</span><span>material roughness</span><span>illumination direction</span><span>semantic role</span></div>
     <p class="lab-explain">Any of these can become additional measured or assigned state in a richer computational pixel. They are not already present as independent dimensions merely because an RGB color is visible.</p>
   </section>
+  <details class="definition-drawer"><summary>How the two colors and shared palette interact</summary>
+  <section class="lab-module">
+    <div class="lab-label">START HERE · CHANGE ONE VALUE AND WATCH WHAT MOVES</div>
+    <div class="home-boundary">
+      <div><strong>1 · Change Color A</strong><p>Stored bytes, binary, hex, uint24, color-space coordinates, luminance, assigned readings, and pairwise comparisons update from the same 24-bit codeword.</p></div>
+      <div><strong>2 · Change Color B</strong><p>Only relational measurements change: ΔE76, OKLab distance, and luminance contrast. Color A remains fixed.</p></div>
+      <div><strong>3 · Move the palette slider</strong><p>The colors do not change. Only the storage ledger changes as a fixed 96-bit four-color palette is amortized over more or fewer pixels.</p></div>
+      <div><strong>Question being tested</strong><p>Which quantities are directly stored, which are deterministic descriptions of the same state, which depend on another color, and which require information RGB does not contain?</p></div>
+    </div>
+  </section>
+  </details>
 </div>

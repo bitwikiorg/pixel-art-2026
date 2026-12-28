@@ -9,6 +9,17 @@ There is no single training rule for Multidimensional Pixel Fields because the o
 
 The objective must match the mechanism being tested.
 
+
+## Editing weights versus changing activations
+
+In a recurrent update *s′ = Uθ(s)*, changing *s* is a state intervention. Changing θ alters the transition itself. One address may contain a weight array, a pointer to shared weights, or a program that generates weights. Charge the array once per independent copy, count pointers per address and include the generator. A model with shared weights cannot make an isolated edit to one address without an additional selection mechanism.
+
+[HyperNetworks](https://arxiv.org/abs/1609.09106) generate parameters. [Neural functionals](https://arxiv.org/abs/2305.13546) operate on parameters as inputs. [WeightCode](https://arxiv.org/abs/2611.25476) describes executable weight edits. These operations can coexist with symbolic and non-neural cells. None requires that the entire field be a neural network.
+
+**A representation control.** For a pointwise nonlinearity and a permutation matrix *P*, replace the input weights by *P W₁*, the bias by *P b₁* and the next weights by *W₂ P⁻¹*. The hidden units change order and the output stays fixed. In a recurrent model also conjugate the hidden transition by *P* and transform every connected state and head consistently. An editor that relies on a particular slot should be tested after this change of coordinates. [Navon et al.](https://arxiv.org/abs/2301.12780) study related equivariance.
+
+Recent preprints report [variable transfer across edits](https://arxiv.org/abs/2611.09382), [limits of weight inspection](https://arxiv.org/abs/2611.08070) and [explicitly written recurrent blocks](https://arxiv.org/abs/2612.41432). For a test in this lab, compare a handwritten rule, generated parameters and a learned update on an identical input contract. Log unsuccessful attempts, search cost, changed coefficients, retained behavior and performance on fresh combinations. The current lab does not reproduce those preprint results.
+
 ## Recurrent vector-field learning
 
 A learned recurrent field follows

@@ -1,0 +1,179 @@
+{
+  "seed": 7,
+  "training": [
+    {
+      "mode": "vector",
+      "torch": "2.8.0+cpu",
+      "threads": 1,
+      "updates": 144,
+      "first_difference": null,
+      "scores": [
+        {
+          "near": 0.9010416666666666,
+          "far": 0.3411458333333333
+        },
+        {
+          "near": 0.9010416666666666,
+          "far": 0.3411458333333333
+        }
+      ],
+      "fingerprints": [
+        {
+          "initial": "1b3cd1aac275c6e517a09ed356984325bbf2ada184049cc9a79db5921d0b1307",
+          "step_one": "e7b874ae7432e62d664933f6ea06929cdaf3548314f0468df3e8f165bfcb5052",
+          "final": "8d755c979b74183d02d107f602a0ef6017359eab012d308d9265ee43d6ec1c7e"
+        },
+        {
+          "initial": "1b3cd1aac275c6e517a09ed356984325bbf2ada184049cc9a79db5921d0b1307",
+          "step_one": "e7b874ae7432e62d664933f6ea06929cdaf3548314f0468df3e8f165bfcb5052",
+          "final": "8d755c979b74183d02d107f602a0ef6017359eab012d308d9265ee43d6ec1c7e"
+        }
+      ]
+    },
+    {
+      "mode": "tensor",
+      "torch": "2.8.0+cpu",
+      "threads": 1,
+      "updates": 144,
+      "first_difference": null,
+      "scores": [
+        {
+          "near": 0.671875,
+          "far": 0.3984375
+        },
+        {
+          "near": 0.671875,
+          "far": 0.3984375
+        }
+      ],
+      "fingerprints": [
+        {
+          "initial": "ce7d46609cb679d60b137cf1ab00c1dde7881058c0f089561e931392250937a3",
+          "step_one": "cc65b1b9f8dc32382c65d654e21eca324b1bca2011d4ec6c6dec64bf6ee66ec5",
+          "final": "98273f553c4d95a2261bab8ff256418e8cdfba911d3af6808fc4261911ed87d5"
+        },
+        {
+          "initial": "ce7d46609cb679d60b137cf1ab00c1dde7881058c0f089561e931392250937a3",
+          "step_one": "cc65b1b9f8dc32382c65d654e21eca324b1bca2011d4ec6c6dec64bf6ee66ec5",
+          "final": "98273f553c4d95a2261bab8ff256418e8cdfba911d3af6808fc4261911ed87d5"
+        }
+      ]
+    },
+    {
+      "mode": "vector",
+      "torch": "2.8.0+cpu",
+      "threads": 4,
+      "updates": 144,
+      "first_difference": 1,
+      "scores": [
+        {
+          "near": 0.7708333333333334,
+          "far": 0.20833333333333334
+        },
+        {
+          "near": 0.7682291666666666,
+          "far": 0.24479166666666666
+        }
+      ],
+      "fingerprints": [
+        {
+          "initial": "1b3cd1aac275c6e517a09ed356984325bbf2ada184049cc9a79db5921d0b1307",
+          "step_one": "10c403909a675717f440b6198881718eefac0e3cf2c366ccf343e91c32609eda",
+          "final": "e05fa592eebc8db66dee5f3be754d9f1956b07975ef598735ee9f7d833b223fc"
+        },
+        {
+          "initial": "1b3cd1aac275c6e517a09ed356984325bbf2ada184049cc9a79db5921d0b1307",
+          "step_one": "7e0e47513883233ac4aad96d893ea054c6ce6ab5e3d3d256d89c1b444664481d",
+          "final": "17c94070e2bfb3a7e1cdd2ce816da7ff71530b3245f9bde175bdbb624ff4bbb6"
+        }
+      ]
+    },
+    {
+      "mode": "tensor",
+      "torch": "2.8.0+cpu",
+      "threads": 4,
+      "updates": 144,
+      "first_difference": null,
+      "scores": [
+        {
+          "near": 0.6979166666666666,
+          "far": 0.3541666666666667
+        },
+        {
+          "near": 0.6979166666666666,
+          "far": 0.3541666666666667
+        }
+      ],
+      "fingerprints": [
+        {
+          "initial": "ce7d46609cb679d60b137cf1ab00c1dde7881058c0f089561e931392250937a3",
+          "step_one": "4cde0af23102d8017f2920f7b8f5362c9b1913bbe19760240d0f02c75fa7be2e",
+          "final": "2f15cc7712ce3b8e20b6a45a3561c0b42c66503de4b33bebf893608f0efc6276"
+        },
+        {
+          "initial": "ce7d46609cb679d60b137cf1ab00c1dde7881058c0f089561e931392250937a3",
+          "step_one": "4cde0af23102d8017f2920f7b8f5362c9b1913bbe19760240d0f02c75fa7be2e",
+          "final": "2f15cc7712ce3b8e20b6a45a3561c0b42c66503de4b33bebf893608f0efc6276"
+        }
+      ]
+    }
+  ],
+  "isolated_first_steps": [
+    {
+      "mode": "vector",
+      "torch": "2.8.0+cpu",
+      "threads": 1,
+      "repetitions": 8,
+      "distinct": {
+        "initial": 1,
+        "batch": 1,
+        "forward": 1,
+        "gradients": 1,
+        "clipped": 1,
+        "updated": 1
+      }
+    },
+    {
+      "mode": "tensor",
+      "torch": "2.8.0+cpu",
+      "threads": 1,
+      "repetitions": 8,
+      "distinct": {
+        "initial": 1,
+        "batch": 1,
+        "forward": 1,
+        "gradients": 1,
+        "clipped": 1,
+        "updated": 1
+      }
+    },
+    {
+      "mode": "vector",
+      "torch": "2.8.0+cpu",
+      "threads": 4,
+      "repetitions": 8,
+      "distinct": {
+        "initial": 1,
+        "batch": 1,
+        "forward": 1,
+        "gradients": 1,
+        "clipped": 1,
+        "updated": 1
+      }
+    },
+    {
+      "mode": "tensor",
+      "torch": "2.8.0+cpu",
+      "threads": 4,
+      "repetitions": 8,
+      "distinct": {
+        "initial": 1,
+        "batch": 1,
+        "forward": 1,
+        "gradients": 1,
+        "clipped": 1,
+        "updated": 1
+      }
+    }
+  ]
+}

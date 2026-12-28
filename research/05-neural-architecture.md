@@ -17,6 +17,15 @@ readout            = small classifier
 
 This architecture is deliberately close to recurrent convolution and Neural Cellular Automata. Its value is as a controlled baseline for testing which additional structures—tensor factorization, internal attention, memory, routing, or recursion—actually add something.
 
+
+## How far could one marker influence another?
+
+A stride-one 3×3 operation can extend influence by at most one cell in Chebyshev distance per step. With a pointwise writer and no global channel, A can reach B after at least *d* steps. A third cell can see both after at least ⌈*d*/2⌉ steps. Neither bound requires the readout to wait that long. Global max pooling can collect evidence from different places.
+
+For aligned pairs, subtracting separately measured coordinates gives four exact logits, *(xₐ−xᵦ, xᵦ−xₐ, yₐ−yᵦ, yᵦ−yₐ)*. The largest gives the correct class even when no intermediate cell represents a relation. This construction assumes coordinate access. [Position encoding in CNNs](https://arxiv.org/abs/2001.08248) gives a reason to test whether boundary cues make that information available.
+
+A causal test would hide the marker labels from the readout except at a designated probe address, then block messages along selected paths at specific times. Compare the first affected step against the distance bound. Keep a sham intervention of the same size outside the causal path. A changed output alone could also reflect disruption of the state distribution.
+
 ## Field state
 
 Let
@@ -84,7 +93,7 @@ x_ij' = x_ij + sigmoid(gate) ⊙ Δx
 A smaller baseline can use
 
 ```text
-F_(t+1) = tanh(F_t + Conv1x1(ReLU(Conv3x3(F_t))))
+F_(t+1) = tanh(F_t + tanh(Conv1x1(ReLU(Conv3x3(F_t)))))
 ```
 
 The shared rule means all addresses execute the same parameterized transition even though their states differ.
@@ -110,7 +119,7 @@ A model that succeeds only when `T` is large may be using recurrence primarily a
 
 ## Readout strength matters
 
-A weak decoder keeps the burden of computation inside the field:
+A compact decoder limits trainable capacity. Pooling still provides global access.
 
 ```text
 z = pool(F_T)

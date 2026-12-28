@@ -7,6 +7,21 @@ title: Research Neighborhood
 
 Most ingredients required for Multidimensional Pixel Fields already exist in established machine learning and information-processing systems. The useful question is not whether multidimensional cells, recurrence, memory, quantization, or learned topology are possible. It is which combinations produce a measurable advantage after strong baselines and resource costs are controlled.
 
+
+## Where does the computation live?
+
+| Representation | What persists | Comparison that could defeat a new claim |
+|---|---|---|
+| [Computational field calculus](https://arxiv.org/abs/1610.08116) | Local device state and aligned expressions | Run the same aggregate program under the same schedule and communication budget. |
+| [Graph network](https://arxiv.org/abs/1806.01261) | Nodes, edges and possibly a global state | Preserve signed edge offsets, weights and boundary rules on a relabeled graph. |
+| [Neural field](https://arxiv.org/abs/2111.11426) | Parameters of a coordinate function | Compare random access, local edits and full raster reconstruction at equal bytes. |
+| [Growing neural CA](https://distill.pub/2020/growing-ca/) | A multichannel state updated by a local rule | Match the perception stencil, channel count, update schedule and training objectives. |
+| Heterogeneous MPF hypothesis | Typed local objects plus a message contract | Give an ordinary array of records the same dispatch rules. Measure reuse and total cost. |
+
+A coordinate query can yield a pixel without allocating persistent state at that coordinate. Conversely a local agent can have memory without any color. These cases differ under a write followed by removal of the source. Check whether an edit survives another query, survives a restart and alters the correct neighbors.
+
+A graph relabeling that carries all edge directions and inputs along with it should preserve an equivariant computation up to ordering. Randomly moving values between fixed cells destroys relationships. The first is an implementation check. The second is a perturbation. Only a matched alternative trained with a different communication structure directly tests the value of that structure.
+
 ## Neural Cellular Automata
 
 [Growing Neural Cellular Automata](https://distill.pub/2020/growing-ca/) places a multidimensional state in every grid cell and repeatedly applies a learned local update rule. Neighboring cells communicate locally, yet training can produce coherent global growth and regeneration.

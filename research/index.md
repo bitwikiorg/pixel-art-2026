@@ -4,15 +4,14 @@ title: Research
 description: "Multidimensional Pixel Fields: representation, computation, memory, compression, topology, geometry, learning, color, light, generation, artificial life, and recursive systems."
 ---
 <div class="page-shell library-page" data-library-page="research">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a><span>›</span><span>Research</span></nav>
 
-  <header class="library-hero compact-library">
+
+  <header class="library-hero compact-library"><div>
     <div class="library-kicker">Multidimensional Pixel Fields</div>
-    <h1>What computational object should occupy a spatial address?</h1>
-    <p class="hero-deck">A computational pixel can be studied as stored state, a generated state, a recurrent process, a memory location, a communication node, a semantic role, or a projection of richer hidden structure. Each interpretation adds specific resources and specific measurements.</p>
-  </header>
+    <h1>Research</h1><p class="hero-deck">Explore the hypotheses, methods and evidence behind multidimensional pixel fields.</p>
+  </div><canvas class="mosaic" width="112" height="30" aria-hidden="true" data-art="05"></canvas></header>
 
-  <label>Search chapters <input type="search" data-library-search></label>
+  <div class="search-tools"><label>Search chapters <input type="search" data-library-search></label>
   <label>Topic <select data-library-topic>
     <option value="">All topics</option>
     <option value="core">Core</option>
@@ -21,7 +20,8 @@ description: "Multidimensional Pixel Fields: representation, computation, memory
     <option value="theory">Theory</option>
     <option value="literature">Literature</option>
   </select></label>
-  <output data-library-count aria-live="polite"></output>
+  <output data-library-count aria-live="polite"></output></div>
+  <a class="feature-link" href="{{ '/research/14-evidence/' | relative_url }}"><canvas aria-hidden="true" width="32" height="32" data-preview="10"></canvas><div><small>Measured results</small><strong>What happens when you swap the markers?</strong><span>Inspect 2,352 pairs per model across three seeds.</span></div><b>↗</b></a>
   <div class="library-map" aria-label="Research domains">
     <section class="library-map-row" id="research-foundations">
       <div class="library-map-label"><small>01</small><h2>Foundations & measurement</h2></div>
@@ -62,6 +62,7 @@ description: "Multidimensional Pixel Fields: representation, computation, memory
     <section class="library-map-row" id="research-learning">
       <div class="library-map-label"><small>05</small><h2>Learning & frontier</h2></div>
       <div class="library-link-grid">
+        <a data-research-tags="experiment theory" class="library-link-card" href="{{ '/research/14-evidence/' | relative_url }}"><strong>Marker audit</strong><span>Exact geometry, reversed inputs, training overlap and replication by seed.</span></a>
         <a data-research-tags="core experiment" class="library-link-card" href="{{ '/research/06-learning-and-training/' | relative_url }}"><strong>Learning & training</strong><span>Optimization for vector, tensor, token, recurrent, memory, quantized, recursive, and semantically organized state.</span></a>
         <a data-research-tags="literature experiment" class="library-link-card" href="{{ '/research/09-current-frontier/' | relative_url }}"><strong>Current frontier</strong><span>Recent recurrence, Neural Cellular Automata, cellular reasoning tasks, and ARC-style abstraction.</span></a>
       </div>

@@ -22,6 +22,13 @@ richer hidden state → visible RGB or another observable channel
 
 The visible raster may therefore be the **result** of computation rather than the computational substrate itself.
 
+
+## Which phenotype changed?
+
+For 128 deterministic parent genomes and one mutation event of one to three bits per parent, 50 edits left the full 24×24 index map unchanged. Only three left the displayed RGB raster unchanged. An edit to the palette can change the rendering even when the shape and all region labels stay fixed. Conversely two indices could render identically. Compare genome distance, region labels, occupied area and final colors separately.
+
+This [reproducible check](https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/field_checks.js) uses one fixed decoder. The 128-bit description limits the number of reachable index rasters to at most 2¹²⁸ out of 2¹¹⁵² possible rasters. Multiple genomes may share a phenotype. The ratio between these description lengths says nothing about encoding an arbitrary photograph.
+
 ## Core model
 
 A deterministic generator can be written as

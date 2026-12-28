@@ -127,8 +127,8 @@
       {"term":"seed","definition":"initial random state controlling reproducible initialization or data generation"}
     ],
     "outcomes": [
-      {"label":"Near > far accuracy","meaning":"The learned local process handles short communication distances better than long ones."},
-      {"label":"Far accuracy improves with depth","meaning":"Additional recurrent updates are helping information travel farther."},
+      {"label":"Near > far accuracy","meaning":"Near pairs may repeat training inputs. Check overlap before attributing a gap to distance."},
+      {"label":"Far accuracy improves with depth","meaning":"Compare matched seeds and the single-marker rule before attributing improvement to communication."},
       {"label":"Near and far stay near 25%","meaning":"Training failed or the configured model did not learn the relation task."}
     ]
   },

@@ -25,6 +25,15 @@ inherited change
 
 The visible raster is only one expression of the organism state. The same inherited description can also specify hidden controller weights, sensor ranges, energy costs, recurrent memory, or developmental rules.
 
+
+## Does the body affect behavior?
+
+In [Pixel Organism]({{ '/experiment/pixel-organism/' | relative_url }}), complementing the first 16 bytes of each of 128 genomes changed every tested body raster. All 128 paired 160-step-limit simulations had identical paths and scores. The simulator reads the controller half for sensing, costs and movement. Even the body-cost coefficient comes from that half. The visible shape has no collision footprint. A body and controller share a genome here, but selection cannot reward geometry through motion.
+
+Across the same 128 parent and arena pairs, one selection round retained the parent in 64 cases. The other 64 winners improved on the selection world. Against each parent on three additional worlds, 53 winners improved their mean, four declined and seven tied within 10⁻⁹. The score rewards food, energy and survival. A higher score can reflect cheaper movement or a larger initial reserve. The observations do not isolate controller quality.
+
+[Lenia](https://arxiv.org/abs/1812.05433) offers a different mechanism in which patterns evolve through continuous local dynamics. A proposed embodiment test would vary the collision or sensing footprint while fixing the controller and food maps. Keep the present simulator as the uncoupled control. [Inspect the paired procedure](https://github.com/bitwikiorg/pixel-art-2026/blob/main/experiments/field_checks.js).
+
 ## Randomness is a source of parameters, not a brain
 
 A pseudorandom seed is a finite input to a deterministic generator. It can be expanded into a genome, environment, initial state, or mutation sequence.

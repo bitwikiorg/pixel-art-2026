@@ -40,6 +40,10 @@ function replay(mode, hz) {
 const first = replay('recurrent', 30);
 assert.ok(first.equals(replay('recurrent', 30)));
 assert.ok(!first.equals(replay('recurrent', 60)));
+const fixed = replay('fixed', 30);
+assert.ok(fixed.equals(replay('fixed', 60)));
+assert.ok(fixed.equals(replay('fixed', 144)));
+assert.ok(fixed.equals(replay('recurrent', 60)));
 assert.ok(replay('equation', 30).equals(replay('equation', 60)));
 nodes.mathOrgPause.click();
 const last = pixels;

@@ -13,6 +13,15 @@ A binary field supplies an exact information baseline:
 
 Every additional mechanism—redundancy, high-dimensional state, dictionary entries, neural weights, memory matrices, routing state, or a shared interpreter—changes the resource budget. The useful question is what capability that added resource buys.
 
+
+## Can the displayed state predict the next display?
+
+A sufficient display *P* for a deterministic transition *U* would satisfy *P(s) = P(t) ⇒ P(U(s)) = P(U(t))* for every allowed pair of states with identical inputs. One counterexample disproves sufficiency.
+
+In [memory mode]({{ '/experiment/interpretation/' | relative_url }}), set all components to zero except the second fast and slow values at one interior address. Set those to +1 and −1, then exchange them in a second field. The projection averages that pair. Both fields display RGB (135, 135, 135) everywhere. After one update the center blue values become 128 and 142 in opposite order. This constructed state tests the transition directly, outside the preset initializer.
+
+The discrepancy is a measurable form of hidden state. It does not establish useful recall. For recall, remove the original input and query after a delay with intervening updates. [See the test implementation](https://github.com/bitwikiorg/pixel-art-2026/blob/main/scripts/test-projection.js).
+
 ## Binary carrier
 
 A black-and-white field can be represented exactly as a bit matrix, row-major bitstream, packed bytes, or hexadecimal. [Binary Pixel Carrier]({{ '/carrier/' | relative_url }}) checks those transformations bit-for-bit.

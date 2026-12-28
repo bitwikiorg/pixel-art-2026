@@ -14,6 +14,13 @@ semantic distance: distance between representations
 
 These distances can agree, disagree, or interact through learned routing.
 
+
+## When 96% accuracy recovers nothing
+
+The 16×16 smile preset contains ten lit pixels. A predictor that always returns black gets 246/256 right and misses the entire signal. The [hypervector experiment]({{ '/experiment/hypervector/' | relative_url }}) at 256 dimensions retrieves 173/256 correctly including eight lit pixels. At 4,096 dimensions it retrieves 249/256 including all ten. A 4,096-component sign vector takes 512 bytes if bit-packed, or 4,096 bytes in the current Int8Array, before the shared vectors. The raw binary image takes 32 packed bytes.
+
+For a reporting convention, show both class recalls, aggregate accuracy, the majority rule, query cost and allocated bytes. If one class is absent, report its recall as undefined. The fixed codebook is deterministic. Its vectors at smaller dimensions are prefixes of the longer draws, so a dimension sweep gives correlated measurements. A robustness study needs independent codebooks and fields. [Kleyko et al.](https://arxiv.org/abs/2111.06077) describe the broader family of binding and bundling operations.
+
 ## Physical geometry
 
 A regular Cartesian field gives every address a fixed coordinate `(i,j)` and a predictable neighborhood. Local communication is inexpensive and translation-compatible, but long-range interaction may require many update steps.

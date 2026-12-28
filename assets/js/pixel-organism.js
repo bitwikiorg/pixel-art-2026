@@ -386,7 +386,8 @@
     bodyCanvas.width = BODY_SIZE; bodyCanvas.height = BODY_SIZE;
     arenaCanvas.width = WORLD_SIZE; arenaCanvas.height = WORLD_SIZE;
 
-    let genome = genomeFromSeed(seedInput.value);
+    let activeSeed = seedInput.value;
+    let genome = genomeFromSeed(activeSeed);
     let generation = 0;
     let lastRun = null;
     let previousGenome = Uint8Array.from(genome);
@@ -491,7 +492,8 @@
 
     root.querySelector("#organismGenerate").addEventListener("click", () => {
       previousGenome = Uint8Array.from(genome);
-      genome = genomeFromSeed(seedInput.value);
+      activeSeed = seedInput.value;
+      genome = genomeFromSeed(activeSeed);
       generation = 0;
       renderGenomeState();
       clearLifetime("Generated and decoded a new 256-bit genome. No lifetime has run; press Run lifetime to evaluate this organism.");
@@ -499,7 +501,7 @@
 
     root.querySelector("#organismMutate").addEventListener("click", () => {
       previousGenome = Uint8Array.from(genome);
-      const result = mutateGenome(genome, `${seedInput.value}:manual:${generation}:${genomeHex(genome)}`);
+      const result = mutateGenome(genome, `${activeSeed}:manual:${generation}:${genomeHex(genome)}`);
       genome = result.genome;
       renderGenomeState();
       clearLifetime(`Flipped exactly ${result.flips} inherited genome bit${result.flips === 1 ? "" : "s"} and decoded the changed organism. Behavior has not been simulated yet.`);
@@ -520,7 +522,10 @@
       stepsOut.textContent = stepsInput.value;
       clearLifetime("Lifetime horizon changed. Previous scores are cleared; press Run lifetime to measure the current settings.");
     });
-    worldInput.addEventListener("change", () => clearLifetime("World seed changed. Previous trajectory and scores are cleared; press Run lifetime to evaluate the current world."));
+    seedInput.addEventListener("input", () => {
+      clearLifetime("Seed edited. Generate to use this seed. The displayed genome is unchanged.");
+    });
+    worldInput.addEventListener("input", () => clearLifetime("World seed changed. Previous trajectory and scores are cleared; press Run lifetime to evaluate the current world."));
 
     renderGenomeState();
     clearLifetime("Genome decoded. No lifetime has run yet; press Run lifetime to start sensing → recurrent update → action → movement → energy/food updates.");

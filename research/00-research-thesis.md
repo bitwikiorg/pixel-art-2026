@@ -7,6 +7,27 @@ title: Research Thesis
 
 A pixel can be modeled as a spatially addressable information carrier whose internal computational object is a design variable. The central question is which combinations of state type, communication, memory, topology, scale, geometry, and learning produce useful behavior for a measured resource cost.
 
+
+## What would make a field useful across tasks?
+
+Take a binary address, a program address and a memory address. Can one message convention let the program read the bit, write the memory and recover the answer after the bit is erased? This is a stronger, testable question than whether all three objects can be drawn on a grid.
+
+Let an address *i* have type τᵢ, private state *sᵢ*, outgoing message *mᵢ*, neighbors *Nᵢ* and observation *yᵢ*. A candidate interface is
+
+```text
+mᵢ(t)   = emit[τᵢ](sᵢ(t))
+sᵢ(t+1) = update[τᵢ](sᵢ(t), route(Nᵢ, m(t)), inputᵢ(t))
+yᵢ(t)   = observe[τᵢ](sᵢ(t))
+```
+
+This version reads a snapshot before writing the next state. A sequential schedule can expose fresh values within a step. Record which schedule is used, the type tags, edge labels, message widths, shared libraries and any global state. A program hidden in the router can solve a task before a pixel receives a message.
+
+**Three claims require different evidence.** Representation requires an encoding and a decoding test. Computation requires a state transition with a predicted effect under intervention. Transfer requires reusing an interpreter or a component on combinations held out during development. For an efficiency claim, a conventional tagged array or graph should receive the same interpreter, memory and time budget.
+
+A fixed finite grid with *b* mutable bits and no new input has at most 2^b configurations. A deterministic closed trajectory must eventually repeat, provided the clock and controller are included. Any claim about arbitrary problem sizes needs a family of growing resources and a construction. The lab has demonstrated several mechanisms separately. Composing interchangeable types under one tested interface remains an open hypothesis.
+
+[Compare formal precedents]({{ '/research/01-prior-art/' | relative_url }}) · [Inspect the measured limits]({{ '/research/14-evidence/' | relative_url }})
+
 ## The general object
 
 The smallest field is binary:
